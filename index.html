@@ -24,6 +24,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .rowStaffChild td{background:#1565c0!important;color:#fff!important}.rowPaid td{background:green!important;color:#fff!important}
 .attPresent td{background:green!important;color:#fff!important}.attAbsent td{background:red!important;color:#fff!important}.attLate td{background:#e6b800!important;color:#fff!important}
 .returnBtn{background:#ffd400;color:#000;font-weight:bold}.extraBox{background:#eef4ff;padding:10px;border-radius:10px;margin:8px 0}
+.attClassBtn{background:#fff;color:#063b8f;border:2px solid #063b8f;font-weight:bold}.attClassBtn.activeClass{background:#ffd400;color:#000;border-color:#ffd400}
 @media(min-width:900px){main{padding:18px 22px}.grid{grid-template-columns:repeat(4,1fr)}.sidebar{min-width:250px;height:calc(100vh - 20px);overflow-y:auto}table{font-size:14px}.loginWrap{min-height:70vh}.loginLeft,.loginRight{display:flex;flex-direction:column;justify-content:center}}
 @media(max-width:700px){.loginWrap,.dashboardWrap{flex-direction:column}.sidebar{width:100%;position:static}.sidebar button{display:inline-block;width:48%;font-size:13px}table{font-size:12px}}
 @media print{button,input,select,textarea,header,.sidebar{display:none}}
@@ -63,10 +64,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="card"><h3 style="color:#063b8f">Fee Collection Summary</h3><div class="pieWrap"><canvas id="feePie" width="260" height="260"></canvas><div id="feeStats"></div></div></div>
 <div class="card"><h3 style="color:#063b8f">Class Fee Collection vs Balance To Be Collected</h3>
 <select id="graphTerm" onchange="drawExtraGraphs()"></select><select id="graphYear" onchange="drawExtraGraphs()"></select>
-<div class="scroll"><canvas id="classGraph" width="900" height="360"></canvas></div>
+<div class="scroll"><canvas id="classGraph" width="1100" height="380"></canvas></div>
 <p><span style="color:green">■</span> Collected &nbsp; <span style="color:red">■</span> Balance to collect</p></div>
 <div class="card"><h3 style="color:#063b8f">Staff Salary Paid vs Balance This Month</h3>
-<div class="scroll"><canvas id="salaryGraph" width="700" height="320"></canvas></div>
+<div class="scroll"><canvas id="salaryGraph" width="700" height="340"></canvas></div>
 <p><span style="color:#063b8f">■</span> Salary paid / advance &nbsp; <span style="color:#d9ad00">■</span> Balance</p><div id="salaryTotals"></div></div>
 </div>
 <div class="card section" id="studentSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
@@ -83,7 +84,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="extraBox"><b>Requirements brought:</b><div id="reqBox"></div></div>
 <button onclick="addNew('student')">➕ Add New</button><button class="greenBtn" onclick="addStudent()">💾 Save</button>
 <button class="yellow" onclick="addStudent()">✏️ Update</button><button onclick="printStudents()">🖨️ Print Student Details</button><button class="red" onclick="hideSections()">Close</button>
-<input id="sSearch" placeholder="Search student..." oninput="render()"><select id="sViewClass" onchange="render()"></select>
+<div class="extraBox"><b>🔍 Search Students</b><br>
+<input id="sSearch" placeholder="Search by name, letter, class, LIN, EMIS, parent..." onkeydown="if(event.key=='Enter')render()">
+<select id="sViewClass"></select>
+<button onclick="render();showSection('studentSec')">🔍 Search</button>
+<button class="yellow" onclick="sSearch.value='';sViewClass.value='All Classes';render();showSection('studentSec')">Clear Search</button>
+<span id="sSearchCount"></span></div>
 <div class="scroll"><table><thead><tr><th>No</th><th>Photo</th><th>Student</th><th>LIN No.</th><th>EMIS No.</th><th>Class</th><th>Gender/Age/DOB</th><th>Parent</th><th>Residence</th><th>Term/Year</th><th>Action</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
 <div class="card section" id="parentSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>2. Parent Entry Form / Parents Table</h3>
@@ -91,7 +97,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <input id="paResidence" placeholder="Residence"><input id="paOccupation" placeholder="Occupation"><br>
 <button onclick="addNew('parent')">➕ Add New</button><button class="greenBtn" onclick="addParent()">💾 Save</button>
 <button class="yellow" onclick="addParent()">✏️ Update</button><button class="red" onclick="hideSections()">Close</button>
-<div class="scroll"><table><thead><tr><th>No</th><th>Parent</th><th>Contact</th><th>Email</th><th>Residence</th><th>Occupation</th><th>Action</th></tr></thead><tbody id="parentRows"></tbody></table></div></div>
+<div class="extraBox"><b>🔍 Search Parents</b><br>
+<input id="paSearch" placeholder="Search by parent name, child name, class, contact..." onkeydown="if(event.key=='Enter')render()">
+<button onclick="render();showSection('parentSec')">🔍 Search</button>
+<button class="yellow" onclick="paSearch.value='';render();showSection('parentSec')">Clear Search</button>
+<span id="paSearchCount"></span></div>
+<div class="scroll"><table><thead><tr><th>No</th><th>Parent</th><th>Contact</th><th>Email</th><th>Residence</th><th>Occupation</th><th>Child / Children</th><th>Action</th></tr></thead><tbody id="parentRows"></tbody></table></div></div>
 <div class="card section" id="staffSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>3. Staff Entry Form / Staff Registration Table</h3>
 <input id="stFirst" placeholder="First name"><input id="stSecond" placeholder="Second name"><input id="stPhone" placeholder="Phone / WhatsApp">
@@ -108,14 +119,26 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <input id="stAdvance" type="number" placeholder="Salary Paid / Advance UGX" oninput="calcSalaryBalance()"><b id="stBalanceView">Balance: UGX 0</b><br>
 <button onclick="addNew('staff')">➕ Add New</button><button class="greenBtn" onclick="addStaff()">💾 Save</button>
 <button class="yellow" onclick="addStaff()">✏️ Update</button><button onclick="printStaff()">🖨️ Print Staff Details</button><button class="red" onclick="hideSections()">Close</button>
+<div class="extraBox"><b>🔍 Search Staff</b><br>
+<input id="stSearch" placeholder="Search by name, class, EMIS, phone, subject..." onkeydown="if(event.key=='Enter')render()">
+<select id="stViewClass"></select>
+<button onclick="render();showSection('staffSec')">🔍 Search</button>
+<button class="yellow" onclick="stSearch.value='';stViewClass.value='All Classes';render();showSection('staffSec')">Clear Search</button>
+<span id="stSearchCount"></span></div>
 <div class="scroll"><table><thead><tr><th>No</th><th>Photo</th><th>Staff</th><th>EMIS No.</th><th>Phone</th><th>Designation</th><th>Classes</th><th>Subjects</th><th>Full Salary</th><th>Paid</th><th>Balance</th><th>Action</th></tr></thead><tbody id="staffRows"></tbody></table></div></div>
 <div class="card section" id="attendanceSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>✅ Pupil Attendance (Class Teacher)</h3>
-<p>Select class and date, mark each pupil, then tap Save Attendance. Parents will see it in their dashboard.</p>
+<p>Tap a class button below to shift the attendance list to that class, mark each pupil, then tap Save Attendance.</p>
+<div class="extraBox"><b>Select Class:</b><div id="attClassButtons"></div></div>
 <select id="attClass" onchange="renderAttendance()"></select><input id="attDate" type="date" onchange="renderAttendance()">
 <select id="attTerm"></select><label>Academic Year <select id="attYear"></select></label>
 <button class="greenBtn" onclick="saveAttendance()">💾 Save Attendance</button>
 <button class="yellow" onclick="markAllPresent()">Mark All Present</button><button class="red" onclick="hideSections()">Close</button>
+<div class="extraBox"><b>🔍 Search Student for Attendance</b><br>
+<input id="attSearch" placeholder="Search by name, letter, LIN, EMIS, parent..." onkeydown="if(event.key=='Enter')renderAttendance()">
+<button onclick="renderAttendance();showSection('attendanceSec')">🔍 Search</button>
+<button class="yellow" onclick="attSearch.value='';renderAttendance();showSection('attendanceSec')">Clear Search</button>
+<span id="attSearchCount"></span></div>
 <div class="extraBox" id="attSummaryBox"></div>
 <div class="scroll"><table><thead><tr><th>No</th><th>Pupil</th><th>Class</th><th>LIN No.</th><th>Attendance</th></tr></thead><tbody id="attRows"></tbody></table></div></div>
 <div class="card section" id="designationSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
@@ -147,15 +170,28 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <h3>6. Payment Form / Fee Collection Table / Individual Student Billing Table</h3>
 <div class="extraBox"><b>Carry balances:</b> select billing term/year below, then carry unpaid balances of ACTIVE pupils to next term/year.
 <button class="yellow" onclick="carryBalances()">➡ Carry Balances to Next Term/Year</button>
-<button onclick="printStudentFinance()">🖨️ Print Student Financial Record</button></div>
-<h4>Billing: set fees for ONE student</h4><select id="billStudent"></select><select id="billTerm"></select>
+<button onclick="printStudentFinance()">🖨️ Print Student Financial Record</button>
+<button class="greenBtn" onclick="previewStudentFinance()">👁 Preview Student</button></div>
+<h4>Billing: set fees for ONE student</h4>
+<div class="extraBox"><b>🔍 Search Student for Billing</b><br>
+<input id="billSearch" placeholder="Search by name, letter, class, LIN, EMIS, parent..." onkeydown="if(event.key=='Enter')searchBillingStudent()">
+<button onclick="searchBillingStudent()">🔍 Search</button>
+<button class="yellow" onclick="billSearch.value='';searchBillingStudent()">Clear Search</button>
+<span id="billSearchCount"></span></div>
+<select id="billStudent"></select><select id="billTerm"></select>
 <label>Academic Year <select id="billYear"></select></label>
 <input id="billAmount" type="number" placeholder="Fees amount for this student UGX">
 <input id="billNote" placeholder="Note e.g. Bursary, Discount, Sibling"><br>
 <button onclick="addNew('billing')">➕ Add New</button><button class="greenBtn" onclick="addBilling()">💾 Save Student Billing</button>
 <button class="yellow" onclick="addBilling()">✏️ Update Billing</button>
 <div class="scroll"><table><thead><tr><th>Student</th><th>Class</th><th>Term/Year</th><th>Amount Billed</th><th>Paid</th><th>Balance</th><th>Note</th><th>Action</th></tr></thead><tbody id="billRows"></tbody></table></div><hr>
-<h4>Payment</h4><select id="payStudent"></select><select id="payTerm"></select>
+<h4>Payment</h4>
+<div class="extraBox"><b>🔍 Search Student for Payment</b><br>
+<input id="paySearch" placeholder="Search by name, letter, class, LIN, EMIS, parent..." onkeydown="if(event.key=='Enter')searchPaymentStudent()">
+<button onclick="searchPaymentStudent()">🔍 Search</button>
+<button class="yellow" onclick="paySearch.value='';searchPaymentStudent()">Clear Search</button>
+<span id="paySearchCount"></span></div>
+<select id="payStudent"></select><select id="payTerm"></select>
 <label>Academic Year <select id="payYear"></select></label><input id="payDate" type="date">
 <input id="payAmount" type="number" placeholder="Amount paid UGX"><select id="payMethod"><option>Cash</option><option>Mobile Money</option><option>Bank</option></select>
 <input id="payReceivedBy" placeholder="Received by"><br>
@@ -209,8 +245,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <input id="currentAdminPass" type="password" placeholder="Current admin password">
 <button class="greenBtn" onclick="saveSettings()">💾 Save Login Details</button>
 <button class="yellow" onclick="resetLoginDetails()">🔄 Reset Login Details</button>
+<button class="yellow" onclick="compressAllPhotos()">🗜️ Compress Old Photos</button>
 <button class="red" onclick="hideSections()">Close</button></div>
-</div></div></div></main>
+</div></div></div>
+<div id="previewBox" style="display:none;position:fixed;inset:0;background:#0008;z-index:999;overflow:auto;padding:14px">
+<div class="card" style="max-width:800px;margin:20px auto">
+<button class="red" onclick="closePreview()">✖ Close Preview</button>
+<div id="previewContent"></div>
+</div></div>
+</main>
 <script>
 let logoData=localStorage.getItem("rajLogo")||"",editId={},tempPhoto={student:"",staff:""},viewOnly=false;
 const ALL_SUBJECTS=["Mathematical Concept","Language Development I","Language Development II","Health Habit","Reading","English","Mathematics","Literacy 1A","Literacy 1B","Religious Education (R.E)","Science","Social Studies and Religious Education (R.E)"];
@@ -222,7 +265,9 @@ let list=[ream,"1 bar of soap","1 litre of liquid soap","1 litre of jik","3 kg o
 if(sectionOf(cls)=="Nursery")list.push("Omo detergent","A pair of gloves");return list}
 function renderRequirements(keep){let checked=keep?[...document.querySelectorAll(".reqCheck:checked")].map(x=>x.value):[];reqBox.innerHTML=requirementsForClass(sClass.value).map(r=>`<label style="display:block"><input type="checkbox" class="reqCheck" value="${r}" ${checked.includes(r)?"checked":""}> ${r}</label>`).join("")}
 function applyLogo(){["mainLogo","loginLogo","sideLogo"].forEach(id=>{let e=document.getElementById(id);if(e){e.src=logoData;e.style.display=logoData?(id=="sideLogo"?"block":"inline-block"):"none"}})}
-function loadLogo(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{logoData=e.target.result;localStorage.setItem("rajLogo",logoData);applyLogo();saveCloud();alert("Logo saved online")};r.readAsDataURL(f)}
+function compressPhoto(src,cb){let img=new Image();img.onload=()=>{let max=320,scale=Math.min(1,max/Math.max(img.width,img.height));let c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.65))};img.onerror=()=>cb(src);img.src=src}
+function loadLogo(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{compressPhoto(e.target.result,small=>{logoData=small;localStorage.setItem("rajLogo",logoData);applyLogo();saveCloud();alert("Logo compressed and saved online")})};r.readAsDataURL(f)}
+async function compressAllPhotos(){let list=[...db.students,...db.staff].filter(x=>x.photo&&x.photo.length>60000);if(logoData.length>60000)await new Promise(done=>compressPhoto(logoData,small=>{logoData=small;localStorage.setItem("rajLogo",logoData);done()}));if(!list.length){save();render();return alert("Photos are already small")}alert("Compressing "+list.length+" old photos. Wait...");for(let x of list){await new Promise(done=>compressPhoto(x.photo,small=>{x.photo=small;done()}))}save();render();showSection("settingsSec");alert("Old photos compressed and saved online")}
 function heading(){return `<div style="text-align:center">${logoData?`<img src="${logoData}" style="width:70px;height:70px;object-fit:contain">`:""}<h3 style="margin:4px">RAJ NURSERY AND PRIMARY SCHOOL</h3><p style="margin:2px">Rise And Justify<br>P.O. BOX 1958, ARUA CITY<br>TEL: 0774 731750, 0786 157433, 0774 133910, 0774 802930<br>Email: rajnurandprischool@gmail.com</p></div>`}
 const defaultClasses=[["Baby Class","Nursery"],["Middle Class","Nursery"],["Top Class","Nursery"],["Primary One (P.1)","Lower Primary"],["Primary Two (P.2)","Lower Primary"],["Primary Three (P.3)","Lower Primary"],["Primary Four (P.4)","Upper Primary"],["Primary Five (P.5)","Upper Primary"],["Primary Six (P.6)","Upper Primary"],["Primary Seven (P.7)","Upper Primary"]];
 function subjects(cls){let sec=sectionOf(cls);
@@ -234,17 +279,34 @@ db.attendance=db.attendance||[];
 let defaultSettings={adminUser:"admin",adminPass:"raj123",teacherPass:"1234",parentPass:"1234",viewerPass:"view123",academicYear:new Date().getFullYear()};
 let settings={...defaultSettings,...JSON.parse(localStorage.getItem("rajSettings")||"{}")};
 for(let y=2024;y<=2035;y++)if(!db.years.includes(y))db.years.push(y);db.years.sort();
-const save=()=>{if(viewOnly)return alert("View-only mode: you cannot edit");localStorage.setItem("rajOnline1",JSON.stringify(db));saveCloud()},money=n=>"UGX "+Number(n||0).toLocaleString(),$=id=>document.getElementById(id);
+const save=()=>{if(viewOnly)return alert("View-only mode: you cannot edit");try{localStorage.setItem("rajOnline1",JSON.stringify(db))}catch(e){}saveCloud()},money=n=>"UGX "+Number(n||0).toLocaleString(),$=id=>document.getElementById(id);
 payDate.value=trDate.value=attDate.value=finDate.value=new Date().toISOString().slice(0,10);repMonth.value=new Date().toISOString().slice(0,7);applyLogo();
+function searchMatch(query,text,name){query=String(query||"").trim().toLowerCase();if(!query)return true;text=String(text||"").toLowerCase();name=String(name||"").toLowerCase();
+if(query.length==1)return name.split(/\s+/).some(w=>w.startsWith(query))||text.includes(query);
+return query.split(/\s+/).every(word=>text.includes(word))}
+function allFields(obj,extra){let copy={...obj};delete copy.photo;return (JSON.stringify(copy)+" "+(extra||"")).toLowerCase()}
+function studentSearchText(s){return allFields(s,(parentOf(s).name||"")+" "+(parentOf(s).contact||"")+" "+calcAge(s.dob))}
+function studentOptionsByClass(query){let list=db.students.filter(s=>searchMatch(query,studentSearchText(s),s.name));
+if(!list.length)return {html:"<option value=''>No student found</option>",count:0};
+let html=db.classes.map(cl=>{let pupils=list.filter(s=>s.cls==cl.name).sort((a,b)=>a.name.localeCompare(b.name));
+return pupils.length?`<optgroup label="${cl.name} (${pupils.length})">${pupils.map(s=>`<option value="${s.id}">${s.name} - ${s.cls}${s.lin?" - LIN "+s.lin:""}</option>`).join("")}</optgroup>`:""}).join("");
+let other=list.filter(s=>!db.classes.some(cl=>cl.name==s.cls));
+if(other.length)html+=`<optgroup label="Other Class">${other.map(s=>`<option value="${s.id}">${s.name} - ${s.cls}</option>`).join("")}</optgroup>`;
+return {html:html,count:list.length}}
+function fillStudentSelect(id,query,countId){let old=$(id).value,result=studentOptionsByClass(query||"");$(id).innerHTML=result.html;
+if([...$(id).options].some(o=>o.value==old))$(id).value=old;
+if(countId&&$(countId))$(countId).innerText=" Found: "+result.count;return result.count}
+function searchBillingStudent(){let n=fillStudentSelect("billStudent",billSearch.value,"billSearchCount");showSection("paymentSec");if(!n)alert("No student found for billing search")}
+function searchPaymentStudent(){let n=fillStudentSelect("payStudent",paySearch.value,"paySearchCount");showSection("paymentSec");if(!n)alert("No student found for payment search")}
 function setAcademicYear(y){if(viewOnly){globalYear.value=settings.academicYear;return alert("View-only mode: you cannot edit")}settings.academicYear=Number(y);localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();render();alert("Academic Year set to "+y)}
 function hideSections(){document.querySelectorAll(".section").forEach(e=>e.style.display="none");dashHome.style.display="block";scrollTo({top:0,behavior:"smooth"})}
 function showSection(id){if(viewOnly&&(id=="settingsSec"||id=="messageSec"))return alert("View-only mode: this section is for Admin only");document.querySelectorAll(".section").forEach(e=>e.style.display="none");dashHome.style.display="none";$(id).style.display="block";$(id).scrollIntoView({behavior:"smooth"})}
 function calcAge(dob){if(!dob)return "";let d=new Date(dob),t=new Date(),a=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth();if(m<0||(m==0&&t.getDate()<d.getDate()))a--;return a}
-function loadPhoto(input,type){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{tempPhoto[type]=e.target.result;$(type=="student"?"sPhotoView":"stPhotoView").src=tempPhoto[type]};r.readAsDataURL(f)}
+function loadPhoto(input,type){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{compressPhoto(e.target.result,small=>{tempPhoto[type]=small;$(type=="student"?"sPhotoView":"stPhotoView").src=small;alert("Photo compressed and ready")})};r.readAsDataURL(f)}
 function calcSalaryBalance(){stBalanceView.innerText="Balance: "+money(Number(stSalary.value||0)-Number(stAdvance.value||0))}
 function selectedValues(id){return [...$(id).selectedOptions].map(o=>o.value)}
 function setSelected(id,vals){[...$(id).options].forEach(o=>o.selected=(vals||[]).includes(o.value))}
-function applyViewOnly(){document.querySelectorAll("#app input,#app textarea,#app select,#app button").forEach(e=>{e.disabled=false;e.style.opacity=""});if(!viewOnly)return;document.querySelectorAll("#app input,#app textarea").forEach(e=>{if(e.id!="sSearch"&&e.id!="repMonth")e.disabled=true});document.querySelectorAll("#app select").forEach(e=>{if(!["sViewClass","repType","repClass","repTerm","repYear","repExam","exTerm","exYear","exType","graphTerm","graphYear","attClass","finPeriod"].includes(e.id))e.disabled=true});document.querySelectorAll("#app button").forEach(b=>{if(/Save|Update|Delete|Add New|Send|Prepare|Reminder|Carry|Mark All/.test(b.innerText)){b.disabled=true;b.style.opacity="0.4"}})}
+function applyViewOnly(){document.querySelectorAll("#app input,#app textarea,#app select,#app button").forEach(e=>{e.disabled=false;e.style.opacity=""});if(!viewOnly)return;document.querySelectorAll("#app input,#app textarea").forEach(e=>{if(!["sSearch","stSearch","paSearch","attSearch","billSearch","paySearch","repMonth"].includes(e.id))e.disabled=true});document.querySelectorAll("#app select").forEach(e=>{if(!["sViewClass","stViewClass","repType","repClass","repTerm","repYear","repExam","exTerm","exYear","exType","graphTerm","graphYear","attClass","finPeriod"].includes(e.id))e.disabled=true});document.querySelectorAll("#app button").forEach(b=>{if(/Save|Update|Delete|Add New|Send|Prepare|Reminder|Carry|Mark All|Compress/.test(b.innerText)){b.disabled=true;b.style.opacity="0.4"}})}
 function normPhone(x){let n=String(x||"").replace(/\D/g,"");if(n.startsWith("256"))n="0"+n.slice(3);return n}
 function attRowClass(st){return st=="Present"?"attPresent":st=="Absent"?"attAbsent":"attLate"}
 function attCounts(sid,filter){let list=(db.attendance||[]).filter(a=>String(a.studentId)==String(sid)&&filter(a));return {present:list.filter(a=>a.status=="Present").length,absent:list.filter(a=>a.status=="Absent").length,late:list.filter(a=>a.status=="Late").length,total:list.length}}
@@ -283,18 +345,21 @@ function resetLoginDetails(){let code=prompt("Enter Admin password to reset Teac
 function loadSettings(){setAdminUser.value=settings.adminUser;setAdminPass.value=settings.adminPass;setTeacherPass.value=settings.teacherPass;setParentPass.value=settings.parentPass;setViewerPass.value=settings.viewerPass||"view123";currentAdminPass.value="";setYear.value=settings.academicYear}
 function saveSettings(){if(currentAdminPass.value!=settings.adminPass&&currentAdminPass.value!="raj123")return alert("Current admin password wrong");settings={...settings,adminUser:setAdminUser.value.trim(),adminPass:setAdminPass.value,teacherPass:setTeacherPass.value,parentPass:setParentPass.value,viewerPass:setViewerPass.value,academicYear:Number(setYear.value)};localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();alert("Saved online")}
 function opts(l){return l.map(x=>`<option>${x}</option>`).join("")}
-function fillSelects(){let oldClass=sClass.value,oldAtt=attClass.value,oldFinTerm=finTerm.value,oldFinYear=finYear.value;let cls=db.classes.map(c=>c.name);["sClass","stClass","attClass"].forEach(id=>$(id).innerHTML=opts(cls));if(cls.includes(oldClass))sClass.value=oldClass;if(cls.includes(oldAtt))attClass.value=oldAtt;
+function fillSelects(){let oldClass=sClass.value,oldAtt=attClass.value,oldFinTerm=finTerm.value,oldFinYear=finYear.value,oldSView=sViewClass.value,oldStView=stViewClass.value;let cls=db.classes.map(c=>c.name);["sClass","stClass","attClass"].forEach(id=>$(id).innerHTML=opts(cls));if(cls.includes(oldClass))sClass.value=oldClass;if(cls.includes(oldAtt))attClass.value=oldAtt;
 stClasses.innerHTML=opts(cls);
-["sViewClass","repClass"].forEach(id=>$(id).innerHTML="<option>All Classes</option>"+opts(cls));
+["sViewClass","stViewClass","repClass"].forEach(id=>$(id).innerHTML="<option>All Classes</option>"+opts(cls));
+if(oldSView)sViewClass.value=oldSView;if(oldStView)stViewClass.value=oldStView;
 ["sTerm","exTerm","billTerm","payTerm","trTerm","repTerm","graphTerm","attTerm","finTerm"].forEach(id=>$(id).innerHTML=opts(db.terms));
 ["globalYear","yearSelect","setYear","sYear","exYear","billYear","payYear","trYear","repYear","graphYear","attYear","finYear"].forEach(id=>{$(id).innerHTML=opts(db.years);$(id).value=settings.academicYear});
 if(db.terms.includes(oldFinTerm))finTerm.value=oldFinTerm;if(oldFinYear)finYear.value=oldFinYear;
 sParent.innerHTML=db.parents.map(x=>`<option value="${x.id}">${x.name} - ${x.contact}</option>`).join("")||"<option value=''>Add parent first</option>";
 stDesignation.innerHTML=opts(db.designations.map(x=>x.name));
-let stu=db.students.map(s=>`<option value="${s.id}">${s.name} - ${s.cls}</option>`).join("")||"<option value=''>Add student first</option>";
-exStudent.innerHTML=payStudent.innerHTML=billStudent.innerHTML=stu;
+fillStudentSelect("exStudent","","");
+fillStudentSelect("billStudent",billSearch?billSearch.value:"","billSearchCount");
+fillStudentSelect("payStudent",paySearch?paySearch.value:"","paySearchCount");
 termList.innerText=db.terms.join(", ");yearList.innerText=db.years.join(", ")}
 function parentOf(s){return db.parents.find(x=>x.id==s.parentId)||{}}
+function childrenOf(par){return db.students.filter(s=>String(s.parentId)==String(par.id))}
 function upsert(type,key,obj){if(editId[key]){let i=db[type].findIndex(x=>String(x.id)==String(editId[key]));obj.id=db[type][i]?db[type][i].id:editId[key];if(i>=0)db[type][i]={...db[type][i],...obj};editId[key]=null}else db[type].push(obj)}
 function addNew(type){if(viewOnly)return alert("View-only mode: you cannot edit");editId[type]=null;
 if(type=="student"){sFirst.value=sSecond.value=sLin.value=sEmis.value=sDob.value=sResidence.value="";sStatus.value="ACTIVE";sCategory.value="Normal";renderRequirements();sAgeView.innerText="";tempPhoto.student="";sPhotoView.src="";sFirst.focus()}
@@ -315,8 +380,8 @@ if(type=="parents"){paName.value=x.name;paContact.value=x.contact;paEmail.value=
 if(type=="staff"){let n=x.name.split(" ");stFirst.value=n[0]||"";stSecond.value=n.slice(1).join(" ");stPhone.value=x.phone||"";stEmis.value=x.emis||"";stStatus.value=x.status||"ACTIVE";stSex.value=x.sex||"Male";stDesignation.value=x.designation;stClass.value=(x.classes||[x.cls])[0];setSelected("stClasses",x.classes||[x.cls]);setSelected("stSubjects",x.subjects||[x.subject]);stSubject.value=x.subject||"";stQual.value=x.qual||"";stResidence.value=x.residence||"";stSalary.value=x.salary||"";stAdvance.value=x.advance||"";tempPhoto.staff=x.photo||"";stPhotoView.src=tempPhoto.staff;calcSalaryBalance()}
 if(type=="designations"){desName.value=x.name;desDesc.value=x.desc||""}
 if(type=="classes"){clName.value=x.name;clSection.value=x.section;clTeacher.value=x.teacher||""}
-if(type=="billing"){billStudent.value=x.studentId;billTerm.value=x.term;billYear.value=x.year;billAmount.value=x.amount;billNote.value=x.note||""}
-if(type=="payments"){payStudent.value=x.studentId;payTerm.value=x.term;payYear.value=x.year;payDate.value=x.date;payAmount.value=x.amount;payMethod.value=x.method;payReceivedBy.value=x.receivedBy||""}
+if(type=="billing"){billSearch.value="";fillStudentSelect("billStudent","","billSearchCount");billStudent.value=x.studentId;billTerm.value=x.term;billYear.value=x.year;billAmount.value=x.amount;billNote.value=x.note||""}
+if(type=="payments"){paySearch.value="";fillStudentSelect("payStudent","","paySearchCount");payStudent.value=x.studentId;payTerm.value=x.term;payYear.value=x.year;payDate.value=x.date;payAmount.value=x.amount;payMethod.value=x.method;payReceivedBy.value=x.receivedBy||""}
 if(type=="transactions"){trType.value=x.type;trDate.value=x.date;trTerm.value=x.term;trYear.value=x.year;trCategory.value=x.category||"";trDesc.value=x.desc||"";trAmount.value=x.amount;trMethod.value=x.method}
 alert("Data loaded in form. Edit it and tap Save/Update.")}
 function del(type,id,sec){if(viewOnly)return alert("View-only mode: you cannot delete. Login as Admin to delete.");if(confirm("Delete this data?")){db[type]=db[type].filter(x=>String(x.id)!=String(id));save();render();showSection(sec);alert("Deleted")}}
@@ -328,11 +393,16 @@ function addStaff(){if(viewOnly)return alert("View-only mode: you cannot edit");
 let sal=Number(stSalary.value||0),adv=Number(stAdvance.value||0),classes=selectedValues("stClasses"),subs=selectedValues("stSubjects");
 upsert("staff","staff",{id:Date.now(),name:stFirst.value+" "+stSecond.value,phone:stPhone.value,emis:stEmis.value,status:stStatus.value,sex:stSex.value,photo:tempPhoto.staff,designation:stDesignation.value,cls:classes.length?classes.join(", "):stClass.value,classes:classes,subject:subs.length?subs.join(", "):stSubject.value,subjects:subs,qual:stQual.value,residence:stResidence.value,salary:sal,advance:adv,balance:sal-adv});
 save();render();showSection("staffSec");alert("Staff saved online")}
-function renderAttendance(){if(!attClass.value)return;let list=db.students.filter(s=>s.cls==attClass.value&&(s.status||"ACTIVE")=="ACTIVE");
+function selectAttClass(cls){attClass.value=cls;renderAttendance();showSection("attendanceSec")}
+function renderAttendance(){if(!attClass.value)return;
+attClassButtons.innerHTML=db.classes.map(c=>`<button type="button" class="attClassBtn ${c.name==attClass.value?"activeClass":""}" onclick="selectAttClass('${c.name.replace(/'/g,"\\'")}')">${c.name}</button>`).join("");
+let classList=db.students.filter(s=>s.cls==attClass.value&&(s.status||"ACTIVE")=="ACTIVE");
+let list=classList.filter(s=>searchMatch(attSearch?attSearch.value:"",studentSearchText(s),s.name));
+if(attSearchCount)attSearchCount.innerText=" Found: "+list.length+" / "+classList.length;
 attRows.innerHTML=list.map((s,i)=>{let old=(db.attendance||[]).find(a=>String(a.studentId)==String(s.id)&&a.date==attDate.value);let st=old?old.status:"Present";
-return `<tr class="${attRowClass(st)}"><td>${i+1}</td><td><b>${s.name}</b></td><td>${s.cls}</td><td>${s.lin||""}</td><td><select class="attStatus" data-id="${s.id}" onchange="this.closest('tr').className=attRowClass(this.value)"><option ${st=="Present"?"selected":""}>Present</option><option ${st=="Absent"?"selected":""}>Absent</option><option ${st=="Late"?"selected":""}>Late</option></select></td></tr>`}).join("")||"<tr><td>No active pupils in this class</td></tr>";
+return `<tr class="${attRowClass(st)}"><td>${i+1}</td><td><b>${s.name}</b></td><td>${s.cls}</td><td>${s.lin||""}</td><td><select class="attStatus" data-id="${s.id}" onchange="this.closest('tr').className=attRowClass(this.value)"><option ${st=="Present"?"selected":""}>Present</option><option ${st=="Absent"?"selected":""}>Absent</option><option ${st=="Late"?"selected":""}>Late</option></select></td></tr>`}).join("")||"<tr><td>No pupil found in this class</td></tr>";
 let marked=(db.attendance||[]).filter(a=>a.cls==attClass.value&&a.date==attDate.value);
-attSummaryBox.innerHTML=`<b>${attClass.value} - ${attDate.value}</b><br>Present: ${marked.filter(a=>a.status=="Present").length} | Absent: ${marked.filter(a=>a.status=="Absent").length} | Late: ${marked.filter(a=>a.status=="Late").length} | Total pupils: ${list.length}`;applyViewOnly()}
+attSummaryBox.innerHTML=`<b>${attClass.value} - ${attDate.value}</b><br>Present: ${marked.filter(a=>a.status=="Present").length} | Absent: ${marked.filter(a=>a.status=="Absent").length} | Late: ${marked.filter(a=>a.status=="Late").length} | Total pupils: ${classList.length}`;applyViewOnly()}
 function markAllPresent(){document.querySelectorAll(".attStatus").forEach(s=>{s.value="Present";s.closest("tr").className=attRowClass("Present")})}
 function saveAttendance(){if(viewOnly)return alert("View-only mode: you cannot edit");db.attendance=db.attendance||[];
 document.querySelectorAll(".attStatus").forEach(sel=>{let sid=sel.dataset.id,s=db.students.find(x=>String(x.id)==String(sid));if(!s)return;
@@ -340,6 +410,27 @@ let old=db.attendance.find(a=>String(a.studentId)==String(sid)&&a.date==attDate.
 if(old){old.status=sel.value;old.term=attTerm.value;old.year=attYear.value;old.cls=s.cls}
 else db.attendance.push({id:Date.now()+Math.random(),studentId:s.id,studentName:s.name,cls:s.cls,date:attDate.value,term:attTerm.value,year:attYear.value,status:sel.value})});
 save();render();showSection("attendanceSec");renderAttendance();alert("Attendance saved online. Parents can now view it.")}
+function closePreview(){previewBox.style.display="none"}
+function openPreview(html){previewContent.innerHTML=html;previewBox.style.display="block";previewBox.scrollTop=0}
+function previewStudentFinance(id){let s=db.students.find(x=>String(x.id)==String(id||billStudent.value));if(!s)return alert("Select a student first");
+let bills=db.billing.filter(b=>String(b.studentId)==String(s.id)),pays=db.payments.filter(p=>String(p.studentId)==String(s.id));
+let totalBilled=bills.reduce((a,b)=>a+Number(b.amount||0),0),totalPaid=pays.reduce((a,b)=>a+Number(b.amount||0),0);
+let uncleared=requirementsForClass(s.cls).filter(r=>!(s.requirements||[]).includes(r));
+openPreview(`${heading()}<h3 style="text-align:center">👁 STUDENT FINANCIAL PREVIEW</h3>
+${s.photo?`<img class="childPhoto" src="${s.photo}">`:""}
+<p><b>Student:</b> ${s.name}<br><b>Class:</b> ${s.cls}<br><b>LIN No.:</b> ${s.lin||""}<br><b>EMIS No.:</b> ${s.emis||""}<br><b>Status:</b> ${s.status||"ACTIVE"}<br><b>Category:</b> ${s.category||"Normal"}<br><b>Parent:</b> ${parentOf(s).name||""} - ${parentOf(s).contact||""}<br><b>Total Billed:</b> ${money(totalBilled)}<br><b>Total Paid:</b> ${money(totalPaid)} (${pct(totalPaid,totalBilled)}%)<br><b>Balance:</b> ${money(totalBilled-totalPaid)} (${pct(totalBilled-totalPaid,totalBilled)}%)</p>
+<h4>Billing</h4><div class="scroll"><table><tr><th>Term/Year</th><th>Billed</th><th>Paid</th><th>Balance</th><th>Note</th></tr>${bills.map(b=>{let paid=paidFor(s.id,b.term,b.year);return `<tr><td>${b.term} ${b.year}</td><td>${money(b.amount)}</td><td>${money(paid)}</td><td>${money(b.amount-paid)}</td><td>${b.note||""}</td></tr>`}).join("")||"<tr><td>No billing</td></tr>"}</table></div>
+<h4>Payments</h4><div class="scroll"><table><tr><th>Receipt</th><th>Date</th><th>Term/Year</th><th>Method</th><th>Amount</th></tr>${pays.map(p=>`<tr><td>${p.receipt}</td><td>${p.date}</td><td>${p.term} ${p.year}</td><td>${p.method}</td><td>${money(p.amount)}</td></tr>`).join("")||"<tr><td>No payments</td></tr>"}</table></div>
+<h4>Uncleared Requirements</h4>${uncleared.length?`<ul>${uncleared.map(r=>`<li>${r}</li>`).join("")}</ul>`:"<p>All requirements cleared ✅</p>"}
+<button class="yellow" onclick="printStudentFinance('${s.id}')">🖨️ Print Student Financial Record</button>`)}
+function previewStaffFinance(id){let x=db.staff.find(v=>String(v.id)==String(id));if(!x)return alert("Staff not found");
+let sal=Number(x.salary||0),paid=Number(x.advance||0),bal=sal-paid;
+openPreview(`${heading()}<h3 style="text-align:center">👁 STAFF FINANCIAL PREVIEW</h3>
+${x.photo?`<img class="childPhoto" src="${x.photo}">`:""}
+<p><b>Staff:</b> ${x.name}<br><b>EMIS No.:</b> ${x.emis||""}<br><b>Phone:</b> ${x.phone||""}<br><b>Status:</b> ${x.status||"ACTIVE"}<br><b>Designation:</b> ${x.designation||""}<br><b>Classes:</b> ${(x.classes&&x.classes.length?x.classes.join(", "):x.cls||"")}<br><b>Subjects:</b> ${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}<br><b>Qualification:</b> ${x.qual||""}<br><b>Residence:</b> ${x.residence||""}</p>
+<div class="scroll"><table><tr><th>Full Salary</th><th>Paid / Advance</th><th>Balance</th></tr>
+<tr><td>${money(sal)}</td><td>${money(paid)} (${pct(paid,sal)}%)</td><td><b>${money(bal)} (${pct(bal,sal)}%)</b></td></tr></table></div>
+<button class="yellow" onclick="printStaff()">🖨️ Print Staff Details</button>`)}
 function printStudents(){let list=db.students.filter(s=>sViewClass.value=="All Classes"||s.cls==sViewClass.value);
 printWindow("Student Details",heading()+`<h3 style="text-align:center">STUDENT DETAILS - ${sViewClass.value}</h3><table><tr><th>No</th><th>Photo</th><th>Student</th><th>LIN No.</th><th>EMIS No.</th><th>Class</th><th>Gender</th><th>Age</th><th>Status</th><th>Category</th><th>Parent</th><th>Contact</th><th>Residence</th></tr>${list.map((s,i)=>`<tr><td>${i+1}</td><td>${s.photo?`<img src="${s.photo}" style="width:55px;height:55px;object-fit:cover;border-radius:50%">`:"No photo"}</td><td>${s.name}</td><td>${s.lin||""}</td><td>${s.emis||""}</td><td>${s.cls}</td><td>${s.sex}</td><td>${calcAge(s.dob)}</td><td>${s.status||"ACTIVE"}</td><td>${s.category||"Normal"}</td><td>${parentOf(s).name||""}</td><td>${parentOf(s).contact||""}</td><td>${s.residence||""}</td></tr>`).join("")}</table>`)}
 function printStaff(){printWindow("Staff Details",heading()+`<h3 style="text-align:center">STAFF DETAILS</h3><table><tr><th>No</th><th>Photo</th><th>Staff</th><th>EMIS No.</th><th>Phone</th><th>Gender</th><th>Status</th><th>Designation</th><th>Classes</th><th>Subjects</th><th>Qualification</th><th>Residence</th></tr>${db.staff.map((x,i)=>`<tr><td>${i+1}</td><td>${x.photo?`<img src="${x.photo}" style="width:55px;height:55px;object-fit:cover;border-radius:50%">`:"No photo"}</td><td>${x.name}</td><td>${x.emis||""}</td><td>${x.phone||""}</td><td>${x.sex||""}</td><td>${x.status||"ACTIVE"}</td><td>${x.designation||""}</td><td>${(x.classes&&x.classes.length?x.classes.join(", "):x.cls||"")}</td><td>${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}</td><td>${x.qual||""}</td><td>${x.residence||""}</td></tr>`).join("")}</table>`)}
@@ -375,7 +466,7 @@ function deleteExam(id){if(viewOnly)return alert("View-only mode: you cannot edi
 function totalFor(s,term,year,exam){let r=db.exams[s.id+"_"+term+"_"+year+"_"+exam]||{};return subjects(s.cls).reduce((a,sub)=>a+Number(r[sub]||0),0)}
 function grade(m){return m>=80?"D1":m>=70?"D2":m>=60?"C3":m>=55?"C4":m>=50?"C5":m>=45?"C6":m>=40?"P7":m>=35?"P8":"F9"}
 function paidFor(studentId,term,year){return db.payments.filter(p=>p.studentId==studentId&&p.term==term&&p.year==year).reduce((a,b)=>a+b.amount,0)}
-function addBilling(){if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==billStudent.value);if(!s||!billAmount.value)return alert("Select one student and enter billing amount");
+function addBilling(){if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==billStudent.value);if(!s||!billAmount.value)return alert("Search and select one student, then enter billing amount");
 upsert("billing","billing",{id:Date.now(),studentId:s.id,studentName:s.name,cls:s.cls,term:billTerm.value,year:billYear.value,amount:Number(billAmount.value),note:billNote.value});
 save();render();showSection("paymentSec");alert("Billing saved for "+s.name)}
 function carryBalances(){if(viewOnly)return alert("View-only mode: you cannot edit");
@@ -387,7 +478,7 @@ let bal=Number(bill.amount)-paidFor(s.id,term,year);if(bal<=0)return;
 let old=db.billing.find(b=>b.studentId==s.id&&b.term==nextTerm&&b.year==nextYear&&b.note=="Carried balance");
 if(old)old.amount=bal;else db.billing.push({id:Date.now()+count,studentId:s.id,studentName:s.name,cls:s.cls,term:nextTerm,year:nextYear,amount:bal,note:"Carried balance"});count++});
 save();render();showSection("paymentSec");alert(count+" active pupil balance(s) carried to "+nextTerm+" "+nextYear)}
-function addPayment(){if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==payStudent.value);if(!s||!payAmount.value)return alert("Select student and enter amount");
+function addPayment(){if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==payStudent.value);if(!s||!payAmount.value)return alert("Search and select student, then enter amount");
 let amt=Number(payAmount.value),isNew=!editId.payment,old=db.payments.find(x=>x.id==editId.payment),rec=old?old.receipt:"RAJ-"+payYear.value+"-"+String(db.payments.length+1).padStart(4,"0");
 upsert("payments","payment",{id:Date.now(),receipt:rec,studentId:s.id,date:payDate.value,term:payTerm.value,year:payYear.value,amount:amt,method:payMethod.value,receivedBy:payReceivedBy.value});
 if(isNew)db.transactions.push({id:Date.now()+1,type:"Income",date:payDate.value,term:payTerm.value,year:payYear.value,category:"School Fees",desc:"Fees for "+s.name,amount:amt,method:payMethod.value});
@@ -422,10 +513,13 @@ let byTerm=db.terms.map(t=>{let exp=feeExpected(b=>b.term==t);let col=db.payment
 let byYear=db.years.map(y=>{let exp=feeExpected(b=>b.year==y);let col=db.payments.filter(p=>p.year==y).reduce((a,b)=>a+b.amount,0);return `<div>${y}: <b>${pct(col,exp)}%</b></div>`}).join("");
 feeStats.innerHTML=`<p><span style="color:#063b8f">■</span> Collected: <b>${pct(collected,expected)}%</b> (${money(collected)})<br><span style="color:#d9ad00">■</span> Not Collected: <b>${pct(notCollected,expected)}%</b> (${money(notCollected)})<br>Expected: <b>${money(expected)}</b></p><h4>Per Class</h4>${byClass}<h4>Per Term</h4>${byTerm}<h4>Per Academic Year</h4>${byYear}`}
 function drawBar(canvas,labels,a,b,colorA,colorB){let c=$(canvas);if(!c)return;let x=c.getContext("2d");
-x.clearRect(0,0,c.width,c.height);let max=Math.max(...a,...b,1),bw=Math.min(45,(c.width-80)/Math.max(labels.length*2,1));
-x.font="11px Arial";labels.forEach((lab,i)=>{let px=50+i*bw*2.4,h1=a[i]/max*240,h2=b[i]/max*240;
-x.fillStyle=colorA;x.fillRect(px,280-h1,bw,h1);x.fillStyle=colorB;x.fillRect(px+bw,280-h2,bw,h2);
-x.fillStyle="#000";x.save();x.translate(px+bw,292);x.rotate(-0.5);x.textAlign="right";x.fillText(String(lab).slice(0,18),0,0);x.restore()})}
+x.clearRect(0,0,c.width,c.height);let max=Math.max(...a,...b,1),step=(c.width-70)/Math.max(labels.length,1),bw=Math.min(42,step/2.4),base=c.height-80,topH=c.height-140;
+x.font="11px Arial";labels.forEach((lab,i)=>{let px=45+i*step,h1=a[i]/max*topH,h2=b[i]/max*topH,total=a[i]+b[i];
+x.fillStyle=colorA;x.fillRect(px,base-h1,bw,h1);x.fillStyle=colorB;x.fillRect(px+bw,base-h2,bw,h2);
+x.fillStyle="#000";x.textAlign="center";x.font="bold 11px Arial";
+x.fillText(pct(a[i],total)+"%",px+bw/2,base-h1-5);
+x.fillText(pct(b[i],total)+"%",px+bw+bw/2,base-h2-5);
+x.font="11px Arial";x.save();x.translate(px+bw,base+12);x.rotate(-0.5);x.textAlign="right";x.fillText(String(lab).slice(0,18),0,0);x.restore()})}
 function drawExtraGraphs(){let term=graphTerm.value||db.terms[0],year=graphYear.value||settings.academicYear;
 let labels=[],collected=[],balance=[];
 db.classes.forEach(cl=>{let bills=db.billing.filter(b=>b.cls==cl.name&&b.term==term&&b.year==year);
@@ -435,7 +529,7 @@ drawBar("classGraph",labels,collected,balance,"green","red");
 let active=db.staff.filter(t=>(t.status||"ACTIVE")=="ACTIVE");
 drawBar("salaryGraph",active.map(t=>t.name),active.map(t=>Number(t.advance||0)),active.map(t=>Math.max(Number(t.salary||0)-Number(t.advance||0),0)),"#063b8f","#ffd400");
 let sal=active.reduce((a,t)=>a+Number(t.salary||0),0),paid=active.reduce((a,t)=>a+Number(t.advance||0),0);
-salaryTotals.innerHTML=`<b>Total Salary:</b> ${money(sal)} | <b>Paid:</b> ${money(paid)} | <b>Balance:</b> ${money(sal-paid)}`}
+salaryTotals.innerHTML=`<b>Total Salary:</b> ${money(sal)} | <b>Paid:</b> ${money(paid)} (${pct(paid,sal)}%) | <b>Balance:</b> ${money(sal-paid)} (${pct(sal-paid,sal)}%)`}
 function expenseSummary(){let ex=db.transactions.filter(t=>t.type=="Expense"),today=new Date(),iso=today.toISOString().slice(0,10);
 let monday=new Date(today);monday.setDate(today.getDate()-((today.getDay()+6)%7));
 let sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
@@ -465,10 +559,15 @@ return {cls:(s.status=="INACTIVE")?"rowInactive":s.category=="Full Bursary"?"row
 function render(){db.attendance=db.attendance||[];fillSelects();renderRequirements(true);renderRecipients();stTotal.innerText=db.students.length;paTotal.innerText=db.parents.length;staffTotal.innerText=db.staff.length;classTotal.innerText=db.classes.length;
 let fees=db.payments.reduce((a,b)=>a+b.amount,0),exp=db.transactions.filter(x=>x.type=="Expense").reduce((a,b)=>a+b.amount,0);
 feeTotal.innerText=money(fees);expTotal.innerText=money(exp);balTotal.innerText=money(fees-exp);
-let q=(sSearch.value||"").toLowerCase(),students=db.students.filter(s=>(sViewClass.value=="All Classes"||s.cls==sViewClass.value)&&s.name.toLowerCase().includes(q));
-studentRows.innerHTML=students.map((s,i)=>{let h=studentRowClass(s);return `<tr class="${h.cls}"><td>${i+1}</td><td>${s.photo?`<img class="photo" src="${s.photo}">`:"👨‍🎓"}</td><td><b>${s.name}</b><br>${s.status||"ACTIVE"}${s.category&&s.category!="Normal"?"<br>"+s.category:""}${h.completed?"<br>Fees Completed":""}</td><td>${s.lin||""}</td><td>${s.emis||""}</td><td>${s.cls}</td><td>${s.sex}<br>Age: ${calcAge(s.dob)}<br>${s.dob||""}</td><td>${parentOf(s).name||""}<br>${parentOf(s).contact||""}</td><td>${s.residence||""}</td><td>${s.term} ${s.year}</td><td>${actionBtns("students",s.id,"studentSec")} <button type="button" onclick="printStudentFinance('${s.id}')">💰 Finance</button></td></tr>`}).join("")||"<tr><td>No students</td></tr>";
-parentRows.innerHTML=db.parents.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.name}</b></td><td>${x.contact}</td><td>${x.email||""}</td><td>${x.residence||""}</td><td>${x.occupation||""}</td><td>${actionBtns("parents",x.id,"parentSec")}</td></tr>`).join("")||"<tr><td>No parents</td></tr>";
-staffRows.innerHTML=db.staff.map((x,i)=>`<tr class="${x.status=="INACTIVE"?"rowInactive":""}"><td>${i+1}</td><td>${x.photo?`<img class="photo" src="${x.photo}">`:"👩‍🏫"}</td><td><b>${x.name}</b><br>${x.status||"ACTIVE"}</td><td>${x.emis||""}</td><td>${x.phone||""}</td><td>${x.designation}</td><td>${(x.classes&&x.classes.length?x.classes.join(", "):x.cls)}</td><td>${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}</td><td>${money(x.salary)}</td><td>${money(x.advance)}</td><td><b>${money(Number(x.salary||0)-Number(x.advance||0))}</b></td><td>${actionBtns("staff",x.id,"staffSec")}</td></tr>`).join("")||"<tr><td>No staff</td></tr>";
+let students=db.students.filter(s=>(sViewClass.value=="All Classes"||s.cls==sViewClass.value)&&searchMatch(sSearch.value,studentSearchText(s),s.name));
+sSearchCount.innerText=" Found: "+students.length;
+studentRows.innerHTML=students.map((s,i)=>{let h=studentRowClass(s);return `<tr class="${h.cls}"><td>${i+1}</td><td>${s.photo?`<img class="photo" src="${s.photo}">`:"👨‍🎓"}</td><td><b>${s.name}</b><br>${s.status||"ACTIVE"}${s.category&&s.category!="Normal"?"<br>"+s.category:""}${h.completed?"<br>Fees Completed":""}</td><td>${s.lin||""}</td><td>${s.emis||""}</td><td>${s.cls}</td><td>${s.sex}<br>Age: ${calcAge(s.dob)}<br>${s.dob||""}</td><td>${parentOf(s).name||""}<br>${parentOf(s).contact||""}</td><td>${s.residence||""}</td><td>${s.term} ${s.year}</td><td>${actionBtns("students",s.id,"studentSec")} <button type="button" onclick="printStudentFinance('${s.id}')">💰 Finance</button> <button type="button" class="greenBtn" onclick="previewStudentFinance('${s.id}')">👁 Preview</button></td></tr>`}).join("")||"<tr><td>No students found</td></tr>";
+let parents=db.parents.filter(x=>searchMatch(paSearch.value,allFields(x,childrenOf(x).map(c=>c.name+" "+c.cls+" "+(c.lin||"")+" "+(c.emis||"")).join(" ")),x.name+" "+childrenOf(x).map(c=>c.name).join(" ")));
+paSearchCount.innerText=" Found: "+parents.length;
+parentRows.innerHTML=parents.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.name}</b></td><td>${x.contact}</td><td>${x.email||""}</td><td>${x.residence||""}</td><td>${x.occupation||""}</td><td>${childrenOf(x).map(c=>c.name+" ("+c.cls+")").join("<br>")||"No child"}</td><td>${actionBtns("parents",x.id,"parentSec")}</td></tr>`).join("")||"<tr><td>No parents found</td></tr>";
+let staffList=db.staff.filter(x=>(stViewClass.value=="All Classes"||(x.classes||[]).includes(stViewClass.value)||String(x.cls||"").includes(stViewClass.value))&&searchMatch(stSearch.value,allFields(x),x.name));
+stSearchCount.innerText=" Found: "+staffList.length;
+staffRows.innerHTML=staffList.map((x,i)=>`<tr class="${x.status=="INACTIVE"?"rowInactive":""}"><td>${i+1}</td><td>${x.photo?`<img class="photo" src="${x.photo}">`:"👩‍🏫"}</td><td><b>${x.name}</b><br>${x.status||"ACTIVE"}</td><td>${x.emis||""}</td><td>${x.phone||""}</td><td>${x.designation}</td><td>${(x.classes&&x.classes.length?x.classes.join(", "):x.cls)}</td><td>${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}</td><td>${money(x.salary)}</td><td>${money(x.advance)}</td><td><b>${money(Number(x.salary||0)-Number(x.advance||0))}</b></td><td>${actionBtns("staff",x.id,"staffSec")} <button type="button" class="greenBtn" onclick="previewStaffFinance('${x.id}')">👁 Preview</button></td></tr>`).join("")||"<tr><td>No staff found</td></tr>";
 desRows.innerHTML=db.designations.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}</td><td>${x.desc||""}</td><td>${actionBtns("designations",x.id,"designationSec")}</td></tr>`).join("");
 classRows.innerHTML=db.classes.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.name}</b></td><td>${x.section}</td><td>${x.teacher||""}</td><td>${subjects(x.name).join(", ")}</td><td>${actionBtns("classes",x.id,"classSec")}</td></tr>`).join("");
 examRows.innerHTML=db.students.map(s=>{let tot=totalFor(s,exTerm.value,exYear.value,exType.value),subs=subjects(s.cls);return `<tr><td>${s.name}</td><td>${s.cls}</td><td>${exTerm.value} ${exYear.value}</td><td>${exType.value}</td><td>${tot}/${subs.length*100}</td><td>${(tot/subs.length).toFixed(1)}%</td><td><button type="button" class="yellow" onclick="exStudent.value='${s.id}';renderExamInputs();showSection('examSec')">✏️ Edit</button> <button type="button" class="red" onclick="deleteExam('${s.id}')">Delete</button></td></tr>`}).join("")||"<tr><td>No students</td></tr>";
@@ -476,11 +575,12 @@ billRows.innerHTML=db.billing.map(x=>{let s=db.students.find(st=>st.id==x.studen
 payRows.innerHTML=db.payments.map(x=>{let s=db.students.find(st=>st.id==x.studentId)||{};return `<tr><td>${x.receipt}</td><td>${x.date}</td><td>${s.name||""}</td><td>${s.cls||""}</td><td>${x.term} ${x.year}</td><td>${x.method}</td><td>${money(x.amount)}</td><td><button type="button" onclick='showReceipt(${JSON.stringify(x)})'>Receipt</button> ${actionBtns("payments",x.id,"paymentSec")}</td></tr>`}).join("")||"<tr><td>No payments</td></tr>";
 trRows.innerHTML=db.transactions.map(x=>`<tr><td>${x.date||""}</td><td>${x.type}</td><td>${x.term} ${x.year}</td><td>${x.category||""}</td><td>${x.desc||""}</td><td>${x.method}</td><td>${money(x.amount)}</td><td>${actionBtns("transactions",x.id,"expenseSec")}</td></tr>`).join("")||"<tr><td>No transactions</td></tr>";
 renderExamInputs();renderAttendance();applyLogo();drawFeePie();drawExtraGraphs();expenseSummary();applyViewOnly()}
-let cloudReady=false,applyingCloud=false,cloudTimer=null;
+let cloudReady=false,applyingCloud=false,cloudTimer=null,lastCloudUpdate=0;
 const firebaseConfig={apiKey:"AIzaSyACyhnjjP_sn9MPqyoS72fmtFTu080MGLk",authDomain:"raj-school-ae38d.firebaseapp.com",projectId:"raj-school-ae38d",storageBucket:"raj-school-ae38d.firebasestorage.app",messagingSenderId:"406888690607",appId:"1:406888690607:web:59f4ec441a720a150d755a"};
 firebase.initializeApp(firebaseConfig);
 const cloudDoc=firebase.firestore().collection("rajSchool").doc("mainData");
-function saveCloud(){if(!cloudReady||applyingCloud||viewOnly)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(()=>{cloudDoc.set({dbJson:JSON.stringify(db),settings:settings,logoData:logoData,updatedAt:Date.now()}).then(()=>{cloudStatus.innerText="✅ Online database connected"}).catch(e=>alert("Online save failed: "+e.message))},800)}
-cloudDoc.onSnapshot(doc=>{cloudReady=true;cloudStatus.innerText="✅ Online database connected";if(doc.exists){let d=doc.data();applyingCloud=true;if(d.dbJson)db=JSON.parse(d.dbJson);else if(d.db)db=d.db;db.attendance=db.attendance||[];if(d.settings)settings={...defaultSettings,...d.settings};for(let y=2024;y<=2035;y++)if(!db.years.includes(y))db.years.push(y);db.years.sort();if(d.logoData!==undefined){logoData=d.logoData;localStorage.setItem("rajLogo",logoData)}localStorage.setItem("rajOnline1",JSON.stringify(db));localStorage.setItem("rajSettings",JSON.stringify(settings));render();applyingCloud=false}else{saveCloud()}},e=>{cloudStatus.innerText="❌ Firebase not connected";alert("Firebase connection failed: "+e.message)});
+const chunkCol=firebase.firestore().collection("rajSchoolChunks");
+function saveCloud(){if(!cloudReady||applyingCloud||viewOnly)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(async()=>{try{cloudStatus.innerText="⏳ Saving online...";let text=JSON.stringify(db),size=700000,parts=[];for(let i=0;i<text.length;i+=size)parts.push(text.slice(i,i+size));for(let i=0;i<parts.length;i++){let part=parts[i];await chunkCol.doc("chunk"+i).set({data: part})}lastCloudUpdate=Date.now();await cloudDoc.set({chunks:parts.length,settings:settings,logoData:logoData,updatedAt:lastCloudUpdate});cloudStatus.innerText="✅ Online database connected"}catch(e){cloudStatus.innerText="❌ Online save failed";alert("Online save failed: "+e.message)}},800)}
+cloudDoc.onSnapshot(async doc=>{cloudReady=true;cloudStatus.innerText="✅ Online database connected";if(!doc.exists){saveCloud();return}let d=doc.data();if(d.updatedAt&&d.updatedAt==lastCloudUpdate)return;applyingCloud=true;try{if(d.chunks){let parts=[];for(let i=0;i<d.chunks;i++){let c=await chunkCol.doc("chunk"+i).get();parts.push(c.exists?c.data().data:"")}db=JSON.parse(parts.join(""))}else if(d.dbJson)db=JSON.parse(d.dbJson);else if(d.db)db=d.db;db.attendance=db.attendance||[];if(d.settings)settings={...defaultSettings,...d.settings};for(let y=2024;y<=2035;y++)if(!db.years.includes(y))db.years.push(y);db.years.sort();if(d.logoData!==undefined){logoData=d.logoData;localStorage.setItem("rajLogo",logoData)}try{localStorage.setItem("rajOnline1",JSON.stringify(db))}catch(e){}localStorage.setItem("rajSettings",JSON.stringify(settings));render()}catch(e){alert("Online loading failed: "+e.message)}applyingCloud=false},e=>{cloudStatus.innerText="❌ Firebase not connected";alert("Firebase connection failed: "+e.message)});
 render();
 </script></body></html>

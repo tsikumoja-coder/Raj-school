@@ -1,10 +1,11 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RAJ Nursery and Primary School</title>
 <style>
-*{box-sizing:border-box}html,body{width:100%;min-height:100%}body{font-family:Arial;margin:0;background:#eef4ff}header{background:#063b8f;color:#fff;padding:12px;text-align:center}header b{color:#ffd400}
-.logo{width:90px;height:90px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}main{padding:14px;width:100%}
+*{box-sizing:border-box}html,body{width:100%;min-height:100%}body{font-family:Arial;margin:0;background:#eef4ff}header{background:#063b8f;color:#fff;padding:14px;text-align:center}header b{color:#ffd400}
+header h2{font-size:32px;line-height:1.2;margin:8px 0}
+.logo{width:100px;height:100px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}main{padding:14px;width:100%}
 .card{background:#fff;padding:15px;border-radius:14px;margin:12px 0;box-shadow:0 2px 10px #0002}input,select,button,textarea{padding:10px;margin:5px;border-radius:8px;border:1px solid #ccc;max-width:100%}
-textarea{width:98%;min-height:110px}button{background:#063b8f;color:#fff;border:0;cursor:pointer}.yellow{background:#ffd400;color:#000}.red{background:#c00}.greenBtn{background:green}.whats{background:#25D366;color:#fff}
+textarea{width:98%;min-height:110px}button{background:#063b8f;color:#fff;border:0;cursor:pointer}.yellow{background:#ffd400;color:#000}.red{background:#c00}.greenBtn{background:green}.whats{background:#25D366;color:#fff}.emailBtn{background:#6a1b9a;color:#fff}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #ccc;padding:7px;text-align:left}th{background:#063b8f;color:#fff}
 .scroll{overflow-x:auto}.section{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .grid .card{text-align:center;border-top:5px solid #ffd400;font-weight:bold;color:#063b8f}.num{font-size:25px;margin-top:8px}
@@ -12,11 +13,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .childPhoto{width:130px;height:130px;object-fit:cover;border-radius:16px;background:#eef4ff;display:block;margin:10px 0}
 .pieWrap{display:flex;gap:15px;align-items:center;flex-wrap:wrap;justify-content:center}canvas{max-width:100%;height:auto}
 .loginWrap{display:flex;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 20px #0003;margin:20px 0;width:100%}
-.loginLeft{background:linear-gradient(160deg,#042a66,#063b8f);color:#fff;flex:1;padding:30px 18px;text-align:center}.loginLeft h2{color:#ffd400}
+.loginLeft{background:linear-gradient(160deg,#042a66,#063b8f);color:#fff;flex:1;padding:30px 18px;text-align:center}.loginLeft h2{color:#ffd400;font-size:30px;line-height:1.25}
 .loginRight{flex:1.2;padding:30px 22px}.loginRight h3{color:#063b8f;font-size:26px;margin:0}.loginRight input{width:100%;padding:14px}.loginBtn{width:100%;padding:15px;font-weight:bold;font-size:17px}
 .resetBtn{width:100%;padding:13px;background:#fff;color:#063b8f;border:1px solid #063b8f;font-weight:bold}
 .dashboardWrap{display:flex;gap:14px;align-items:flex-start;width:100%}.sidebar{background:#042a66;color:#fff;border-radius:16px;padding:14px;min-width:220px;position:sticky;top:10px}
-.sidebar h3{color:#ffd400;text-align:center}.sidebar button{display:block;width:100%;text-align:left;background:transparent;padding:11px;margin:3px 0}
+.sidebar h3{color:#ffd400;text-align:center;font-size:22px}.sidebar button{display:block;width:100%;text-align:left;background:transparent;padding:11px;margin:3px 0}
 .mainDash{flex:1;min-width:0;width:100%}.topbar{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px #0002;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .topbar h3{margin:0;color:#063b8f}.yearBox{background:#eef4ff;padding:8px;border-radius:10px;font-weight:bold;color:#063b8f}
 .rowInactive td{background:red!important;color:#fff!important}.rowBursary td{background:#e6b800!important;color:#fff!important}
@@ -25,39 +26,48 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 .attPresent td{background:green!important;color:#fff!important}.attAbsent td{background:red!important;color:#fff!important}.attLate td{background:#e6b800!important;color:#fff!important}
 .returnBtn{background:#ffd400;color:#000;font-weight:bold}.extraBox{background:#eef4ff;padding:10px;border-radius:10px;margin:8px 0}
 .attClassBtn{background:#fff;color:#063b8f;border:2px solid #063b8f;font-weight:bold}.attClassBtn.activeClass{background:#ffd400;color:#000;border-color:#ffd400}
-@media(min-width:900px){main{padding:18px 22px}.grid{grid-template-columns:repeat(4,1fr)}.sidebar{min-width:250px;height:calc(100vh - 20px);overflow-y:auto}table{font-size:14px}.loginWrap{min-height:70vh}.loginLeft,.loginRight{display:flex;flex-direction:column;justify-content:center}}
-@media(max-width:700px){.loginWrap,.dashboardWrap{flex-direction:column}.sidebar{width:100%;position:static}.sidebar button{display:inline-block;width:48%;font-size:13px}table{font-size:12px}}
+.planText{white-space:pre-wrap;font-family:Arial;line-height:1.6;background:#fff;padding:12px;border-radius:10px;border:1px solid #dbe6ff}
+@media(min-width:900px){main{padding:18px 22px}.grid{grid-template-columns:repeat(4,1fr)}.sidebar{min-width:250px;height:calc(100vh - 20px);overflow-y:auto}table{font-size:14px}.loginWrap{min-height:70vh}.loginLeft,.loginRight{display:flex;flex-direction:column;justify-content:center}header h2{font-size:38px}}
+@media(max-width:700px){.loginWrap,.dashboardWrap{flex-direction:column}.sidebar{width:100%;position:static}.sidebar button{display:inline-block;width:48%;font-size:13px}table{font-size:12px}header h2{font-size:26px}.loginLeft h2{font-size:24px}}
 @media print{button,input,select,textarea,header,.sidebar{display:none}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body>
-<header><img class="logo" id="mainLogo"><h2>RAJ <b>NURSERY AND PRIMARY SCHOOL</b></h2><div>Rise And Justify</div>
-<div style="font-size:13px">P.O. BOX 1958, ARUA CITY<br>TEL: 0774 731750, 0786 157433, 0774 133910, 0774 802930<br>Email: rajnurandprischool@gmail.com</div></header>
+<header><img class="logo" id="mainLogo"><h2 id="schoolNameHeader">RAJ NURSERY AND PRIMARY SCHOOL</h2><div id="schoolMottoHeader" style="font-size:22px;font-weight:bold">Rise And Justify</div>
+<div id="schoolDetailsHeader" style="font-size:18px;line-height:1.5;font-weight:bold">P.O. BOX 1958, ARUA CITY<br>TEL: 0774 731750, 0786 157433, 0774 133910, 0774 802930<br>Email: rajnurandprischool@gmail.com</div></header>
 <main>
 <div id="loginBox" class="loginWrap">
-<div class="loginLeft"><img class="logo" id="loginLogo"><h2>RAJ NURSERY AND PRIMARY SCHOOL</h2><p><b style="color:#ffd400">Rise And Justify</b></p><p>P.O. BOX 1958, ARUA CITY</p><p id="cloudStatus">Connecting online...</p></div>
+<div class="loginLeft"><img class="logo" id="loginLogo"><h2 id="schoolNameLogin">RAJ NURSERY AND PRIMARY SCHOOL</h2><p><b id="schoolMottoLogin" style="color:#ffd400;font-size:22px">Rise And Justify</b></p><p id="schoolPoLogin" style="font-size:18px;font-weight:bold">P.O. BOX 1958, ARUA CITY</p><p id="cloudStatus">Connecting online...</p></div>
 <div class="loginRight"><h3>Welcome Back 👋</h3><p>Enter your username and password to continue.</p>
 <label><b>Username / Phone / Parent Contact</b></label><input id="u" placeholder="Enter your username">
 <label><b>Password</b></label><input id="p" type="password" placeholder="Enter your password">
 <button class="loginBtn" onclick="loginFix()">Login →</button>
+<div id="loginChoiceBox" class="extraBox" style="display:none">
+<b>This phone number is registered as both Staff and Parent.</b><br>Choose how you want to login:<br>
+<button class="greenBtn" onclick="chooseDualLogin('staff')" style="width:100%">👩‍🏫 Login as Staff</button>
+<button class="yellow" onclick="chooseDualLogin('parent')" style="width:100%">👨‍👩‍👧 Login as Parent</button>
+</div>
 <button class="resetBtn" onclick="resetLoginDetails()">Forgot / Reset Login Details</button></div></div>
 <div id="parentApp" style="display:none"></div>
 <div id="app" style="display:none"><div class="dashboardWrap">
-<div class="sidebar"><img class="logo" id="sideLogo" style="display:block;margin:auto"><h3>RAJ SCHOOL</h3>
-<button onclick="hideSections()">🏠 Dashboard</button>
-<button onclick="showSection('salaryPaySec');renderSalaryPayment()">💵 Salary Payment</button>
-<button onclick="showSection('feesPaySec');renderFeesPayment()">🧾 Fees Payment</button>
-<button onclick="showSection('studentSec')">👨‍🎓 Student Entry</button>
-<button onclick="showSection('parentSec')">👨‍👩‍👧 Parent Entry</button><button onclick="showSection('staffSec')">👩‍🏫 Staff Entry</button>
+<div class="sidebar"><img class="logo" id="sideLogo" style="display:block;margin:auto"><h3 id="schoolShortSide">RAJ SCHOOL</h3>
+<button class="adminOnly" onclick="hideSections()">🏠 Dashboard</button>
+<button class="adminOnly" onclick="showSection('salaryPaySec');renderSalaryPayment()">💵 Salary Payment</button>
+<button class="adminOnly" onclick="showSection('feesPaySec');renderFeesPayment()">🧾 Enter Fee</button>
+<button class="adminOnly" onclick="showSection('expenseEntrySec');renderExpenseEntry()">🧾 Expenses Entry</button>
+<button class="adminOnly" onclick="showSection('studentSec')">👨‍🎓 Student Entry</button>
+<button class="adminOnly" onclick="showSection('parentSec')">👨‍👩‍👧 Parent Entry</button><button class="adminOnly" onclick="showSection('staffSec')">👩‍🏫 Staff Entry</button>
 <button onclick="showSection('attendanceSec');renderAttendance()">✅ Pupil Attendance</button>
-<button onclick="showSection('designationSec')">🏷️ Designation Entry</button><button onclick="showSection('classSec')">🏫 Class Entry</button>
-<button onclick="showSection('examSec')">📝 Exam Entry</button><button onclick="showSection('paymentSec')">💰 Payment / Billing</button>
-<button onclick="showSection('expenseSec')">📒 Transactions / Expenses</button><button onclick="showSection('messageSec');renderRecipients()">📱 SMS / WhatsApp</button>
-<button onclick="showSection('reportSec')">📊 Reports</button><button onclick="showSection('settingsSec');loadSettings()">⚙️ Settings</button>
+<button class="staffOnly" onclick="showSection('staffFinanceSec');renderStaffFinance()">💰 My Financial Details</button>
+<button onclick="showSection('activitySec');renderActivityPlans()">📅 Activity Plan</button>
+<button class="adminOnly" onclick="showSection('designationSec')">🏷️ Designation Entry</button><button class="adminOnly" onclick="showSection('classSec')">🏫 Class Entry</button>
+<button class="adminOnly" onclick="showSection('examSec')">📝 Exam Entry</button><button class="adminOnly" onclick="showSection('paymentSec')">💰 Payment / Billing</button>
+<button class="adminOnly" onclick="showSection('expenseSec')">📒 Transactions / Expenses</button><button class="adminOnly" onclick="showSection('messageSec');renderRecipients()">📱 SMS / WhatsApp</button>
+<button class="adminOnly" onclick="showSection('reportSec')">📊 Reports</button><button onclick="showSection('settingsSec');loadSettings()">⚙️ Settings</button>
 <button onclick="render();alert('Refreshed')">🔄 Refresh</button><button onclick="location.reload()">🚪 Logout</button></div>
 <div class="mainDash"><div class="topbar"><h3 id="welcome">Dashboard</h3>
-<div class="yearBox">Academic Year: <select id="globalYear" onchange="setAcademicYear(this.value)"></select></div><span>🔔 👤</span></div>
+<div class="yearBox adminOnly">Academic Year: <select id="globalYear" onchange="setAcademicYear(this.value)"></select></div><span>🔔 👤</span></div>
 <div id="dashHome">
 <div class="grid">
 <div class="card">Students<div class="num" id="stTotal">0</div></div><div class="card">Parents<div class="num" id="paTotal">0</div></div>
@@ -77,6 +87,34 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="scroll"><canvas id="salaryGraph" width="700" height="340"></canvas></div>
 <p><span style="color:#063b8f">■</span> Salary paid / advance &nbsp; <span style="color:#d9ad00">■</span> Balance</p><div id="salaryTotals"></div></div>
 </div>
+<div class="card section" id="activitySec"><button class="returnBtn" onclick="hideSections()">⬅ Return</button>
+<h3>📅 School Activity Plan</h3>
+<p>Admin drafts the normal activity plan at the start of each term. All Staff and Parents can view the saved activity plan.</p>
+<div class="extraBox" id="activityAdminBox">
+<h4>✍️ Draft Activity Plan (Admin Only)</h4>
+<label><b>Title</b></label><br>
+<input id="actTitle" placeholder="e.g. Term 1 Activity Plan" style="width:98%"><br>
+<select id="actTerm"></select>
+<label>Academic Year <select id="actYear"></select></label><br>
+<label><b>Type the Activity Plan here</b></label><br>
+<textarea id="actPlan" style="min-height:260px" placeholder="Type the activity plan here...
+
+Example:
+Week 1: Opening of term, registration, cleaning
+Week 2: Classes begin, staff meeting
+Week 3: ..."></textarea><br>
+<button onclick="addNew('activity')">➕ Add New</button>
+<button class="greenBtn" onclick="saveActivityPlan()">💾 Save Activity Plan</button>
+<button class="yellow" onclick="saveActivityPlan()">✏️ Update Activity Plan</button>
+<button class="red" onclick="hideSections()">Close</button>
+</div>
+<div class="extraBox"><b>🔍 View Activity Plan</b><br>
+<select id="actViewTerm" onchange="renderActivityPlans()"></select>
+<label>Academic Year <select id="actViewYear" onchange="renderActivityPlans()"></select></label>
+<button onclick="renderActivityPlans()">👁 View</button>
+<button class="yellow" onclick="actViewTerm.value='All Terms';actViewYear.value='All Years';renderActivityPlans()">View All</button>
+<button onclick="printActivityPlans()">🖨️ Print Activity Plan</button></div>
+<div id="actList"></div></div>
 <div class="card section" id="salaryPaySec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>💵 Salary Payment</h3>
 <p>Select staff name, enter amount paid, then tap Save. It will save directly to the Staff table and deduct from the main salary balance.</p>
@@ -98,7 +136,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <h4>Salary Payment History</h4>
 <div class="scroll"><table><thead><tr><th>Date</th><th>Staff</th><th>Method</th><th>Amount Paid</th><th>Paid By</th><th>Action</th></tr></thead><tbody id="salPayRows"></tbody></table></div></div>
 <div class="card section" id="feesPaySec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
-<h3>🧾 Fees Payment</h3>
+<h3>🧾 Enter Fee</h3>
 <p>Search and select the student, check the name and class, enter amount to be paid, then tap Save. It will save directly to the student financial details and show the receipt.</p>
 <div class="extraBox"><b>🔍 Search Student</b><br>
 <input id="qSearch" placeholder="Search by name, letter, class, LIN, EMIS, parent..." onkeydown="if(event.key=='Enter')searchQuickFeesStudent()">
@@ -114,10 +152,44 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <input id="qDate" type="date">
 <select id="qMethod"><option>Cash</option><option>Mobile Money</option><option>Bank</option></select>
 <input id="qReceivedBy" placeholder="Received by"><br>
-<button class="greenBtn" onclick="saveQuickFeesPayment()">💾 Save Fees Payment</button>
+<button class="greenBtn" onclick="saveQuickFeesPayment()">💾 Save Enter Fee</button>
 <button class="yellow" onclick="previewStudentFinance(qStudent.value)">👁 Preview Student</button>
 <button class="red" onclick="hideSections()">Close</button>
 <div id="qReceipt"></div></div>
+<div class="card section" id="expenseEntrySec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
+<h3>🧾 Expenses Entry</h3>
+<p>Enter the expense, description, choose the date, the person who spent, and the designation of the person, then tap Save. It will save in the Expenses table and deduct from total collections.</p>
+<div class="extraBox" id="expEntryTotals"></div>
+<div class="extraBox"><b>👁 Preview / 🖨️ Print Expenses</b><br>
+<select id="expViewPeriod"><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Termly</option><option>Annually</option></select>
+<input id="expViewDate" type="date">
+<select id="expViewTerm"></select>
+<label>Academic Year <select id="expViewYear"></select></label><br>
+<button class="greenBtn" onclick="previewExpenses()">👁 Preview Expenses</button>
+<button class="yellow" onclick="printExpenses()">🖨️ Print Expenses</button>
+<div id="expPreview"></div></div>
+<label><b>Expense</b></label><br>
+<input id="expName" placeholder="Enter expense e.g. Food, Transport, Chalk, Rent" style="width:98%"><br>
+<label><b>Amount Spent UGX</b></label><br>
+<input id="expAmount" type="number" placeholder="Enter amount spent UGX" style="width:98%"><br>
+<label><b>Description</b></label><br>
+<textarea id="expDesc" placeholder="Enter description of the expense"></textarea><br>
+<label><b>Date of Expense</b></label><br>
+<input id="expDate" type="date"><br>
+<label><b>Person Who Spent</b></label><br>
+<select id="expPerson" onchange="setExpenseDesignation()" style="width:98%"></select><br>
+<input id="expPersonName" placeholder="Or type person name if not in staff list" style="width:98%"><br>
+<label><b>Designation of the Person Who Spent</b></label><br>
+<select id="expDesignation" style="width:98%"></select><br>
+<input id="expDesignationName" placeholder="Or type designation if not in list" style="width:98%"><br>
+<select id="expTerm"></select>
+<label>Academic Year <select id="expYear"></select></label>
+<select id="expMethod"><option>Cash</option><option>Mobile Money</option><option>Bank</option></select><br>
+<button class="greenBtn" onclick="saveExpenseEntry()">💾 Save Expense</button>
+<button class="yellow" onclick="clearExpenseEntry()">➕ Add New Expense</button>
+<button class="red" onclick="hideSections()">Close</button>
+<h4>Expenses Table</h4>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Expense</th><th>Description</th><th>Person Who Spent</th><th>Designation</th><th>Term/Year</th><th>Method</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expEntryRows"></tbody></table></div></div>
 <div class="card section" id="studentSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>1. Student Entry Form / Pupils Registration Table</h3>
 <input id="sFirst" placeholder="First name"><input id="sSecond" placeholder="Second name"><select id="sClass" onchange="renderRequirements()"></select>
@@ -127,7 +199,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <select id="sCategory"><option>Normal</option><option>Full Bursary</option><option>Other Bursary</option><option>Staff Child</option></select>
 <label>Date of Birth <input id="sDob" type="date" onchange="sAgeView.innerText='Age: '+calcAge(this.value)+' years'"></label><b id="sAgeView"></b>
 <img id="sPhotoView" class="formPhoto"><label>Student Photo <input type="file" accept="image/*" onchange="loadPhoto(this,'student')"></label>
-<select id="sParent"></select><input id="sResidence" placeholder="Residence"><select id="sTerm"></select>
+<div class="extraBox"><b>🔍 Search Parent from Parents Table</b><br>
+<input id="sParentSearch" placeholder="Search parent by name, letter, phone, email, residence, occupation..." style="width:98%" onkeydown="if(event.key=='Enter')searchParentForStudent()">
+<button type="button" onclick="searchParentForStudent()">🔍 Search Parent</button>
+<button type="button" class="yellow" onclick="sParentSearch.value='';searchParentForStudent()">Clear Parent Search</button>
+<span id="sParentSearchCount"></span><br>
+<label><b>Select Parent</b></label><br>
+<select id="sParent" style="width:98%"></select>
+<div id="sParentInfo"></div></div>
+<input id="sResidence" placeholder="Residence"><select id="sTerm"></select>
 <label>Academic Year <select id="sYear"></select></label>
 <div class="extraBox"><b>Requirements brought:</b><div id="reqBox"></div></div>
 <button onclick="addNew('student')">➕ Add New</button><button class="greenBtn" onclick="addStudent()">💾 Save</button>
@@ -141,12 +221,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div class="scroll"><table><thead><tr><th>No</th><th>Photo</th><th>Student</th><th>LIN No.</th><th>EMIS No.</th><th>Class</th><th>Gender/Age/DOB</th><th>Parent</th><th>Residence</th><th>Term/Year</th><th>Action</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
 <div class="card section" id="parentSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>2. Parent Entry Form / Parents Table</h3>
-<input id="paName" placeholder="Parent full name"><input id="paContact" placeholder="Phone / WhatsApp contact"><input id="paEmail" placeholder="Email">
+<input id="paName" placeholder="Parent full name"><input id="paContact" placeholder="Phone / WhatsApp contact"><input id="paEmail" placeholder="Email for reminders">
 <input id="paResidence" placeholder="Residence"><input id="paOccupation" placeholder="Occupation"><br>
 <button onclick="addNew('parent')">➕ Add New</button><button class="greenBtn" onclick="addParent()">💾 Save</button>
 <button class="yellow" onclick="addParent()">✏️ Update</button><button class="red" onclick="hideSections()">Close</button>
 <div class="extraBox"><b>🔍 Search Parents</b><br>
-<input id="paSearch" placeholder="Search by parent name, child name, class, contact..." onkeydown="if(event.key=='Enter')render()">
+<input id="paSearch" placeholder="Search by parent name, child name, class, contact, email..." onkeydown="if(event.key=='Enter')render()">
 <button onclick="render();showSection('parentSec')">🔍 Search</button>
 <button class="yellow" onclick="paSearch.value='';render();showSection('parentSec')">Clear Search</button>
 <span id="paSearchCount"></span></div>
@@ -158,6 +238,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <select id="stStatus"><option>ACTIVE</option><option>INACTIVE</option></select>
 <select id="stSex"><option>Male</option><option>Female</option></select><select id="stDesignation"></select><select id="stClass"></select>
 <input id="stSubject" placeholder="Subject taught"><input id="stQual" placeholder="Qualification"><input id="stResidence" placeholder="Residence">
+<div class="extraBox"><b>Is this a Class Teacher?</b><br>
+<select id="stIsClassTeacher" onchange="toggleClassTeacher()"><option value="No">No</option><option value="Yes">Yes</option></select>
+<label><b>If Yes, select Class Teacher Class (only one class)</b></label><br>
+<select id="stClassTeacherClass" style="width:98%" disabled></select>
+<p>A teacher can teach many classes below, but will be class teacher in only the one class selected above.</p></div>
 <div class="extraBox"><b>Classes taught by this teacher (select many):</b><br>
 <select id="stClasses" multiple size="5" style="width:95%"></select><br>
 <b>Subjects taught by this teacher (select many):</b><br>
@@ -173,7 +258,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <button onclick="render();showSection('staffSec')">🔍 Search</button>
 <button class="yellow" onclick="stSearch.value='';stViewClass.value='All Classes';render();showSection('staffSec')">Clear Search</button>
 <span id="stSearchCount"></span></div>
-<div class="scroll"><table><thead><tr><th>No</th><th>Photo</th><th>Staff</th><th>EMIS No.</th><th>Phone</th><th>Designation</th><th>Classes</th><th>Subjects</th><th>Full Salary</th><th>Paid</th><th>Balance</th><th>Action</th></tr></thead><tbody id="staffRows"></tbody></table></div></div>
+<div class="scroll"><table><thead><tr><th>No</th><th>Photo</th><th>Staff</th><th>EMIS No.</th><th>Phone</th><th>Designation</th><th>Class Teacher?</th><th>Classes Taught</th><th>Subjects</th><th>Full Salary</th><th>Paid</th><th>Balance</th><th>Action</th></tr></thead><tbody id="staffRows"></tbody></table></div></div>
 <div class="card section" id="attendanceSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>✅ Pupil Attendance (Class Teacher / Admin Only)</h3>
 <p>Only the <b>Administrator</b> or the <b>Class Teacher of that class</b> can mark attendance. Tap a class button, mark each pupil, then tap Save Attendance.</p>
@@ -190,6 +275,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <span id="attSearchCount"></span></div>
 <div class="extraBox" id="attSummaryBox"></div>
 <div class="scroll"><table><thead><tr><th>No</th><th>Pupil</th><th>Class</th><th>LIN No.</th><th>Attendance</th></tr></thead><tbody id="attRows"></tbody></table></div></div>
+<div class="card section" id="staffFinanceSec"><button class="returnBtn" onclick="hideSections()">⬅ Return</button>
+<h3>💰 My Financial Details</h3>
+<div id="staffFinanceView">Login as Staff to view your financial details.</div>
+<button class="yellow" onclick="printMyFinance()">🖨️ Print My Financial Details</button>
+<button class="red" onclick="hideSections()">Close</button></div>
 <div class="card section" id="designationSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>4. Designation Entry Form / Designation Table</h3>
 <input id="desName" placeholder="e.g. Head Teacher, Class Teacher, Bursar"><input id="desDesc" placeholder="Description"><br>
@@ -261,18 +351,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <input id="trAmount" type="number" placeholder="Amount UGX"><select id="trMethod"><option>Cash</option><option>Mobile Money</option><option>Bank</option></select><br>
 <button onclick="addNew('transaction')">➕ Add New</button><button class="greenBtn" onclick="addTransaction()">💾 Save</button>
 <button class="yellow" onclick="addTransaction()">✏️ Update</button><button class="red" onclick="hideSections()">Close</button>
-<div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Term/Year</th><th>Category</th><th>Description</th><th>Method</th><th>Amount</th><th>Action</th></tr></thead><tbody id="trRows"></tbody></table></div></div>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Type</th><th>Term/Year</th><th>Category</th><th>Description</th><th>Person Who Spent</th><th>Designation</th><th>Method</th><th>Amount</th><th>Action</th></tr></thead><tbody id="trRows"></tbody></table></div></div>
 <div class="card section" id="messageSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
-<h3>📱 Message Centre: SMS and WhatsApp</h3>
-<p>Admin can message Parents and Staff. For WhatsApp bulk, tap each person's green button.</p>
-<label>Send To: <select id="msgAudience" onchange="renderRecipients()">
+<h3>📱 Message Centre: SMS, WhatsApp and Email</h3>
+<p>Admin can message Parents and Staff. <b>Fee + Requirements Reminder</b> prepares all parents at once. Each parent gets their own child fees balance and uncleared requirements by WhatsApp, SMS, or Email if email is saved in Parent Entry.</p>
+<label>Send To: <select id="msgAudience" onchange="feeReminderMode=false;renderRecipients()">
 <option value="parents">All Parents</option><option value="staff">All Staff</option>
 <option value="all">All Parents and Staff</option><option value="one">One Person</option></select></label>
 <select id="msgPerson" style="display:none"></select><br>
-<textarea id="msgText" placeholder="Write message here..."></textarea><br>
+<textarea id="msgText" placeholder="Write message here... For Fee Reminder, tap Fee + Requirements Reminder and each parent will get their own child balances added automatically."></textarea><br>
 <button onclick="sendSMS()">📩 Send SMS</button>
 <button class="whats" onclick="prepareWhatsApp()">💬 Prepare WhatsApp List</button>
-<button class="yellow" onclick="feeReminder()">💰 Fee Balance Reminder</button>
+<button class="emailBtn" onclick="prepareEmailList()">📧 Prepare Email List</button><br>
+<button class="yellow" onclick="feeReminder()">💰 Fee + Requirements Reminder: All Parents</button>
+<button class="emailBtn" onclick="emailAllParentsReminder()">📧 Email All Parents With Email</button>
 <button class="red" onclick="hideSections()">Close</button><div id="msgList"></div></div>
 <div class="card section" id="reportSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>Reports</h3>
@@ -286,15 +378,36 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 <div id="reportView" class="scroll"></div><div id="reportCardView"></div></div>
 <div class="card section" id="settingsSec"><button class="returnBtn" onclick="hideSections()">⬅ Return to Dashboard</button>
 <h3>⚙️ Settings</h3>
+<div class="extraBox" id="myLoginBox">
+<h4>🔐 Reset My Login Details</h4>
+<p id="myLoginInfo">Login first, then reset only your own login details here.</p>
+<input id="myNewUsername" placeholder="New username (Admin only)" style="display:none">
+<input id="myCurrentPass" type="password" placeholder="Your current password">
+<input id="myNewPass" type="password" placeholder="Your new password">
+<input id="myConfirmPass" type="password" placeholder="Confirm your new password">
+<button class="greenBtn" onclick="saveMyLogin()">💾 Save My Login Details</button>
+</div>
+<div id="adminSettingsBox">
+<div class="extraBox"><h4>🏫 School Details</h4>
+<label><b>School Name</b></label><br><input id="setSchoolName" placeholder="School name" style="width:98%"><br>
+<label><b>Short School Name for Dashboard Menu</b></label><br><input id="setSchoolShort" placeholder="e.g. RAJ SCHOOL" style="width:98%"><br>
+<label><b>Motto</b></label><br><input id="setSchoolMotto" placeholder="School motto" style="width:98%"><br>
+<label><b>P.O. Box / Address</b></label><br><input id="setSchoolPo" placeholder="P.O. BOX, Town / City" style="width:98%"><br>
+<label><b>Telephone Numbers</b></label><br><input id="setSchoolTel" placeholder="Telephone numbers" style="width:98%"><br>
+<label><b>Email</b></label><br><input id="setSchoolEmail" placeholder="School email" style="width:98%"><br>
+<label><b>Other School Details</b></label><br><textarea id="setSchoolOther" placeholder="Any other school details to show on heading"></textarea><br>
+<button class="greenBtn" onclick="saveSchoolDetails()">💾 Save School Details</button></div>
 <p>School Logo: <input type="file" accept="image/*" onchange="loadLogo(this)"></p>
 <label>Academic Year <select id="setYear" onchange="setAcademicYear(this.value)"></select></label><br>
 <input id="setAdminUser" placeholder="Admin username"><input id="setAdminPass" type="password" placeholder="Admin password">
-<input id="setTeacherPass" type="password" placeholder="Teacher password"><input id="setParentPass" type="password" placeholder="Parent password">
+<input id="setTeacherPass" type="password" placeholder="Default Staff password">
+<input id="setParentPass" type="password" placeholder="Default Parent password">
 <input id="setViewerPass" type="password" placeholder="View-only password">
 <input id="currentAdminPass" type="password" placeholder="Current admin password">
 <button class="greenBtn" onclick="saveSettings()">💾 Save Login Details</button>
-<button class="yellow" onclick="resetLoginDetails()">🔄 Reset Login Details</button>
+<button class="yellow" onclick="resetLoginDetails()">🔄 Reset Default Login Details</button>
 <button class="yellow" onclick="compressAllPhotos()">🗜️ Compress Old Photos</button>
+</div>
 <button class="red" onclick="hideSections()">Close</button></div>
 </div></div></div>
 <div id="previewBox" style="display:none;position:fixed;inset:0;background:#0008;z-index:999;overflow:auto;padding:14px">
@@ -304,7 +417,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid 
 </div></div>
 </main>
 <script>
-let logoData=localStorage.getItem("rajLogo")||"",editId={},tempPhoto={student:"",staff:""},viewOnly=false,currentRole="",currentStaff=null;
+let logoData=localStorage.getItem("rajLogo")||"",editId={},tempPhoto={student:"",staff:""},viewOnly=false,currentRole="",currentStaff=null,currentParent=null,pendingDual=null,feeReminderMode=false;
 const ALL_SUBJECTS=["Mathematical Concept","Language Development I","Language Development II","Health Habit","Reading","English","Mathematics","Literacy 1A","Literacy 1B","Religious Education (R.E)","Science","Social Studies and Religious Education (R.E)"];
 stSubjects.innerHTML=ALL_SUBJECTS.map(s=>`<option>${s}</option>`).join("");
 function sectionOf(cls){let c=(window.db?db.classes:[]).find(x=>x.name==cls);return c?c.section:""}
@@ -314,27 +427,96 @@ let list=[ream,"1 bar of soap","1 litre of liquid soap","1 litre of jik","3 kg o
 if(sectionOf(cls)=="Nursery")list.push("Omo detergent","A pair of gloves");return list}
 function renderRequirements(keep){let checked=keep?[...document.querySelectorAll(".reqCheck:checked")].map(x=>x.value):[];reqBox.innerHTML=requirementsForClass(sClass.value).map(r=>`<label style="display:block"><input type="checkbox" class="reqCheck" value="${r}" ${checked.includes(r)?"checked":""}> ${r}</label>`).join("")}
 function applyLogo(){["mainLogo","loginLogo","sideLogo"].forEach(id=>{let e=document.getElementById(id);if(e){e.src=logoData;e.style.display=logoData?(id=="sideLogo"?"block":"inline-block"):"none"}})}
+function school(){return settings.school||defaultSettings.school}
+function applySchoolDetails(){let s=school();document.title=s.name;
+schoolNameHeader.innerText=s.name;schoolMottoHeader.innerText=s.motto;
+schoolDetailsHeader.innerHTML=`${s.po}<br>TEL: ${s.tel}<br>Email: ${s.email}${s.other?"<br>"+s.other.replace(/\n/g,"<br>"):""}`;
+schoolNameLogin.innerText=s.name;schoolMottoLogin.innerText=s.motto;schoolPoLogin.innerText=s.po;
+schoolShortSide.innerText=s.short||s.name}
 function compressPhoto(src,cb){let img=new Image();img.onload=()=>{let max=320,scale=Math.min(1,max/Math.max(img.width,img.height));let c=document.createElement("canvas");c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.65))};img.onerror=()=>cb(src);img.src=src}
 function loadLogo(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{compressPhoto(e.target.result,small=>{logoData=small;localStorage.setItem("rajLogo",logoData);applyLogo();saveCloud();alert("Logo compressed and saved online")})};r.readAsDataURL(f)}
 async function compressAllPhotos(){let list=[...db.students,...db.staff].filter(x=>x.photo&&x.photo.length>60000);if(logoData.length>60000)await new Promise(done=>compressPhoto(logoData,small=>{logoData=small;localStorage.setItem("rajLogo",logoData);done()}));if(!list.length){save();render();return alert("Photos are already small")}alert("Compressing "+list.length+" old photos. Wait...");for(let x of list){await new Promise(done=>compressPhoto(x.photo,small=>{x.photo=small;done()}))}save();render();showSection("settingsSec");alert("Old photos compressed and saved online")}
-function heading(){return `<div style="text-align:center">${logoData?`<img src="${logoData}" style="width:70px;height:70px;object-fit:contain">`:""}<h3 style="margin:4px">RAJ NURSERY AND PRIMARY SCHOOL</h3><p style="margin:2px">Rise And Justify<br>P.O. BOX 1958, ARUA CITY<br>TEL: 0774 731750, 0786 157433, 0774 133910, 0774 802930<br>Email: rajnurandprischool@gmail.com</p></div>`}
+function heading(){let s=school();return `<div style="text-align:center">${logoData?`<img src="${logoData}" style="width:90px;height:90px;object-fit:contain">`:""}<h2 style="margin:4px;font-size:30px;line-height:1.2">${s.name}</h2><p style="margin:2px;font-size:20px;line-height:1.45;font-weight:bold">${s.motto}<br>${s.po}<br>TEL: ${s.tel}<br>Email: ${s.email}${s.other?"<br>"+s.other.replace(/\n/g,"<br>"):""}</p></div>`}
 const defaultClasses=[["Baby Class","Nursery"],["Middle Class","Nursery"],["Top Class","Nursery"],["Primary One (P.1)","Lower Primary"],["Primary Two (P.2)","Lower Primary"],["Primary Three (P.3)","Lower Primary"],["Primary Four (P.4)","Upper Primary"],["Primary Five (P.5)","Upper Primary"],["Primary Six (P.6)","Upper Primary"],["Primary Seven (P.7)","Upper Primary"]];
 function subjects(cls){let sec=sectionOf(cls);
 if(sec=="Nursery")return["Mathematical Concept","Language Development I","Language Development II","Health Habit","Reading"];
 if(sec=="Lower Primary")return["English","Mathematics","Literacy 1A","Literacy 1B","Religious Education (R.E)","Reading"];
 return["English","Mathematics","Science","Social Studies and Religious Education (R.E)"]}
-let db=JSON.parse(localStorage.getItem("rajOnline1")||"null")||{students:[],parents:[],staff:[],designations:[{id:1,name:"Head Teacher",desc:""},{id:2,name:"Class Teacher",desc:""},{id:3,name:"Bursar",desc:""}],classes:defaultClasses.map((c,i)=>({id:i+1,name:c[0],section:c[1],teacher:""})),terms:["Term 1","Term 2","Term 3"],years:[],exams:{},payments:[],billing:[],transactions:[],attendance:[],salaryPayments:[]};
-db.attendance=db.attendance||[];db.salaryPayments=db.salaryPayments||[];
-let defaultSettings={adminUser:"admin",adminPass:"raj123",teacherPass:"1234",parentPass:"1234",viewerPass:"view123",academicYear:new Date().getFullYear()};
+let db=JSON.parse(localStorage.getItem("rajOnline1")||"null")||{students:[],parents:[],staff:[],designations:[{id:1,name:"Head Teacher",desc:""},{id:2,name:"Class Teacher",desc:""},{id:3,name:"Bursar",desc:""}],classes:defaultClasses.map((c,i)=>({id:i+1,name:c[0],section:c[1],teacher:""})),terms:["Term 1","Term 2","Term 3"],years:[],exams:{},payments:[],billing:[],transactions:[],attendance:[],salaryPayments:[],activityPlans:[]};
+db.attendance=db.attendance||[];db.salaryPayments=db.salaryPayments||[];db.activityPlans=db.activityPlans||[];
+let defaultSettings={adminUser:"admin",adminPass:"raj123",teacherPass:"1234",parentPass:"1234",viewerPass:"view123",academicYear:new Date().getFullYear(),school:{name:"RAJ NURSERY AND PRIMARY SCHOOL",short:"RAJ SCHOOL",motto:"Rise And Justify",po:"P.O. BOX 1958, ARUA CITY",tel:"0774 731750, 0786 157433, 0774 133910, 0774 802930",email:"rajnurandprischool@gmail.com",other:""}};
 let settings={...defaultSettings,...JSON.parse(localStorage.getItem("rajSettings")||"{}")};
+settings.school={...defaultSettings.school,...(settings.school||{})};
 for(let y=2024;y<=2035;y++)if(!db.years.includes(y))db.years.push(y);db.years.sort();
 const save=()=>{if(viewOnly)return alert("View-only mode: you cannot edit");try{localStorage.setItem("rajOnline1",JSON.stringify(db))}catch(e){}saveCloud()},money=n=>"UGX "+Number(n||0).toLocaleString(),$=id=>document.getElementById(id);
-payDate.value=trDate.value=attDate.value=finDate.value=salDate.value=qDate.value=new Date().toISOString().slice(0,10);repMonth.value=new Date().toISOString().slice(0,7);applyLogo();
+payDate.value=trDate.value=attDate.value=finDate.value=salDate.value=qDate.value=expDate.value=expViewDate.value=new Date().toISOString().slice(0,10);repMonth.value=new Date().toISOString().slice(0,7);applyLogo();applySchoolDetails();
+function toggleClassTeacher(){stClassTeacherClass.disabled=stIsClassTeacher.value!="Yes"}
+function classTeacherText(x){return x.isClassTeacher=="Yes"&&x.classTeacherClass?"Yes - "+x.classTeacherClass:"No"}
+function escapeHtml(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function activityPlansList(term,year){return (db.activityPlans||[]).filter(x=>(!term||term=="All Terms"||x.term==term)&&(!year||year=="All Years"||String(x.year)==String(year))).slice().sort((a,b)=>String(b.year).localeCompare(String(a.year))||String(a.term).localeCompare(String(b.term))||Number(b.id)-Number(a.id))}
+function activityPlanHTML(x,showButtons){return `<div class="card"><h3 style="color:#063b8f;margin:4px 0">📅 ${escapeHtml(x.title||"Activity Plan")}</h3>
+<p><b>${escapeHtml(x.term)} ${escapeHtml(x.year)}</b>${x.updatedAt?"<br>Last updated: "+escapeHtml(x.updatedAt):""}</p>
+<div class="planText">${escapeHtml(x.plan)}</div>
+${showButtons&&currentRole=="admin"?`<button type="button" class="yellow" onclick="editActivityPlan('${x.id}')">✏️ Edit</button> <button type="button" class="red" onclick="deleteActivityPlan('${x.id}')">Delete</button>`:""}
+</div>`}
+function activityPlansHTML(){let list=activityPlansList("All Terms","All Years");
+return `<div class="card"><h3>📅 School Activity Plan</h3>${list.length?list.map(x=>activityPlanHTML(x,false)).join(""):"<p>No activity plan saved yet. Admin will draft it at the start of term.</p>"}</div>`}
+function renderActivityPlans(){db.activityPlans=db.activityPlans||[];
+if(activityAdminBox)activityAdminBox.style.display=currentRole=="admin"?"block":"none";
+let term=actViewTerm?actViewTerm.value:"All Terms",year=actViewYear?actViewYear.value:"All Years";
+let list=activityPlansList(term,year);
+actList.innerHTML=list.length?list.map(x=>activityPlanHTML(x,true)).join(""):"<div class='card'>No activity plan found for this term/year. "+(currentRole=="admin"?"Draft it above and tap Save Activity Plan.":"Admin has not saved it yet.")+"</div>"}
+function clearActivityForm(){editId.activity=null;actTitle.value="";actPlan.value="";if(db.terms.length)actTerm.value=db.terms[0];actYear.value=settings.academicYear;actTitle.focus()}
+function saveActivityPlan(){if(currentRole!="admin")return alert("Only Admin can draft, save, or edit Activity Plan. Staff and Parents can view it.");
+if(viewOnly)return alert("View-only mode: you cannot edit");
+if(!actPlan.value.trim())return alert("Type the activity plan in the big space first");
+let title=actTitle.value.trim()||(actTerm.value+" "+actYear.value+" Activity Plan");
+let obj={id:Date.now(),title:title,term:actTerm.value,year:actYear.value,plan:actPlan.value.trim(),updatedAt:new Date().toLocaleString()};
+db.activityPlans=db.activityPlans||[];
+if(editId.activity){let i=db.activityPlans.findIndex(x=>String(x.id)==String(editId.activity));if(i>=0){obj.id=db.activityPlans[i].id;db.activityPlans[i]={...db.activityPlans[i],...obj}}else db.activityPlans.push(obj);editId.activity=null}
+else db.activityPlans.push(obj);
+save();render();showSection("activitySec");actViewTerm.value=obj.term;actViewYear.value=obj.year;renderActivityPlans();
+alert("Activity Plan saved online. All Staff and Parents can now view it.")}
+function editActivityPlan(id){if(currentRole!="admin")return alert("Only Admin can edit Activity Plan");
+let x=(db.activityPlans||[]).find(v=>String(v.id)==String(id));if(!x)return alert("Activity plan not found");
+editId.activity=x.id;showSection("activitySec");actTitle.value=x.title||"";actTerm.value=x.term;actYear.value=x.year;actPlan.value=x.plan||"";actPlan.focus();
+alert("Activity plan loaded. Edit it and tap Update Activity Plan.")}
+function deleteActivityPlan(id){if(currentRole!="admin")return alert("Only Admin can delete Activity Plan");
+if(confirm("Delete this activity plan?")){db.activityPlans=(db.activityPlans||[]).filter(x=>String(x.id)!=String(id));save();render();showSection("activitySec");renderActivityPlans();alert("Activity plan deleted")}}
+function printActivityPlans(){let term=actViewTerm?actViewTerm.value:"All Terms",year=actViewYear?actViewYear.value:"All Years";
+let list=activityPlansList(term,year);
+printWindow("Activity Plan",heading()+`<h3 style="text-align:center">SCHOOL ACTIVITY PLAN</h3>`+(list.length?list.map(x=>activityPlanHTML(x,false)).join(""):"<p>No activity plan saved yet.</p>"))}
+function staffFinanceHTML(x){let sal=Number(x.salary||0),paid=Number(x.advance||0),bal=sal-paid;
+let history=(db.salaryPayments||[]).filter(v=>String(v.staffId)==String(x.id)).slice().reverse();
+return `${heading()}<h3 style="text-align:center">MY FINANCIAL DETAILS</h3>
+${x.photo?`<img class="childPhoto" src="${x.photo}">`:""}
+<p><b>Staff:</b> ${x.name}<br><b>EMIS No.:</b> ${x.emis||""}<br><b>Phone:</b> ${x.phone||""}<br><b>Status:</b> ${x.status||"ACTIVE"}<br><b>Designation:</b> ${x.designation||""}<br><b>Class Teacher:</b> ${classTeacherText(x)}<br><b>Classes Taught:</b> ${(x.classes&&x.classes.length?x.classes.join(", "):x.cls||"")}<br><b>Subjects:</b> ${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}</p>
+<div class="grid"><div class="card">Full Salary<div class="num">${money(sal)}</div></div>
+<div class="card">Salary Paid / Advance<div class="num">${money(paid)}</div>${pct(paid,sal)}%</div>
+<div class="card">Salary Balance<div class="num">${money(bal)}</div>${pct(bal,sal)}%</div></div>
+<h4>My Salary Payment History</h4><div class="scroll"><table><tr><th>Date</th><th>Method</th><th>Amount Paid</th><th>Total Paid</th><th>Balance</th><th>Paid By</th><th>Action</th></tr>
+${history.map(v=>`<tr><td>${v.date||""}</td><td>${v.method||""}</td><td>${money(v.amount)}</td><td>${money(v.totalPaid)}</td><td>${money(v.balance)}</td><td>${v.paidBy||""}</td><td><button type="button" onclick="printSalarySlip('${v.id}')">🖨️ Slip</button></td></tr>`).join("")||"<tr><td>No salary payment history yet. Paid amount above is from Staff Entry.</td></tr>"}</table></div>`}
+function renderStaffFinance(){if(currentRole!="staff"||!currentStaff){staffFinanceView.innerHTML="Login as Staff to view your financial details.";return}
+let x=db.staff.find(v=>String(v.id)==String(currentStaff.id))||currentStaff;currentStaff=x;
+staffFinanceView.innerHTML=staffFinanceHTML(x)}
+function printMyFinance(){if(currentRole!="staff"||!currentStaff)return alert("Login as Staff first");
+let x=db.staff.find(v=>String(v.id)==String(currentStaff.id))||currentStaff;
+printWindow("My Financial Details",staffFinanceHTML(x))}
 function searchMatch(query,text,name){query=String(query||"").trim().toLowerCase();if(!query)return true;text=String(text||"").toLowerCase();name=String(name||"").toLowerCase();
 if(query.length==1)return name.split(/\s+/).some(w=>w.startsWith(query))||text.includes(query);
 return query.split(/\s+/).every(word=>text.includes(word))}
-function allFields(obj,extra){let copy={...obj};delete copy.photo;return (JSON.stringify(copy)+" "+(extra||"")).toLowerCase()}
-function studentSearchText(s){return allFields(s,(parentOf(s).name||"")+" "+(parentOf(s).contact||"")+" "+calcAge(s.dob))}
+function allFields(obj,extra){let copy={...obj};delete copy.photo;delete copy.password;return (JSON.stringify(copy)+" "+(extra||"")).toLowerCase()}
+function studentSearchText(s){return allFields(s,(parentOf(s).name||"")+" "+(parentOf(s).contact||"")+" "+(parentOf(s).email||"")+" "+calcAge(s.dob))}
+function parentSearchText(x){return allFields(x,childrenOf(x).map(c=>c.name+" "+c.cls+" "+(c.lin||"")+" "+(c.emis||"")).join(" "))}
+function renderParentOptions(){let old=sParent.value,q=sParentSearch?sParentSearch.value:"";
+let list=db.parents.filter(x=>searchMatch(q,parentSearchText(x),x.name+" "+childrenOf(x).map(c=>c.name).join(" "))).sort((a,b)=>a.name.localeCompare(b.name));
+sParent.innerHTML=list.map(x=>`<option value="${x.id}">${x.name} - ${x.contact}${x.email?" - "+x.email:""}${childrenOf(x).length?" - Child: "+childrenOf(x).map(c=>c.name+" ("+c.cls+")").join(", "):""}</option>`).join("")||"<option value=''>No parent found. Add parent first in Parent Entry</option>";
+if(list.some(x=>String(x.id)==String(old)))sParent.value=old;
+if(sParentSearchCount)sParentSearchCount.innerText=" Found: "+list.length+" parent(s)";
+let par=db.parents.find(x=>String(x.id)==String(sParent.value));
+if(sParentInfo)sParentInfo.innerHTML=par?`<b>Selected Parent:</b> ${par.name}<br>Phone: ${par.contact||""}<br>Email: ${par.email||"No email"}<br>Residence: ${par.residence||""}<br>Occupation: ${par.occupation||""}`:"";
+return list.length}
+function searchParentForStudent(){if(currentRole=="staff")return alert("Admin only");let n=renderParentOptions();showSection("studentSec");if(!n)alert("No parent found in Parents Table. Check spelling or add the parent in Parent Entry first.");else if(sParentSearch.value.trim())alert(n+" parent(s) fetched from Parents Table. Select the correct parent below.")}
 function studentOptionsByClass(query){let list=db.students.filter(s=>searchMatch(query,studentSearchText(s),s.name));
 if(!list.length)return {html:"<option value=''>No student found</option>",count:0};
 let html=db.classes.map(cl=>{let pupils=list.filter(s=>s.cls==cl.name).sort((a,b)=>a.name.localeCompare(b.name));
@@ -357,22 +539,34 @@ let spent=expenses+salariesPaid;
 return {fees,otherIncome,collections,expenses,salariesPaid,spent,balance:collections-spent}}
 function allowedAttendanceClasses(){if(currentRole=="admin")return db.classes.map(c=>c.name);
 if(currentRole!="staff"||!currentStaff)return [];
+if(currentStaff.isClassTeacher=="Yes"&&currentStaff.classTeacherClass)return [currentStaff.classTeacherClass];
 let name=String(currentStaff.name||"").trim().toLowerCase(),phone=normPhone(currentStaff.phone);
 let byClassTeacher=db.classes.filter(c=>{let t=String(c.teacher||"").trim().toLowerCase();return t&&(t==name||normPhone(t)==phone||t.includes(name)||name.includes(t))}).map(c=>c.name);
 if(byClassTeacher.length)return byClassTeacher;
 if(String(currentStaff.designation||"").toLowerCase().includes("class teacher"))return (currentStaff.classes&&currentStaff.classes.length?currentStaff.classes:[currentStaff.cls]).filter(Boolean);
 return []}
 function canMarkAttendance(cls){return !viewOnly&&allowedAttendanceClasses().includes(cls)}
-function setAcademicYear(y){if(viewOnly){globalYear.value=settings.academicYear;return alert("View-only mode: you cannot edit")}settings.academicYear=Number(y);localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();render();alert("Academic Year set to "+y)}
-function hideSections(){document.querySelectorAll(".section").forEach(e=>e.style.display="none");dashHome.style.display="block";scrollTo({top:0,behavior:"smooth"})}
-function showSection(id){if(viewOnly&&(id=="settingsSec"||id=="messageSec"))return alert("View-only mode: this section is for Admin only");document.querySelectorAll(".section").forEach(e=>e.style.display="none");dashHome.style.display="none";$(id).style.display="block";$(id).scrollIntoView({behavior:"smooth"})}
+function setAcademicYear(y){if(currentRole=="staff")return alert("Admin only");if(viewOnly){globalYear.value=settings.academicYear;return alert("View-only mode: you cannot edit")}settings.academicYear=Number(y);localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();render();alert("Academic Year set to "+y)}
+function applyRolePermissions(){let staffOnly=currentRole=="staff";
+document.querySelectorAll(".adminOnly").forEach(e=>e.style.display=staffOnly?"none":"");
+document.querySelectorAll(".staffOnly").forEach(e=>e.style.display=staffOnly?"":"none");
+if(activityAdminBox)activityAdminBox.style.display=currentRole=="admin"?"block":"none";
+if(staffOnly){dashHome.style.display="none";
+document.querySelectorAll(".section").forEach(e=>{if(e.id!="attendanceSec"&&e.id!="settingsSec"&&e.id!="staffFinanceSec"&&e.id!="activitySec")e.style.display="none"});
+if(adminSettingsBox)adminSettingsBox.style.display="none"}}
+function hideSections(){if(currentRole=="staff"){showSection("attendanceSec");renderAttendance();return}
+document.querySelectorAll(".section").forEach(e=>e.style.display="none");dashHome.style.display="block";scrollTo({top:0,behavior:"smooth"})}
+function showSection(id){if(currentRole=="staff"&&id!="attendanceSec"&&id!="settingsSec"&&id!="staffFinanceSec"&&id!="activitySec")return alert("Admin only. Staff can only view Pupil Attendance, My Financial Details, Activity Plan, Settings, Refresh and Logout.");
+if(viewOnly&&(id=="settingsSec"||id=="messageSec"))return alert("View-only mode: this section is for Admin only");document.querySelectorAll(".section").forEach(e=>e.style.display="none");dashHome.style.display="none";$(id).style.display="block";applyRolePermissions();$(id).style.display="block";$(id).scrollIntoView({behavior:"smooth"})}
 function calcAge(dob){if(!dob)return "";let d=new Date(dob),t=new Date(),a=t.getFullYear()-d.getFullYear(),m=t.getMonth()-d.getMonth();if(m<0||(m==0&&t.getDate()<d.getDate()))a--;return a}
 function loadPhoto(input,type){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{compressPhoto(e.target.result,small=>{tempPhoto[type]=small;$(type=="student"?"sPhotoView":"stPhotoView").src=small;alert("Photo compressed and ready")})};r.readAsDataURL(f)}
 function calcSalaryBalance(){stBalanceView.innerText="Balance: "+money(Number(stSalary.value||0)-Number(stAdvance.value||0))}
 function selectedValues(id){return [...$(id).selectedOptions].map(o=>o.value)}
 function setSelected(id,vals){[...$(id).options].forEach(o=>o.selected=(vals||[]).includes(o.value))}
-function applyViewOnly(){document.querySelectorAll("#app input,#app textarea,#app select,#app button").forEach(e=>{e.disabled=false;e.style.opacity=""});if(!viewOnly)return;document.querySelectorAll("#app input,#app textarea").forEach(e=>{if(!["sSearch","stSearch","paSearch","attSearch","billSearch","paySearch","salSearch","qSearch","repMonth"].includes(e.id))e.disabled=true});document.querySelectorAll("#app select").forEach(e=>{if(!["sViewClass","stViewClass","repType","repClass","repTerm","repYear","repExam","exTerm","exYear","exType","graphTerm","graphYear","attClass","finPeriod","salStaff","qStudent","qTerm","qYear"].includes(e.id))e.disabled=true});document.querySelectorAll("#app button").forEach(b=>{if(/Save|Update|Delete|Add New|Send|Prepare|Reminder|Carry|Mark All|Compress/.test(b.innerText)){b.disabled=true;b.style.opacity="0.4"}})}
+function applyViewOnly(){document.querySelectorAll("#app input,#app textarea,#app select,#app button").forEach(e=>{e.disabled=false;e.style.opacity=""});if(!viewOnly)return;document.querySelectorAll("#app input,#app textarea").forEach(e=>{if(!["sSearch","stSearch","paSearch","attSearch","billSearch","paySearch","salSearch","qSearch","repMonth","expViewDate","sParentSearch"].includes(e.id))e.disabled=true});document.querySelectorAll("#app select").forEach(e=>{if(!["sViewClass","stViewClass","repType","repClass","repTerm","repYear","repExam","exTerm","exYear","exType","graphTerm","graphYear","attClass","finPeriod","salStaff","qStudent","qTerm","qYear","expViewPeriod","expViewTerm","expViewYear","sParent","actViewTerm","actViewYear"].includes(e.id))e.disabled=true});document.querySelectorAll("#app button").forEach(b=>{if(/Save|Update|Delete|Add New|Send|Prepare|Reminder|Carry|Mark All|Compress|Email/.test(b.innerText)&&!/Search Parent|Clear Parent/.test(b.innerText)){b.disabled=true;b.style.opacity="0.4"}})}
 function normPhone(x){let n=String(x||"").replace(/\D/g,"");if(n.startsWith("256"))n="0"+n.slice(3);return n}
+function staffPassword(x){return x&&x.password?x.password:settings.teacherPass}
+function parentPassword(x){return x&&x.password?x.password:settings.parentPass}
 function attRowClass(st){return st=="Present"?"attPresent":st=="Absent"?"attAbsent":"attLate"}
 function attCounts(sid,filter){let list=(db.attendance||[]).filter(a=>String(a.studentId)==String(sid)&&filter(a));return {present:list.filter(a=>a.status=="Present").length,absent:list.filter(a=>a.status=="Absent").length,late:list.filter(a=>a.status=="Late").length,total:list.length}}
 function attText(c){return `Present: <b>${c.present}</b> | Absent: <b>${c.absent}</b> | Late: <b>${c.late}</b> | Total days marked: <b>${c.total}</b>`}
@@ -382,44 +576,128 @@ let week=attCounts(s.id,a=>a.date>=mon&&a.date<=sun),monC=attCounts(s.id,a=>Stri
 let recent=(db.attendance||[]).filter(a=>String(a.studentId)==String(s.id)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10);
 return `<h4>Attendance</h4><p><b>This Week:</b> ${attText(week)}<br><b>This Month:</b> ${attText(monC)}<br><b>This Term (${s.term} ${s.year}):</b> ${attText(term)}<br><b>This Year (${s.year}):</b> ${attText(year)}</p>
 <div class="scroll"><table><tr><th>Date</th><th>Term/Year</th><th>Status</th></tr>${recent.map(a=>`<tr class="${attRowClass(a.status)}"><td>${a.date}</td><td>${a.term} ${a.year}</td><td>${a.status}</td></tr>`).join("")||"<tr><td>No attendance marked yet</td></tr>"}</table></div>`}
-function loginFix(){
-u.value=u.value.trim();p.value=p.value.trim();
-if(u.value.toLowerCase()=="admin"&&p.value=="raj123"){viewOnly=false;currentRole="admin";currentStaff=null;loginBox.style.display="none";app.style.display="block";welcome.innerText="Admin Dashboard";render();hideSections();return}
-if(u.value.toLowerCase()=="viewer"&&p.value==(settings.viewerPass||"view123")){viewOnly=true;currentRole="viewer";currentStaff=null;loginBox.style.display="none";app.style.display="block";welcome.innerText="View-Only Dashboard";render();hideSections();return}
-let staff=db.staff.find(x=>normPhone(x.phone)==normPhone(u.value));if(staff)u.value=staff.phone;
-let par=db.parents.find(x=>normPhone(x.contact)==normPhone(u.value));if(par)u.value=par.contact;
-login();}
-function login(){
-if((u.value.trim().toLowerCase()=="admin"&&p.value.trim()=="raj123")||(u.value.trim().toLowerCase()==String(settings.adminUser).toLowerCase()&&p.value.trim()==settings.adminPass)){viewOnly=false;currentRole="admin";currentStaff=null;loginBox.style.display="none";app.style.display="block";welcome.innerText="Admin Dashboard";render();hideSections();return}
-if(u.value.trim().toLowerCase()=="viewer"&&p.value.trim()==(settings.viewerPass||"view123")){viewOnly=true;currentRole="viewer";currentStaff=null;loginBox.style.display="none";app.style.display="block";welcome.innerText="View-Only Dashboard";render();hideSections();alert("View-only mode: you can see information but you cannot edit");return}
-let t=db.staff.find(x=>x.phone==u.value.trim());if(t&&p.value==settings.teacherPass){viewOnly=false;currentRole="staff";currentStaff=t;loginBox.style.display="none";app.style.display="block";welcome.innerText="Teacher Dashboard: "+t.name;render();showSection("attendanceSec");renderAttendance();return}
-let par=db.parents.find(x=>x.contact==u.value.trim());
-if(par&&p.value==settings.parentPass){currentRole="parent";currentStaff=null;loginBox.style.display="none";parentApp.style.display="block";
-let kids=db.students.filter(s=>s.parentId==par.id);
-parentApp.innerHTML=`<div class="card">${heading()}<h3>Parent Dashboard: ${par.name}</h3><button onclick="location.reload()">Logout</button></div>`+kids.map(s=>{
-let pays=db.payments.filter(x=>x.studentId==s.id),bills=db.billing.filter(x=>x.studentId==s.id);
-let totalPaid=pays.reduce((a,b)=>a+b.amount,0),totalBilled=bills.reduce((a,b)=>a+Number(b.amount||0),0);
+function childInfoHTML(s,par){let pays=db.payments.filter(x=>String(x.studentId)==String(s.id)),bills=db.billing.filter(x=>String(x.studentId)==String(s.id));
+let totalPaid=pays.reduce((a,b)=>a+Number(b.amount||0),0),totalBilled=bills.reduce((a,b)=>a+Number(b.amount||0),0);
 let uncleared=requirementsForClass(s.cls).filter(r=>!(s.requirements||[]).includes(r));
-return `<div class="card"><h3>${s.name} - ${s.cls}</h3>${s.photo?`<img class="childPhoto" src="${s.photo}">`:"<p>No photo yet</p>"}<p><b>LIN No.:</b> ${s.lin||""}<br><b>EMIS No.:</b> ${s.emis||""}<br><b>Status:</b> ${s.status||"ACTIVE"}<br><b>Total Billed:</b> ${money(totalBilled)}<br><b>Total Paid:</b> ${money(totalPaid)}<br><b>Balance:</b> ${money(totalBilled-totalPaid)}</p>
+let exams=db.terms.map(term=>["Beginning of Term","Mid Term","End of Term"].map(exam=>{let tot=totalFor(s,term,s.year,exam);return tot?`<tr><td>${term} ${s.year}</td><td>${exam}</td><td>${tot}/${subjects(s.cls).length*100}</td><td>${(tot/subjects(s.cls).length).toFixed(1)}%</td></tr>`:""}).join("")).join("");
+return `${heading()}<h3 style="text-align:center">CHILD INFORMATION</h3>
+${s.photo?`<img class="childPhoto" src="${s.photo}">`:"<p>No photo yet</p>"}
+<p><b>Child:</b> ${s.name}<br><b>Class:</b> ${s.cls}<br><b>LIN No.:</b> ${s.lin||""}<br><b>EMIS No.:</b> ${s.emis||""}<br><b>Gender:</b> ${s.sex||""}<br><b>Date of Birth:</b> ${s.dob||""} &nbsp; <b>Age:</b> ${calcAge(s.dob)}<br><b>Status:</b> ${s.status||"ACTIVE"}<br><b>Category:</b> ${s.category||"Normal"}<br><b>Residence:</b> ${s.residence||""}<br><b>Term/Year:</b> ${s.term} ${s.year}<br><b>Parent:</b> ${par?par.name:parentOf(s).name||""} - ${par?par.contact:parentOf(s).contact||""}${(par?par.email:parentOf(s).email)?"<br><b>Parent Email:</b> "+(par?par.email:parentOf(s).email):""}</p>
+<p><b>Total Billed:</b> ${money(totalBilled)}<br><b>Total Paid:</b> ${money(totalPaid)}<br><b>Balance:</b> ${money(totalBilled-totalPaid)}</p>
+<h4>Billing</h4><div class="scroll"><table><tr><th>Term/Year</th><th>Billed</th><th>Paid</th><th>Balance</th><th>Note</th></tr>${bills.map(b=>{let paid=paidFor(s.id,b.term,b.year);return `<tr><td>${b.term} ${b.year}</td><td>${money(b.amount)}</td><td>${money(paid)}</td><td>${money(b.amount-paid)}</td><td>${b.note||""}</td></tr>`}).join("")||"<tr><td>No billing yet</td></tr>"}</table></div>
 ${attendanceForParent(s)}
+<h4>Exam Results</h4><div class="scroll"><table><tr><th>Term/Year</th><th>Exam</th><th>Total</th><th>Average</th></tr>${exams||"<tr><td>No exam results yet</td></tr>"}</table></div>
 <h4>Receipts / Payments</h4><div class="scroll"><table><tr><th>Receipt</th><th>Date</th><th>Term/Year</th><th>Method</th><th>Amount</th></tr>
 ${pays.map(x=>`<tr><td>${x.receipt}</td><td>${x.date}</td><td>${x.term} ${x.year}</td><td>${x.method}</td><td>${money(x.amount)}</td></tr>`).join("")||"<tr><td>No payments yet</td></tr>"}</table></div>
-<h4>Uncleared Requirements</h4>${uncleared.length?`<ul>${uncleared.map(r=>`<li>${r}</li>`).join("")}</ul>`:"<p>All requirements cleared ✅</p>"}</div>`}).join("");return}
+<h4>Requirements Brought</h4>${(s.requirements&&s.requirements.length)?`<ul>${s.requirements.map(r=>`<li>${r}</li>`).join("")}</ul>`:"<p>None recorded</p>"}
+<h4>Uncleared Requirements</h4>${uncleared.length?`<ul>${uncleared.map(r=>`<li>${r}</li>`).join("")}</ul>`:"<p>All requirements cleared ✅</p>"}`}
+function previewChildForParent(id){let s=db.students.find(x=>String(x.id)==String(id));if(!s)return alert("Child not found");
+if(currentRole=="parent"&&currentParent&&String(s.parentId)!=String(currentParent.id))return alert("You can only preview your own child");
+openPreview(childInfoHTML(s,currentParent)+`<button class="yellow" onclick="printChildForParent('${s.id}')">🖨️ Print This Child</button>`)}
+function printChildForParent(id){let s=db.students.find(x=>String(x.id)==String(id));if(!s)return alert("Child not found");
+if(currentRole=="parent"&&currentParent&&String(s.parentId)!=String(currentParent.id))return alert("You can only print your own child");
+printWindow("Child Information - "+s.name,childInfoHTML(s,currentParent))}
+function loginAsAdmin(){viewOnly=false;currentRole="admin";currentStaff=null;currentParent=null;loginChoiceBox.style.display="none";loginBox.style.display="none";app.style.display="block";welcome.innerText="Admin Dashboard";render();hideSections()}
+function loginAsViewer(){viewOnly=true;currentRole="viewer";currentStaff=null;currentParent=null;loginChoiceBox.style.display="none";loginBox.style.display="none";app.style.display="block";welcome.innerText="View-Only Dashboard";render();hideSections();alert("View-only mode: you can see information but you cannot edit")}
+function loginAsStaff(t){viewOnly=false;currentRole="staff";currentStaff=t;currentParent=null;loginChoiceBox.style.display="none";loginBox.style.display="none";app.style.display="block";welcome.innerText="Teacher Dashboard: "+t.name;render();applyRolePermissions();showSection("attendanceSec");renderAttendance()}
+function loginAsParent(par){viewOnly=false;currentRole="parent";currentStaff=null;currentParent=par;loginChoiceBox.style.display="none";loginBox.style.display="none";parentApp.style.display="block";
+let kids=db.students.filter(s=>String(s.parentId)==String(par.id));
+parentApp.innerHTML=`<div class="card">${heading()}<h3>Parent Dashboard: ${par.name}</h3>
+<button class="yellow" onclick="changeParentPassword('${par.id}')">⚙️ Settings: Reset My Login Details</button>
+<button onclick="document.getElementById('parentActivityPlan').scrollIntoView({behavior:'smooth'})">📅 View Activity Plan</button>
+<button onclick="location.reload()">Logout</button></div>
+<div id="parentActivityPlan">${activityPlansHTML()}</div>`+(kids.length?kids.map(s=>`
+<div class="card"><h3>${s.name} - ${s.cls}</h3>
+${s.photo?`<img class="childPhoto" src="${s.photo}">`:"<p>No photo yet</p>"}
+<p><b>LIN No.:</b> ${s.lin||""} &nbsp; <b>EMIS No.:</b> ${s.emis||""}<br><b>Status:</b> ${s.status||"ACTIVE"}</p>
+<button class="greenBtn" onclick="previewChildForParent('${s.id}')">👁 Preview Child</button>
+<button class="yellow" onclick="printChildForParent('${s.id}')">🖨️ Print Child</button>
+${childInfoHTML(s,par)}
+</div>`).join(""):`<div class="card">No child linked to this parent yet. Please contact the school office.</div>`)}
+function chooseDualLogin(type){if(!pendingDual)return;if(type=="staff")loginAsStaff(pendingDual.staff);else loginAsParent(pendingDual.parent);pendingDual=null}
+function loginFix(){u.value=u.value.trim();p.value=p.value.trim();loginChoiceBox.style.display="none";pendingDual=null;
+if(u.value.toLowerCase()=="admin"&&p.value=="raj123")return loginAsAdmin();
+if(u.value.toLowerCase()=="viewer"&&p.value==(settings.viewerPass||"view123"))return loginAsViewer();
+let staff=db.staff.find(x=>normPhone(x.phone)==normPhone(u.value));
+let par=db.parents.find(x=>normPhone(x.contact)==normPhone(u.value)||String(x.email||"").toLowerCase()==u.value.toLowerCase());
+if(staff&&par){
+let staffOk=p.value==staffPassword(staff),parentOk=p.value==parentPassword(par);
+if(staffOk&&parentOk){pendingDual={staff:staff,parent:par};loginChoiceBox.style.display="block";loginChoiceBox.scrollIntoView({behavior:"smooth"});return}
+if(staffOk)return loginAsStaff(staff);
+if(parentOk)return loginAsParent(par);
+return alert("Wrong login")}
+if(staff)u.value=staff.phone;
+if(par)u.value=par.contact;
+login();}
+function login(){
+if((u.value.trim().toLowerCase()=="admin"&&p.value.trim()=="raj123")||(u.value.trim().toLowerCase()==String(settings.adminUser).toLowerCase()&&p.value.trim()==settings.adminPass))return loginAsAdmin();
+if(u.value.trim().toLowerCase()=="viewer"&&p.value.trim()==(settings.viewerPass||"view123"))return loginAsViewer();
+let t=db.staff.find(x=>normPhone(x.phone)==normPhone(u.value));if(t&&p.value==staffPassword(t))return loginAsStaff(t);
+let par=db.parents.find(x=>normPhone(x.contact)==normPhone(u.value)||String(x.email||"").toLowerCase()==u.value.trim().toLowerCase());
+if(par&&p.value==parentPassword(par))return loginAsParent(par);
 alert("Wrong login")}
-function resetLoginDetails(){let code=prompt("Enter Admin password to reset Teacher, Parent and View-only passwords");if(code===null)return;if(code!=settings.adminPass&&code!="raj123")return alert("Wrong admin password");settings.teacherPass="1234";settings.parentPass="1234";settings.viewerPass="view123";localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();loadSettings();alert("Reset done. Teacher and Parent password is now 1234. View-only login is viewer / view123. Admin password was not changed.")}
-function loadSettings(){setAdminUser.value=settings.adminUser;setAdminPass.value=settings.adminPass;setTeacherPass.value=settings.teacherPass;setParentPass.value=settings.parentPass;setViewerPass.value=settings.viewerPass||"view123";currentAdminPass.value="";setYear.value=settings.academicYear}
-function saveSettings(){if(currentAdminPass.value!=settings.adminPass&&currentAdminPass.value!="raj123")return alert("Current admin password wrong");settings={...settings,adminUser:setAdminUser.value.trim(),adminPass:setAdminPass.value,teacherPass:setTeacherPass.value,parentPass:setParentPass.value,viewerPass:setViewerPass.value,academicYear:Number(setYear.value)};localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();alert("Saved online")}
+function changeParentPassword(id){let par=db.parents.find(x=>String(x.id)==String(id));if(!par)return;
+let cur=prompt("Enter your current Parent password");if(cur===null)return;
+if(cur!=parentPassword(par))return alert("Current password wrong. You can only reset your own login details.");
+let nw=prompt("Enter your new Parent password");if(!nw)return;
+let cf=prompt("Confirm your new Parent password");if(nw!=cf)return alert("New passwords do not match");
+par.password=nw;currentParent=par;save();alert("Your Parent login password has been reset. Use it next time you login as Parent.")}
+function saveMyLogin(){let cur=myCurrentPass.value,nw=myNewPass.value,cf=myConfirmPass.value;
+if(!nw)return alert("Enter your new password");
+if(nw!=cf)return alert("New passwords do not match");
+if(currentRole=="admin"){
+if(cur!=settings.adminPass&&cur!="raj123")return alert("Current Admin password wrong. You can only reset your own login details.");
+if(myNewUsername.value.trim())settings.adminUser=myNewUsername.value.trim();
+settings.adminPass=nw;localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();loadSettings();
+return alert("Admin login details reset. New username: "+settings.adminUser)}
+if(currentRole=="staff"&&currentStaff){
+let x=db.staff.find(v=>String(v.id)==String(currentStaff.id));if(!x)return alert("Staff record not found");
+if(cur!=staffPassword(x))return alert("Current Staff password wrong. You can only reset your own login details.");
+x.password=nw;currentStaff=x;save();render();showSection("settingsSec");loadSettings();
+return alert("Your Staff login password has been reset. Use it next time you login as Staff.")}
+if(currentRole=="parent"&&currentParent){
+let x=db.parents.find(v=>String(v.id)==String(currentParent.id));if(!x)return alert("Parent record not found");
+if(cur!=parentPassword(x))return alert("Current Parent password wrong. You can only reset your own login details.");
+x.password=nw;currentParent=x;save();
+return alert("Your Parent login password has been reset.")}
+alert("Login as Admin, Staff, or Parent first, then reset only your own login details.")}
+function saveSchoolDetails(){if(currentRole!="admin")return alert("Only Admin can change school details");
+if(!setSchoolName.value.trim())return alert("Enter school name");
+settings.school={name:setSchoolName.value.trim(),short:setSchoolShort.value.trim()||setSchoolName.value.trim(),motto:setSchoolMotto.value.trim(),po:setSchoolPo.value.trim(),tel:setSchoolTel.value.trim(),email:setSchoolEmail.value.trim(),other:setSchoolOther.value.trim()};
+localStorage.setItem("rajSettings",JSON.stringify(settings));applySchoolDetails();saveCloud();render();showSection("settingsSec");loadSettings();
+alert("School details saved online and updated everywhere")}
+function resetLoginDetails(){let code=prompt("Enter Admin password to reset default Staff, Parent and View-only passwords");if(code===null)return;if(code!=settings.adminPass&&code!="raj123")return alert("Wrong admin password");settings.teacherPass="1234";settings.parentPass="1234";settings.viewerPass="view123";localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();loadSettings();alert("Reset done. Default Staff and Parent password is now 1234 for those who have not set their own password. View-only login is viewer / view123. Admin password was not changed.")}
+function loadSettings(){let s=school();setSchoolName.value=s.name;setSchoolShort.value=s.short||"";setSchoolMotto.value=s.motto;setSchoolPo.value=s.po;setSchoolTel.value=s.tel;setSchoolEmail.value=s.email;setSchoolOther.value=s.other||"";
+setAdminUser.value=settings.adminUser;setAdminPass.value=settings.adminPass;setTeacherPass.value=settings.teacherPass;setParentPass.value=settings.parentPass;setViewerPass.value=settings.viewerPass||"view123";currentAdminPass.value="";setYear.value=settings.academicYear;
+myCurrentPass.value=myNewPass.value=myConfirmPass.value="";
+adminSettingsBox.style.display=currentRole=="admin"?"block":"none";
+myNewUsername.style.display=currentRole=="admin"?"inline-block":"none";
+myNewUsername.value=currentRole=="admin"?settings.adminUser:"";
+myLoginInfo.innerHTML=currentRole=="admin"?"You are logged in as <b>Admin</b>. Reset only Admin login details here.":
+currentRole=="staff"&&currentStaff?`You are logged in as Staff: <b>${currentStaff.name}</b>. Reset only your Staff password here.`:
+currentRole=="parent"&&currentParent?`You are logged in as Parent: <b>${currentParent.name}</b>. Reset only your Parent password here.`:
+"Login as Admin, Staff, or Parent, then reset only your own login details here.";applyRolePermissions()}
+function saveSettings(){if(currentRole!="admin")return alert("Only Admin can change these settings. Use Reset My Login Details for your own password.");if(currentAdminPass.value!=settings.adminPass&&currentAdminPass.value!="raj123")return alert("Current admin password wrong");settings={...settings,adminUser:setAdminUser.value.trim(),adminPass:setAdminPass.value,teacherPass:setTeacherPass.value,parentPass:setParentPass.value,viewerPass:setViewerPass.value,academicYear:Number(setYear.value)};settings.school=school();localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();loadSettings();alert("Saved online")}
 function opts(l){return l.map(x=>`<option>${x}</option>`).join("")}
-function fillSelects(){let oldClass=sClass.value,oldAtt=attClass.value,oldFinTerm=finTerm.value,oldFinYear=finYear.value,oldSView=sViewClass.value,oldStView=stViewClass.value;let cls=db.classes.map(c=>c.name);["sClass","stClass"].forEach(id=>$(id).innerHTML=opts(cls));if(cls.includes(oldClass))sClass.value=oldClass;
+function fillSelects(){let oldClass=sClass.value,oldAtt=attClass.value,oldFinTerm=finTerm.value,oldFinYear=finYear.value,oldSView=sViewClass.value,oldStView=stViewClass.value,oldExpPerson=expPerson.value,oldExpDes=expDesignation.value,oldExpViewTerm=expViewTerm.value,oldExpViewYear=expViewYear.value,oldClassTeacher=stClassTeacherClass.value,oldActTerm=actTerm.value,oldActYear=actYear.value,oldActViewTerm=actViewTerm.value,oldActViewYear=actViewYear.value;let cls=db.classes.map(c=>c.name);["sClass","stClass","stClassTeacherClass"].forEach(id=>$(id).innerHTML=opts(cls));if(cls.includes(oldClass))sClass.value=oldClass;if(cls.includes(oldClassTeacher))stClassTeacherClass.value=oldClassTeacher;toggleClassTeacher();
 let attCls=currentRole=="staff"?allowedAttendanceClasses():cls;attClass.innerHTML=opts(attCls.length?attCls:cls);if(attCls.includes(oldAtt))attClass.value=oldAtt;else if(attCls.length)attClass.value=attCls[0];
 stClasses.innerHTML=opts(cls);
 ["sViewClass","stViewClass","repClass"].forEach(id=>$(id).innerHTML="<option>All Classes</option>"+opts(cls));
 if(oldSView)sViewClass.value=oldSView;if(oldStView)stViewClass.value=oldStView;
-["sTerm","exTerm","billTerm","payTerm","trTerm","repTerm","graphTerm","attTerm","finTerm","qTerm"].forEach(id=>$(id).innerHTML=opts(db.terms));
-["globalYear","yearSelect","setYear","sYear","exYear","billYear","payYear","trYear","repYear","graphYear","attYear","finYear","qYear"].forEach(id=>{$(id).innerHTML=opts(db.years);$(id).value=settings.academicYear});
+["sTerm","exTerm","billTerm","payTerm","trTerm","repTerm","graphTerm","attTerm","finTerm","qTerm","expTerm","expViewTerm","actTerm"].forEach(id=>$(id).innerHTML=opts(db.terms));
+actViewTerm.innerHTML="<option>All Terms</option>"+opts(db.terms);
+["globalYear","yearSelect","setYear","sYear","exYear","billYear","payYear","trYear","repYear","graphYear","attYear","finYear","qYear","expYear","expViewYear","actYear"].forEach(id=>{$(id).innerHTML=opts(db.years);$(id).value=settings.academicYear});
+actViewYear.innerHTML="<option>All Years</option>"+opts(db.years);
+if(db.terms.includes(oldActTerm))actTerm.value=oldActTerm;if(oldActYear)actYear.value=oldActYear;
+if(oldActViewTerm)actViewTerm.value=oldActViewTerm;if(oldActViewYear)actViewYear.value=oldActViewYear;
 if(db.terms.includes(oldFinTerm))finTerm.value=oldFinTerm;if(oldFinYear)finYear.value=oldFinYear;
-sParent.innerHTML=db.parents.map(x=>`<option value="${x.id}">${x.name} - ${x.contact}</option>`).join("")||"<option value=''>Add parent first</option>";
+if(db.terms.includes(oldExpViewTerm))expViewTerm.value=oldExpViewTerm;if(oldExpViewYear)expViewYear.value=oldExpViewYear;
+renderParentOptions();
 stDesignation.innerHTML=opts(db.designations.map(x=>x.name));
+expDesignation.innerHTML="<option value=''>Select designation</option>"+opts(db.designations.map(x=>x.name));
+if(oldExpDes)expDesignation.value=oldExpDes;
+expPerson.innerHTML="<option value=''>Select person who spent</option>"+db.staff.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${x.id}">${x.name} - ${x.designation||""}</option>`).join("");
+if(oldExpPerson)expPerson.value=oldExpPerson;
 fillStudentSelect("exStudent","","");
 fillStudentSelect("billStudent",billSearch?billSearch.value:"","billSearchCount");
 fillStudentSelect("payStudent",paySearch?paySearch.value:"","paySearchCount");
@@ -428,10 +706,11 @@ termList.innerText=db.terms.join(", ");yearList.innerText=db.years.join(", ")}
 function parentOf(s){return db.parents.find(x=>x.id==s.parentId)||{}}
 function childrenOf(par){return db.students.filter(s=>String(s.parentId)==String(par.id))}
 function upsert(type,key,obj){if(editId[key]){let i=db[type].findIndex(x=>String(x.id)==String(editId[key]));obj.id=db[type][i]?db[type][i].id:editId[key];if(i>=0)db[type][i]={...db[type][i],...obj};editId[key]=null}else db[type].push(obj)}
-function addNew(type){if(viewOnly)return alert("View-only mode: you cannot edit");editId[type]=null;
-if(type=="student"){sFirst.value=sSecond.value=sLin.value=sEmis.value=sDob.value=sResidence.value="";sStatus.value="ACTIVE";sCategory.value="Normal";renderRequirements();sAgeView.innerText="";tempPhoto.student="";sPhotoView.src="";sFirst.focus()}
+function addNew(type){if(type=="activity"){if(currentRole!="admin")return alert("Only Admin can draft Activity Plan");clearActivityForm();alert("New activity plan form opened. Type the plan and tap Save Activity Plan.");return}
+if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");editId[type]=null;
+if(type=="student"){sFirst.value=sSecond.value=sLin.value=sEmis.value=sDob.value=sResidence.value="";sParentSearch.value="";renderParentOptions();sStatus.value="ACTIVE";sCategory.value="Normal";renderRequirements();sAgeView.innerText="";tempPhoto.student="";sPhotoView.src="";sFirst.focus()}
 if(type=="parent"){paName.value=paContact.value=paEmail.value=paResidence.value=paOccupation.value="";paName.focus()}
-if(type=="staff"){stFirst.value=stSecond.value=stPhone.value=stEmis.value=stSubject.value=stQual.value=stResidence.value=stSalary.value=stAdvance.value="";stStatus.value="ACTIVE";setSelected("stClasses",[]);setSelected("stSubjects",[]);tempPhoto.staff="";stPhotoView.src="";calcSalaryBalance();stFirst.focus()}
+if(type=="staff"){stFirst.value=stSecond.value=stPhone.value=stEmis.value=stSubject.value=stQual.value=stResidence.value=stSalary.value=stAdvance.value="";stStatus.value="ACTIVE";stIsClassTeacher.value="No";toggleClassTeacher();setSelected("stClasses",[]);setSelected("stSubjects",[]);tempPhoto.staff="";stPhotoView.src="";calcSalaryBalance();stFirst.focus()}
 if(type=="designation"){desName.value=desDesc.value="";desName.focus()}
 if(type=="class"){clName.value=clTeacher.value="";clName.focus()}
 if(type=="exam")renderExamInputs();
@@ -439,27 +718,30 @@ if(type=="billing"){billAmount.value=billNote.value="";billAmount.focus()}
 if(type=="payment"){payAmount.value=payReceivedBy.value="";payAmount.focus()}
 if(type=="transaction"){trCategory.value=trDesc.value=trAmount.value="";trCategory.focus()}
 alert("New form opened. Enter data and tap Save.")}
-function updateRow(type,id,sec){if(viewOnly)return alert("View-only mode: you cannot edit. Login as Admin to edit.");let x=db[type].find(v=>String(v.id)==String(id));if(!x)return alert("Record not found. Tap Refresh and try again.");
+function updateRow(type,id,sec){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit. Login as Admin to edit.");let x=db[type].find(v=>String(v.id)==String(id));if(!x)return alert("Record not found. Tap Refresh and try again.");
 let key={students:"student",parents:"parent",staff:"staff",designations:"designation",classes:"class",billing:"billing",payments:"payment",transactions:"transaction"}[type];
 editId[key]=x.id;showSection(sec);
-if(type=="students"){let n=x.name.split(" ");sFirst.value=n[0]||"";sSecond.value=n.slice(1).join(" ");sClass.value=x.cls;sLin.value=x.lin||"";sEmis.value=x.emis||"";renderRequirements();sSex.value=x.sex=="Boy"?"Male":x.sex=="Girl"?"Female":x.sex;sStatus.value=x.status||"ACTIVE";sCategory.value=x.category||"Normal";document.querySelectorAll(".reqCheck").forEach(c=>c.checked=(x.requirements||[]).includes(c.value));sDob.value=x.dob||"";sAgeView.innerText="Age: "+calcAge(x.dob)+" years";sParent.value=x.parentId;sResidence.value=x.residence||"";sTerm.value=x.term;sYear.value=x.year;tempPhoto.student=x.photo||"";sPhotoView.src=tempPhoto.student}
+if(type=="students"){let n=x.name.split(" ");sFirst.value=n[0]||"";sSecond.value=n.slice(1).join(" ");sClass.value=x.cls;sLin.value=x.lin||"";sEmis.value=x.emis||"";renderRequirements();sSex.value=x.sex=="Boy"?"Male":x.sex=="Girl"?"Female":x.sex;sStatus.value=x.status||"ACTIVE";sCategory.value=x.category||"Normal";document.querySelectorAll(".reqCheck").forEach(c=>c.checked=(x.requirements||[]).includes(c.value));sDob.value=x.dob||"";sAgeView.innerText="Age: "+calcAge(x.dob)+" years";sParentSearch.value="";renderParentOptions();sParent.value=x.parentId;renderParentOptions();sParent.value=x.parentId;sResidence.value=x.residence||"";sTerm.value=x.term;sYear.value=x.year;tempPhoto.student=x.photo||"";sPhotoView.src=tempPhoto.student}
 if(type=="parents"){paName.value=x.name;paContact.value=x.contact;paEmail.value=x.email||"";paResidence.value=x.residence||"";paOccupation.value=x.occupation||""}
-if(type=="staff"){let n=x.name.split(" ");stFirst.value=n[0]||"";stSecond.value=n.slice(1).join(" ");stPhone.value=x.phone||"";stEmis.value=x.emis||"";stStatus.value=x.status||"ACTIVE";stSex.value=x.sex||"Male";stDesignation.value=x.designation;stClass.value=(x.classes||[x.cls])[0];setSelected("stClasses",x.classes||[x.cls]);setSelected("stSubjects",x.subjects||[x.subject]);stSubject.value=x.subject||"";stQual.value=x.qual||"";stResidence.value=x.residence||"";stSalary.value=x.salary||"";stAdvance.value=x.advance||"";tempPhoto.staff=x.photo||"";stPhotoView.src=tempPhoto.staff;calcSalaryBalance()}
+if(type=="staff"){let n=x.name.split(" ");stFirst.value=n[0]||"";stSecond.value=n.slice(1).join(" ");stPhone.value=x.phone||"";stEmis.value=x.emis||"";stStatus.value=x.status||"ACTIVE";stSex.value=x.sex||"Male";stDesignation.value=x.designation;stClass.value=(x.classes||[x.cls])[0];stIsClassTeacher.value=x.isClassTeacher=="Yes"?"Yes":"No";if(x.classTeacherClass)stClassTeacherClass.value=x.classTeacherClass;toggleClassTeacher();setSelected("stClasses",x.classes||[x.cls]);setSelected("stSubjects",x.subjects||[x.subject]);stSubject.value=x.subject||"";stQual.value=x.qual||"";stResidence.value=x.residence||"";stSalary.value=x.salary||"";stAdvance.value=x.advance||"";tempPhoto.staff=x.photo||"";stPhotoView.src=tempPhoto.staff;calcSalaryBalance()}
 if(type=="designations"){desName.value=x.name;desDesc.value=x.desc||""}
 if(type=="classes"){clName.value=x.name;clSection.value=x.section;clTeacher.value=x.teacher||""}
 if(type=="billing"){billSearch.value="";fillStudentSelect("billStudent","","billSearchCount");billStudent.value=x.studentId;billTerm.value=x.term;billYear.value=x.year;billAmount.value=x.amount;billNote.value=x.note||""}
 if(type=="payments"){paySearch.value="";fillStudentSelect("payStudent","","paySearchCount");payStudent.value=x.studentId;payTerm.value=x.term;payYear.value=x.year;payDate.value=x.date;payAmount.value=x.amount;payMethod.value=x.method;payReceivedBy.value=x.receivedBy||""}
 if(type=="transactions"){trType.value=x.type;trDate.value=x.date;trTerm.value=x.term;trYear.value=x.year;trCategory.value=x.category||"";trDesc.value=x.desc||"";trAmount.value=x.amount;trMethod.value=x.method}
 alert("Data loaded in form. Edit it and tap Save/Update.")}
-function del(type,id,sec){if(viewOnly)return alert("View-only mode: you cannot delete. Login as Admin to delete.");if(confirm("Delete this data?")){db[type]=db[type].filter(x=>String(x.id)!=String(id));save();render();showSection(sec);alert("Deleted")}}
-function addStudent(){if(viewOnly)return alert("View-only mode: you cannot edit");if(!sFirst.value||!sSecond.value)return alert("Enter student names");
+function del(type,id,sec){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot delete. Login as Admin to delete.");if(confirm("Delete this data?")){db[type]=db[type].filter(x=>String(x.id)!=String(id));save();render();showSection(sec);if(sec=="expenseEntrySec")renderExpenseEntry();alert("Deleted")}}
+function addStudent(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");if(!sFirst.value||!sSecond.value)return alert("Enter student names");if(!sParent.value)return alert("Search and select parent from Parents Table first");
 upsert("students","student",{id:Date.now(),name:sFirst.value+" "+sSecond.value,cls:sClass.value,lin:sLin.value,emis:sEmis.value,sex:sSex.value,status:sStatus.value,category:sCategory.value,requirements:[...document.querySelectorAll(".reqCheck:checked")].map(x=>x.value),age:calcAge(sDob.value),dob:sDob.value,photo:tempPhoto.student,parentId:Number(sParent.value),residence:sResidence.value,term:sTerm.value,year:sYear.value});
 save();render();showSection("studentSec");alert("Student saved online")}
-function addParent(){if(viewOnly)return alert("View-only mode: you cannot edit");if(!paName.value||!paContact.value)return alert("Enter parent name and contact");upsert("parents","parent",{id:Date.now(),name:paName.value,contact:paContact.value,email:paEmail.value,residence:paResidence.value,occupation:paOccupation.value});save();render();showSection("parentSec");alert("Parent saved online")}
-function addStaff(){if(viewOnly)return alert("View-only mode: you cannot edit");if(!stFirst.value||!stSecond.value)return alert("Enter staff names");
+function addParent(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");if(!paName.value||!paContact.value)return alert("Enter parent name and contact");upsert("parents","parent",{id:Date.now(),name:paName.value,contact:paContact.value,email:paEmail.value.trim(),residence:paResidence.value,occupation:paOccupation.value});save();render();showSection("parentSec");alert("Parent saved online")}
+function addStaff(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");if(!stFirst.value||!stSecond.value)return alert("Enter staff names");
+if(stIsClassTeacher.value=="Yes"&&!stClassTeacherClass.value)return alert("Select the class teacher class");
 let sal=Number(stSalary.value||0),adv=Number(stAdvance.value||0),classes=selectedValues("stClasses"),subs=selectedValues("stSubjects");
-upsert("staff","staff",{id:Date.now(),name:stFirst.value+" "+stSecond.value,phone:stPhone.value,emis:stEmis.value,status:stStatus.value,sex:stSex.value,photo:tempPhoto.staff,designation:stDesignation.value,cls:classes.length?classes.join(", "):stClass.value,classes:classes,subject:subs.length?subs.join(", "):stSubject.value,subjects:subs,qual:stQual.value,residence:stResidence.value,salary:sal,advance:adv,balance:sal-adv});
-save();render();showSection("staffSec");alert("Staff saved online. Salary paid has been deducted from total collections.")}
+let staffName=stFirst.value+" "+stSecond.value,isCT=stIsClassTeacher.value,ctClass=isCT=="Yes"?stClassTeacherClass.value:"";
+upsert("staff","staff",{id:Date.now(),name:staffName,phone:stPhone.value,emis:stEmis.value,status:stStatus.value,sex:stSex.value,photo:tempPhoto.staff,designation:stDesignation.value,isClassTeacher:isCT,classTeacherClass:ctClass,cls:classes.length?classes.join(", "):stClass.value,classes:classes,subject:subs.length?subs.join(", "):stSubject.value,subjects:subs,qual:stQual.value,residence:stResidence.value,salary:sal,advance:adv,balance:sal-adv});
+db.classes.forEach(c=>{if(c.teacher==staffName&&c.name!=ctClass)c.teacher="";if(isCT=="Yes"&&c.name==ctClass)c.teacher=staffName});
+save();render();showSection("staffSec");alert("Staff saved online."+(isCT=="Yes"?" Class Teacher of "+ctClass+".":"")+" Salary paid has been deducted from total collections.")}
 function renderSalaryPayment(){db.salaryPayments=db.salaryPayments||[];let old=salStaff.value;
 let list=db.staff.filter(x=>searchMatch(salSearch?salSearch.value:"",allFields(x),x.name)).sort((a,b)=>a.name.localeCompare(b.name));
 salStaff.innerHTML=list.map(x=>`<option value="${x.id}">${x.name} - ${x.designation||""} - Balance ${money(Number(x.salary||0)-Number(x.advance||0))}</option>`).join("")||"<option value=''>No staff found</option>";
@@ -470,8 +752,8 @@ showSalaryStaffInfo();applyViewOnly()}
 function showSalaryStaffInfo(){let x=db.staff.find(v=>String(v.id)==String(salStaff.value));
 if(!x){salStaffInfo.innerHTML="Select a staff member";return}
 let sal=Number(x.salary||0),paid=Number(x.advance||0),bal=sal-paid;
-salStaffInfo.innerHTML=`${x.photo?`<img class="photo" src="${x.photo}">`:""} <b>${x.name}</b><br>Designation: ${x.designation||""}<br>Phone: ${x.phone||""}<br>EMIS No.: ${x.emis||""}<br><b>Full Salary:</b> ${money(sal)}<br><b>Already Paid:</b> ${money(paid)}<br><b>Salary Balance:</b> ${money(bal)}`}
-function saveSalaryPayment(){if(viewOnly)return alert("View-only mode: you cannot edit");
+salStaffInfo.innerHTML=`${x.photo?`<img class="photo" src="${x.photo}">`:""} <b>${x.name}</b><br>Designation: ${x.designation||""}<br>Class Teacher: ${classTeacherText(x)}<br>Phone: ${x.phone||""}<br>EMIS No.: ${x.emis||""}<br><b>Full Salary:</b> ${money(sal)}<br><b>Already Paid:</b> ${money(paid)}<br><b>Salary Balance:</b> ${money(bal)}`}
+function saveSalaryPayment(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");
 let x=db.staff.find(v=>String(v.id)==String(salStaff.value));if(!x)return alert("Select staff name first");
 let amt=Number(salAmount.value||0);if(!amt||amt<=0)return alert("Enter amount paid");
 let sal=Number(x.salary||0),paid=Number(x.advance||0),bal=sal-paid;
@@ -485,16 +767,17 @@ salReceipt.innerHTML=`<div class="extraBox"><b>✅ Salary payment saved</b><br>$
 salAmount.value="";alert("Salary payment saved to Staff table. Balance is now "+money(financeTotals().balance))}
 function printSalarySlip(id){let x=(db.salaryPayments||[]).find(v=>String(v.id)==String(id));if(!x)return alert("Salary payment not found");
 let st=db.staff.find(v=>String(v.id)==String(x.staffId))||{};
+if(currentRole=="staff"&&String(x.staffId)!=String(currentStaff.id))return alert("You can only print your own salary slip");
 printWindow("Salary Slip",heading()+`<h3 style="text-align:center">SALARY PAYMENT SLIP</h3>
 ${st.photo?`<img src="${st.photo}" style="width:90px;height:90px;object-fit:cover;border-radius:12px">`:""}
-<p><b>Date:</b> ${x.date}<br><b>Staff:</b> ${x.staffName}<br><b>Designation:</b> ${st.designation||""}<br><b>Phone:</b> ${st.phone||""}<br><b>EMIS No.:</b> ${st.emis||""}<br><b>Full Salary:</b> ${money(x.fullSalary)}<br><b>Amount Paid Now:</b> ${money(x.amount)}<br><b>Total Paid:</b> ${money(x.totalPaid)}<br><b>Salary Balance:</b> ${money(x.balance)}<br><b>Method:</b> ${x.method}<br><b>Paid By:</b> ${x.paidBy||"____________"}</p><p>Staff Signature: ____________ &nbsp; Paid By Signature: ____________</p>`,true)}
+<p><b>Date:</b> ${x.date}<br><b>Staff:</b> ${x.staffName}<br><b>Designation:</b> ${st.designation||""}<br><b>Class Teacher:</b> ${classTeacherText(st)}<br><b>Phone:</b> ${st.phone||""}<br><b>EMIS No.:</b> ${st.emis||""}<br><b>Full Salary:</b> ${money(x.fullSalary)}<br><b>Amount Paid Now:</b> ${money(x.amount)}<br><b>Total Paid:</b> ${money(x.totalPaid)}<br><b>Salary Balance:</b> ${money(x.balance)}<br><b>Method:</b> ${x.method}<br><b>Paid By:</b> ${x.paidBy||"____________"}</p><p>Staff Signature: ____________ &nbsp; Paid By Signature: ____________</p>`,true)}
 function renderFeesPayment(){fillStudentSelect("qStudent",qSearch?qSearch.value:"","qSearchCount");showQuickStudentInfo();applyViewOnly()}
 function showQuickStudentInfo(){let s=db.students.find(x=>String(x.id)==String(qStudent.value));
 if(!s){qStudentInfo.innerHTML="Select a student";return}
 let bill=(db.billing.find(b=>String(b.studentId)==String(s.id)&&b.term==qTerm.value&&b.year==qYear.value)||{}).amount||0;
 let paid=paidFor(s.id,qTerm.value,qYear.value);
-qStudentInfo.innerHTML=`${s.photo?`<img class="photo" src="${s.photo}">`:""} <b>${s.name}</b><br><b>Class:</b> ${s.cls}<br>LIN No.: ${s.lin||""} &nbsp; EMIS No.: ${s.emis||""}<br>Parent: ${parentOf(s).name||""} - ${parentOf(s).contact||""}<br><b>${qTerm.value} ${qYear.value} Billed:</b> ${money(bill)}<br><b>Already Paid:</b> ${money(paid)}<br><b>Balance:</b> ${money(bill-paid)}`}
-function saveQuickFeesPayment(){if(viewOnly)return alert("View-only mode: you cannot edit");
+qStudentInfo.innerHTML=`${s.photo?`<img class="photo" src="${s.photo}">`:""} <b>${s.name}</b><br><b>Class:</b> ${s.cls}<br>LIN No.: ${s.lin||""} &nbsp; EMIS No.: ${s.emis||""}<br>Parent: ${parentOf(s).name||""} - ${parentOf(s).contact||""}${parentOf(s).email?" - "+parentOf(s).email:""}<br><b>${qTerm.value} ${qYear.value} Billed:</b> ${money(bill)}<br><b>Already Paid:</b> ${money(paid)}<br><b>Balance:</b> ${money(bill-paid)}`}
+function saveQuickFeesPayment(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");
 let s=db.students.find(x=>String(x.id)==String(qStudent.value));if(!s)return alert("Select student first");
 let amt=Number(qAmount.value||0);if(!amt||amt<=0)return alert("Enter amount to be paid");
 let recNo="RAJ-"+qYear.value+"-"+String(db.payments.length+1).padStart(4,"0");
@@ -504,7 +787,45 @@ db.transactions.push({id:Date.now()+1,type:"Income",date:pay.date,term:pay.term,
 save();render();showSection("feesPaySec");qStudent.value=s.id;showQuickStudentInfo();
 receipt.innerHTML="";qReceipt.innerHTML=receiptHTML(pay)+`<button class="yellow" onclick="printReceiptHalf()">🖨️ Print Receipt</button>`;
 qAmount.value="";qReceipt.scrollIntoView({behavior:"smooth"});
-alert("Fees payment saved to "+s.name+" financial details. Receipt is showing below.")}
+alert("Fee entered and saved to "+s.name+" financial details. Receipt is showing below.")}
+function setExpenseDesignation(){let x=db.staff.find(v=>String(v.id)==String(expPerson.value));
+if(x){expPersonName.value=x.name;if(x.designation)expDesignation.value=x.designation;expDesignationName.value=x.designation||""}}
+function renderExpenseEntry(){let f=financeTotals();
+expEntryTotals.innerHTML=`<b>Total Collections:</b> ${money(f.collections)}<br><b>Total Expenses:</b> ${money(f.expenses)}<br><b>Salaries Paid:</b> ${money(f.salariesPaid)}<br><b>Total Spent Out:</b> ${money(f.spent)}<br><b>Balance:</b> ${money(f.balance)}`;
+let list=db.transactions.filter(t=>t.type=="Expense").slice().reverse();
+expEntryRows.innerHTML=list.map(x=>`<tr><td>${x.date||""}</td><td><b>${x.category||""}</b></td><td>${x.desc||""}</td><td>${x.spentBy||""}</td><td>${x.designation||""}</td><td>${x.term||""} ${x.year||""}</td><td>${x.method||""}</td><td>${money(x.amount)}</td><td><button type="button" class="red" onclick="del('transactions','${x.id}','expenseEntrySec')">Delete</button></td></tr>`).join("")||"<tr><td>No expenses yet</td></tr>";
+applyViewOnly()}
+function expensePeriodData(){let period=expViewPeriod.value,date=expViewDate.value||new Date().toISOString().slice(0,10),d=new Date(date),monday=new Date(d);monday.setDate(d.getDate()-((d.getDay()+6)%7));let sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
+let mon=monday.toISOString().slice(0,10),sun=sunday.toISOString().slice(0,10),month=date.slice(0,7);
+let list=db.transactions.filter(t=>t.type=="Expense"&&(
+period=="Daily"?t.date==date:
+period=="Weekly"?(t.date>=mon&&t.date<=sun):
+period=="Monthly"?String(t.date).startsWith(month):
+period=="Termly"?(t.term==expViewTerm.value&&t.year==expViewYear.value):
+t.year==expViewYear.value)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+let label=period=="Daily"?date:period=="Weekly"?mon+" to "+sun:period=="Monthly"?month:period=="Termly"?expViewTerm.value+" "+expViewYear.value:expViewYear.value;
+return {period:period,label:label,list:list,total:list.reduce((a,b)=>a+Number(b.amount||0),0)}}
+function expensesHTML(){let e=expensePeriodData();
+return `${heading()}<h3 style="text-align:center">EXPENSES REPORT - ${e.period.toUpperCase()}</h3><p style="text-align:center"><b>${e.label}</b></p>
+<div class="scroll"><table><tr><th>No</th><th>Date</th><th>Expense</th><th>Description</th><th>Person Who Spent</th><th>Designation</th><th>Term/Year</th><th>Method</th><th>Amount</th></tr>
+${e.list.map((x,i)=>`<tr><td>${i+1}</td><td>${x.date||""}</td><td><b>${x.category||""}</b></td><td>${x.desc||""}</td><td>${x.spentBy||""}</td><td>${x.designation||""}</td><td>${x.term||""} ${x.year||""}</td><td>${x.method||""}</td><td>${money(x.amount)}</td></tr>`).join("")||"<tr><td>No expenses for this period</td></tr>"}
+</table></div><p><b>Total Expenses (${e.period} - ${e.label}): ${money(e.total)}</b></p>`}
+function previewExpenses(){expPreview.innerHTML=expensesHTML()+`<button class="yellow" onclick="printExpenses()">🖨️ Print These Expenses</button>`;expPreview.scrollIntoView({behavior:"smooth"})}
+function printExpenses(){let e=expensePeriodData();printWindow("Expenses - "+e.period,expensesHTML())}
+function clearExpenseEntry(){expName.value=expAmount.value=expDesc.value=expPersonName.value=expDesignationName.value="";expPerson.value="";expDesignation.value="";expDate.value=new Date().toISOString().slice(0,10);expName.focus()}
+function saveExpenseEntry(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");
+let expense=expName.value.trim(),amt=Number(expAmount.value||0),desc=expDesc.value.trim();
+let staff=db.staff.find(v=>String(v.id)==String(expPerson.value));
+let person=expPersonName.value.trim()||(staff?staff.name:"");
+let designation=expDesignationName.value.trim()||expDesignation.value||(staff?staff.designation:"");
+if(!expense)return alert("Enter expense");
+if(!amt||amt<=0)return alert("Enter amount spent");
+if(!expDate.value)return alert("Choose date of expense");
+if(!person)return alert("Select or type the person who spent");
+if(!designation)return alert("Select or type designation of the person who spent");
+db.transactions.push({id:Date.now(),type:"Expense",date:expDate.value,term:expTerm.value,year:expYear.value,category:expense,desc:desc,amount:amt,method:expMethod.value,spentBy:person,designation:designation});
+save();render();showSection("expenseEntrySec");renderExpenseEntry();clearExpenseEntry();
+alert("Expense saved in Expenses table and deducted. Balance is now "+money(financeTotals().balance))}
 function selectAttClass(cls){if(currentRole=="staff"&&!canMarkAttendance(cls))return alert("You are not the Class Teacher of "+cls+". Only the Class Teacher or Admin can mark this class.");attClass.value=cls;renderAttendance();showSection("attendanceSec")}
 function renderAttendance(){let allowed=allowedAttendanceClasses();
 if(currentRole=="staff"&&allowed.length&&!allowed.includes(attClass.value))attClass.value=allowed[0];
@@ -512,7 +833,7 @@ if(!attClass.value)return;
 let canMark=canMarkAttendance(attClass.value);
 attPermissionBox.innerHTML=currentRole=="admin"?"✅ <b>Admin:</b> you can mark attendance for all classes.":
 canMark?`✅ <b>Class Teacher:</b> you can mark attendance for ${allowed.join(", ")}.`:
-"⛔ <b>Not allowed:</b> only the Class Teacher of this class or Admin can mark attendance. In Class Entry, write the class teacher name exactly as in Staff Entry, or set the staff designation to Class Teacher and select their class.";
+"⛔ <b>Not allowed:</b> only the Class Teacher of this class or Admin can mark attendance. Admin should set Is this a Class Teacher? Yes and select your class in Staff Entry.";
 attClassButtons.innerHTML=db.classes.map(c=>`<button type="button" class="attClassBtn ${c.name==attClass.value?"activeClass":""}" onclick="selectAttClass('${c.name.replace(/'/g,"\\'")}')">${c.name}</button>`).join("");
 let classList=db.students.filter(s=>s.cls==attClass.value&&(s.status||"ACTIVE")=="ACTIVE");
 let list=classList.filter(s=>searchMatch(attSearch?attSearch.value:"",studentSearchText(s),s.name));
@@ -532,34 +853,28 @@ else db.attendance.push({id:Date.now()+Math.random(),studentId:s.id,studentName:
 save();render();showSection("attendanceSec");renderAttendance();alert("Attendance saved online. Parents can now view it.")}
 function closePreview(){previewBox.style.display="none"}
 function openPreview(html){previewContent.innerHTML=html;previewBox.style.display="block";previewBox.scrollTop=0}
-function previewStudentFinance(id){let s=db.students.find(x=>String(x.id)==String(id||billStudent.value));if(!s)return alert("Select a student first");
+function previewStudentFinance(id){if(currentRole=="staff")return alert("Admin only");let s=db.students.find(x=>String(x.id)==String(id||billStudent.value));if(!s)return alert("Select a student first");
 let bills=db.billing.filter(b=>String(b.studentId)==String(s.id)),pays=db.payments.filter(p=>String(p.studentId)==String(s.id));
 let totalBilled=bills.reduce((a,b)=>a+Number(b.amount||0),0),totalPaid=pays.reduce((a,b)=>a+Number(b.amount||0),0);
 let uncleared=requirementsForClass(s.cls).filter(r=>!(s.requirements||[]).includes(r));
 openPreview(`${heading()}<h3 style="text-align:center">👁 STUDENT FINANCIAL PREVIEW</h3>
 ${s.photo?`<img class="childPhoto" src="${s.photo}">`:""}
-<p><b>Student:</b> ${s.name}<br><b>Class:</b> ${s.cls}<br><b>LIN No.:</b> ${s.lin||""}<br><b>EMIS No.:</b> ${s.emis||""}<br><b>Status:</b> ${s.status||"ACTIVE"}<br><b>Category:</b> ${s.category||"Normal"}<br><b>Parent:</b> ${parentOf(s).name||""} - ${parentOf(s).contact||""}<br><b>Total Billed:</b> ${money(totalBilled)}<br><b>Total Paid:</b> ${money(totalPaid)} (${pct(totalPaid,totalBilled)}%)<br><b>Balance:</b> ${money(totalBilled-totalPaid)} (${pct(totalBilled-totalPaid,totalBilled)}%)</p>
+<p><b>Student:</b> ${s.name}<br><b>Class:</b> ${s.cls}<br><b>LIN No.:</b> ${s.lin||""}<br><b>EMIS No.:</b> ${s.emis||""}<br><b>Status:</b> ${s.status||"ACTIVE"}<br><b>Category:</b> ${s.category||"Normal"}<br><b>Parent:</b> ${parentOf(s).name||""} - ${parentOf(s).contact||""}${parentOf(s).email?" - "+parentOf(s).email:""}<br><b>Total Billed:</b> ${money(totalBilled)}<br><b>Total Paid:</b> ${money(totalPaid)} (${pct(totalPaid,totalBilled)}%)<br><b>Balance:</b> ${money(totalBilled-totalPaid)} (${pct(totalBilled-totalPaid,totalBilled)}%)</p>
 <h4>Billing</h4><div class="scroll"><table><tr><th>Term/Year</th><th>Billed</th><th>Paid</th><th>Balance</th><th>Note</th></tr>${bills.map(b=>{let paid=paidFor(s.id,b.term,b.year);return `<tr><td>${b.term} ${b.year}</td><td>${money(b.amount)}</td><td>${money(paid)}</td><td>${money(b.amount-paid)}</td><td>${b.note||""}</td></tr>`}).join("")||"<tr><td>No billing</td></tr>"}</table></div>
 <h4>Payments</h4><div class="scroll"><table><tr><th>Receipt</th><th>Date</th><th>Term/Year</th><th>Method</th><th>Amount</th></tr>${pays.map(p=>`<tr><td>${p.receipt}</td><td>${p.date}</td><td>${p.term} ${p.year}</td><td>${p.method}</td><td>${money(p.amount)}</td></tr>`).join("")||"<tr><td>No payments</td></tr>"}</table></div>
 <h4>Uncleared Requirements</h4>${uncleared.length?`<ul>${uncleared.map(r=>`<li>${r}</li>`).join("")}</ul>`:"<p>All requirements cleared ✅</p>"}
 <button class="yellow" onclick="printStudentFinance('${s.id}')">🖨️ Print Student Financial Record</button>`)}
-function previewStaffFinance(id){let x=db.staff.find(v=>String(v.id)==String(id));if(!x)return alert("Staff not found");
-let sal=Number(x.salary||0),paid=Number(x.advance||0),bal=sal-paid;
-openPreview(`${heading()}<h3 style="text-align:center">👁 STAFF FINANCIAL PREVIEW</h3>
-${x.photo?`<img class="childPhoto" src="${x.photo}">`:""}
-<p><b>Staff:</b> ${x.name}<br><b>EMIS No.:</b> ${x.emis||""}<br><b>Phone:</b> ${x.phone||""}<br><b>Status:</b> ${x.status||"ACTIVE"}<br><b>Designation:</b> ${x.designation||""}<br><b>Classes:</b> ${(x.classes&&x.classes.length?x.classes.join(", "):x.cls||"")}<br><b>Subjects:</b> ${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}<br><b>Qualification:</b> ${x.qual||""}<br><b>Residence:</b> ${x.residence||""}</p>
-<div class="scroll"><table><tr><th>Full Salary</th><th>Paid / Advance</th><th>Balance</th></tr>
-<tr><td>${money(sal)}</td><td>${money(paid)} (${pct(paid,sal)}%)</td><td><b>${money(bal)} (${pct(bal,sal)}%)</b></td></tr></table></div>
-<button class="yellow" onclick="printStaff()">🖨️ Print Staff Details</button>`)}
+function previewStaffFinance(id){if(currentRole=="staff"&&String(id)!=String(currentStaff.id))return alert("You can only view your own financial details");let x=db.staff.find(v=>String(v.id)==String(id));if(!x)return alert("Staff not found");
+openPreview(staffFinanceHTML(x)+`<button class="yellow" onclick="printStaff()">🖨️ Print Staff Details</button>`)}
 function printStudents(){let list=db.students.filter(s=>sViewClass.value=="All Classes"||s.cls==sViewClass.value);
-printWindow("Student Details",heading()+`<h3 style="text-align:center">STUDENT DETAILS - ${sViewClass.value}</h3><table><tr><th>No</th><th>Photo</th><th>Student</th><th>LIN No.</th><th>EMIS No.</th><th>Class</th><th>Gender</th><th>Age</th><th>Status</th><th>Category</th><th>Parent</th><th>Contact</th><th>Residence</th></tr>${list.map((s,i)=>`<tr><td>${i+1}</td><td>${s.photo?`<img src="${s.photo}" style="width:55px;height:55px;object-fit:cover;border-radius:50%">`:"No photo"}</td><td>${s.name}</td><td>${s.lin||""}</td><td>${s.emis||""}</td><td>${s.cls}</td><td>${s.sex}</td><td>${calcAge(s.dob)}</td><td>${s.status||"ACTIVE"}</td><td>${s.category||"Normal"}</td><td>${parentOf(s).name||""}</td><td>${parentOf(s).contact||""}</td><td>${s.residence||""}</td></tr>`).join("")}</table>`)}
-function printStaff(){printWindow("Staff Details",heading()+`<h3 style="text-align:center">STAFF DETAILS</h3><table><tr><th>No</th><th>Photo</th><th>Staff</th><th>EMIS No.</th><th>Phone</th><th>Gender</th><th>Status</th><th>Designation</th><th>Classes</th><th>Subjects</th><th>Qualification</th><th>Residence</th></tr>${db.staff.map((x,i)=>`<tr><td>${i+1}</td><td>${x.photo?`<img src="${x.photo}" style="width:55px;height:55px;object-fit:cover;border-radius:50%">`:"No photo"}</td><td>${x.name}</td><td>${x.emis||""}</td><td>${x.phone||""}</td><td>${x.sex||""}</td><td>${x.status||"ACTIVE"}</td><td>${x.designation||""}</td><td>${(x.classes&&x.classes.length?x.classes.join(", "):x.cls||"")}</td><td>${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}</td><td>${x.qual||""}</td><td>${x.residence||""}</td></tr>`).join("")}</table>`)}
+printWindow("Student Details",heading()+`<h3 style="text-align:center">STUDENT DETAILS - ${sViewClass.value}</h3><table><tr><th>No</th><th>Photo</th><th>Student</th><th>LIN No.</th><th>EMIS No.</th><th>Class</th><th>Gender</th><th>Age</th><th>Status</th><th>Category</th><th>Parent</th><th>Contact</th><th>Email</th><th>Residence</th></tr>${list.map((s,i)=>`<tr><td>${i+1}</td><td>${s.photo?`<img src="${s.photo}" style="width:55px;height:55px;object-fit:cover;border-radius:50%">`:"No photo"}</td><td>${s.name}</td><td>${s.lin||""}</td><td>${s.emis||""}</td><td>${s.cls}</td><td>${s.sex}</td><td>${calcAge(s.dob)}</td><td>${s.status||"ACTIVE"}</td><td>${s.category||"Normal"}</td><td>${parentOf(s).name||""}</td><td>${parentOf(s).contact||""}</td><td>${parentOf(s).email||""}</td><td>${s.residence||""}</td></tr>`).join("")}</table>`)}
+function printStaff(){printWindow("Staff Details",heading()+`<h3 style="text-align:center">STAFF DETAILS</h3><table><tr><th>No</th><th>Photo</th><th>Staff</th><th>EMIS No.</th><th>Phone</th><th>Gender</th><th>Status</th><th>Designation</th><th>Class Teacher?</th><th>Classes Taught</th><th>Subjects</th><th>Qualification</th><th>Residence</th></tr>${db.staff.map((x,i)=>`<tr><td>${i+1}</td><td>${x.photo?`<img src="${x.photo}" style="width:55px;height:55px;object-fit:cover;border-radius:50%">`:"No photo"}</td><td>${x.name}</td><td>${x.emis||""}</td><td>${x.phone||""}</td><td>${x.sex||""}</td><td>${x.status||"ACTIVE"}</td><td>${x.designation||""}</td><td>${classTeacherText(x)}</td><td>${(x.classes&&x.classes.length?x.classes.join(", "):x.cls||"")}</td><td>${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}</td><td>${x.qual||""}</td><td>${x.residence||""}</td></tr>`).join("")}</table>`)}
 function printStudentFinance(id){let s=db.students.find(x=>String(x.id)==String(id||billStudent.value));if(!s)return alert("Select a student first");
 let bills=db.billing.filter(b=>String(b.studentId)==String(s.id)),pays=db.payments.filter(p=>String(p.studentId)==String(s.id));
 let totalBilled=bills.reduce((a,b)=>a+Number(b.amount||0),0),totalPaid=pays.reduce((a,b)=>a+Number(b.amount||0),0);
 printWindow("Student Financial Record",heading()+`<h3 style="text-align:center">STUDENT FINANCIAL RECORD</h3>
 ${s.photo?`<img src="${s.photo}" style="width:90px;height:90px;object-fit:cover;border-radius:12px">`:""}
-<p><b>Student:</b> ${s.name}<br><b>Class:</b> ${s.cls}<br><b>LIN No.:</b> ${s.lin||""} &nbsp; <b>EMIS No.:</b> ${s.emis||""}<br><b>Parent:</b> ${parentOf(s).name||""} - ${parentOf(s).contact||""}<br><b>Total Billed:</b> ${money(totalBilled)}<br><b>Total Paid:</b> ${money(totalPaid)}<br><b>Balance:</b> ${money(totalBilled-totalPaid)}</p>
+<p><b>Student:</b> ${s.name}<br><b>Class:</b> ${s.cls}<br><b>LIN No.:</b> ${s.lin||""} &nbsp; <b>EMIS No.:</b> ${s.emis||""}<br><b>Parent:</b> ${parentOf(s).name||""} - ${parentOf(s).contact||""}${parentOf(s).email?" - "+parentOf(s).email:""}<br><b>Total Billed:</b> ${money(totalBilled)}<br><b>Total Paid:</b> ${money(totalPaid)}<br><b>Balance:</b> ${money(totalBilled-totalPaid)}</p>
 <h4>Billing</h4><table><tr><th>Term/Year</th><th>Amount Billed</th><th>Paid</th><th>Balance</th><th>Note</th></tr>${bills.map(b=>{let paid=paidFor(s.id,b.term,b.year);return `<tr><td>${b.term} ${b.year}</td><td>${money(b.amount)}</td><td>${money(paid)}</td><td>${money(b.amount-paid)}</td><td>${b.note||""}</td></tr>`}).join("")||"<tr><td>No billing</td></tr>"}</table>
 <h4>Payments / Receipts</h4><table><tr><th>Receipt</th><th>Date</th><th>Term/Year</th><th>Method</th><th>Amount</th><th>Received By</th></tr>${pays.map(p=>`<tr><td>${p.receipt}</td><td>${p.date}</td><td>${p.term} ${p.year}</td><td>${p.method}</td><td>${money(p.amount)}</td><td>${p.receivedBy||""}</td></tr>`).join("")||"<tr><td>No payments</td></tr>"}</table>`)}
 function printSchoolFinance(){let period=finPeriod.value,date=finDate.value||new Date().toISOString().slice(0,10),d=new Date(date),monday=new Date(d);monday.setDate(d.getDate()-((d.getDay()+6)%7));let sunday=new Date(monday);sunday.setDate(monday.getDate()+6);
@@ -576,22 +891,22 @@ let f=financeTotals();
 printWindow("School Financial Record",heading()+`<h3 style="text-align:center">SCHOOL FINANCIAL RECORD - ${title.toUpperCase()}</h3><p style="text-align:center"><b>${label}</b></p>
 <p><b>Income in this period:</b> ${money(income)}<br><b>Expenses in this period:</b> ${money(expense)}<br><b>Balance in this period:</b> ${money(income-expense)}</p>
 <p><b>Overall Total Collections:</b> ${money(f.collections)}<br><b>Overall Expenses:</b> ${money(f.expenses)}<br><b>Overall Salaries Paid:</b> ${money(f.salariesPaid)}<br><b>Overall Total Spent Out:</b> ${money(f.spent)}<br><b>Overall Balance:</b> ${money(f.balance)}</p>
-<table><tr><th>Date</th><th>Type</th><th>Term/Year</th><th>Category</th><th>Description</th><th>Method</th><th>Amount</th></tr>${list.map(t=>`<tr><td>${t.date||""}</td><td>${t.type}</td><td>${t.term} ${t.year}</td><td>${t.category||""}</td><td>${t.desc||""}</td><td>${t.method||""}</td><td>${money(t.amount)}</td></tr>`).join("")||"<tr><td>No records for this period</td></tr>"}</table>`)}
-function addDesignation(){if(viewOnly)return alert("View-only mode: you cannot edit");if(!desName.value)return alert("Enter designation");upsert("designations","designation",{id:Date.now(),name:desName.value,desc:desDesc.value});save();render();showSection("designationSec")}
-function addClass(){if(viewOnly)return alert("View-only mode: you cannot edit");if(!clName.value)return alert("Enter class name");upsert("classes","class",{id:Date.now(),name:clName.value,section:clSection.value,teacher:clTeacher.value});save();render();showSection("classSec")}
-function addTerm(){if(viewOnly)return alert("View-only mode: you cannot edit");if(termName.value&&!db.terms.includes(termName.value))db.terms.push(termName.value);termName.value="";save();render();showSection("classSec")}
-function addYear(){if(viewOnly)return alert("View-only mode: you cannot edit");let y=Number(yearName.value||yearSelect.value);if(y&&!db.years.includes(y))db.years.push(y);db.years.sort();settings.academicYear=y;yearName.value="";save();render();showSection("classSec");alert("Academic Year "+y+" saved")}
+<table><tr><th>Date</th><th>Type</th><th>Term/Year</th><th>Category</th><th>Description</th><th>Person Who Spent</th><th>Designation</th><th>Method</th><th>Amount</th></tr>${list.map(t=>`<tr><td>${t.date||""}</td><td>${t.type}</td><td>${t.term} ${t.year}</td><td>${t.category||""}</td><td>${t.desc||""}</td><td>${t.spentBy||""}</td><td>${t.designation||""}</td><td>${t.method||""}</td><td>${money(t.amount)}</td></tr>`).join("")||"<tr><td>No records for this period</td></tr>"}</table>`)}
+function addDesignation(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");if(!desName.value)return alert("Enter designation");upsert("designations","designation",{id:Date.now(),name:desName.value,desc:desDesc.value});save();render();showSection("designationSec")}
+function addClass(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");if(!clName.value)return alert("Enter class name");upsert("classes","class",{id:Date.now(),name:clName.value,section:clSection.value,teacher:clTeacher.value});save();render();showSection("classSec")}
+function addTerm(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");if(termName.value&&!db.terms.includes(termName.value))db.terms.push(termName.value);termName.value="";save();render();showSection("classSec")}
+function addYear(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");let y=Number(yearName.value||yearSelect.value);if(y&&!db.years.includes(y))db.years.push(y);db.years.sort();settings.academicYear=y;yearName.value="";save();render();showSection("classSec");alert("Academic Year "+y+" saved")}
 function examKey(s){return s.id+"_"+exTerm.value+"_"+exYear.value+"_"+exType.value}
 function renderExamInputs(){let s=db.students.find(x=>x.id==exStudent.value);if(!s){examInputs.innerHTML="Add student first";return}let saved=db.exams[examKey(s)]||{};examInputs.innerHTML=subjects(s.cls).map((sub,i)=>`<div>${sub} <input type="number" min="0" max="100" id="mark${i}" value="${saved[sub]||""}" ${viewOnly?"disabled":""}></div>`).join("")}
-function saveExam(){if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==exStudent.value);if(!s)return;let o={};subjects(s.cls).forEach((sub,i)=>o[sub]=Number($("mark"+i).value||0));db.exams[examKey(s)]=o;save();render();showSection("examSec");alert("Exam results saved online")}
-function deleteExam(id){if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>String(x.id)==String(id));if(s&&confirm("Delete exam results for "+s.name+"?")){delete db.exams[examKey(s)];save();render();showSection("examSec")}}
+function saveExam(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==exStudent.value);if(!s)return;let o={};subjects(s.cls).forEach((sub,i)=>o[sub]=Number($("mark"+i).value||0));db.exams[examKey(s)]=o;save();render();showSection("examSec");alert("Exam results saved online")}
+function deleteExam(id){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>String(x.id)==String(id));if(s&&confirm("Delete exam results for "+s.name+"?")){delete db.exams[examKey(s)];save();render();showSection("examSec")}}
 function totalFor(s,term,year,exam){let r=db.exams[s.id+"_"+term+"_"+year+"_"+exam]||{};return subjects(s.cls).reduce((a,sub)=>a+Number(r[sub]||0),0)}
 function grade(m){return m>=80?"D1":m>=70?"D2":m>=60?"C3":m>=55?"C4":m>=50?"C5":m>=45?"C6":m>=40?"P7":m>=35?"P8":"F9"}
 function paidFor(studentId,term,year){return db.payments.filter(p=>p.studentId==studentId&&p.term==term&&p.year==year).reduce((a,b)=>a+b.amount,0)}
-function addBilling(){if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==billStudent.value);if(!s||!billAmount.value)return alert("Search and select one student, then enter billing amount");
+function addBilling(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==billStudent.value);if(!s||!billAmount.value)return alert("Search and select one student, then enter billing amount");
 upsert("billing","billing",{id:Date.now(),studentId:s.id,studentName:s.name,cls:s.cls,term:billTerm.value,year:billYear.value,amount:Number(billAmount.value),note:billNote.value});
 save();render();showSection("paymentSec");alert("Billing saved for "+s.name)}
-function carryBalances(){if(viewOnly)return alert("View-only mode: you cannot edit");
+function carryBalances(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");
 let term=billTerm.value,year=Number(billYear.value),ti=db.terms.indexOf(term);
 let nextTerm=ti<db.terms.length-1?db.terms[ti+1]:db.terms[0],nextYear=ti<db.terms.length-1?year:year+1,count=0;
 db.students.filter(s=>(s.status||"ACTIVE")=="ACTIVE").forEach(s=>{
@@ -600,7 +915,7 @@ let bal=Number(bill.amount)-paidFor(s.id,term,year);if(bal<=0)return;
 let old=db.billing.find(b=>b.studentId==s.id&&b.term==nextTerm&&b.year==nextYear&&b.note=="Carried balance");
 if(old)old.amount=bal;else db.billing.push({id:Date.now()+count,studentId:s.id,studentName:s.name,cls:s.cls,term:nextTerm,year:nextYear,amount:bal,note:"Carried balance"});count++});
 save();render();showSection("paymentSec");alert(count+" active pupil balance(s) carried to "+nextTerm+" "+nextYear)}
-function addPayment(){if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==payStudent.value);if(!s||!payAmount.value)return alert("Search and select student, then enter amount");
+function addPayment(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");let s=db.students.find(x=>x.id==payStudent.value);if(!s||!payAmount.value)return alert("Search and select student, then enter amount");
 let amt=Number(payAmount.value),isNew=!editId.payment,old=db.payments.find(x=>x.id==editId.payment),rec=old?old.receipt:"RAJ-"+payYear.value+"-"+String(db.payments.length+1).padStart(4,"0");
 upsert("payments","payment",{id:Date.now(),receipt:rec,studentId:s.id,date:payDate.value,term:payTerm.value,year:payYear.value,amount:amt,method:payMethod.value,receivedBy:payReceivedBy.value});
 if(isNew)db.transactions.push({id:Date.now()+1,type:"Income",date:payDate.value,term:payTerm.value,year:payYear.value,category:"School Fees",desc:"Fees for "+s.name,amount:amt,method:payMethod.value});
@@ -610,21 +925,64 @@ let bill=(db.billing.find(b=>b.studentId==s.id&&b.term==x.term&&b.year==x.year)|
 return `<div id="printReceipt" style="border:2px solid #063b8f;padding:12px;background:#fff;width:190mm;max-width:100%;min-height:135mm">${heading()}<hr><h3 style="text-align:center;margin:6px">OFFICIAL FEE RECEIPT</h3><p><b>Receipt No:</b> ${x.receipt} &nbsp; <b>Date:</b> ${x.date}<br><b>Student:</b> ${s.name||""} &nbsp; <b>Class:</b> ${s.cls||""}<br><b>LIN No.:</b> ${s.lin||""} &nbsp; <b>EMIS No.:</b> ${s.emis||""}<br><b>Term/Academic Year:</b> ${x.term} ${x.year}<br><b>Amount Paid:</b> ${money(x.amount)}<br><b>Method:</b> ${x.method}<br><b>Total Billed:</b> ${money(bill)} &nbsp; <b>Total Paid:</b> ${money(paid)} &nbsp; <b>Balance:</b> ${money(bill-paid)}</p><p>Received by: ${x.receivedBy||"____________"} Signature: ____________</p></div>`}
 function showReceipt(x){if(!x)return;qReceipt.innerHTML="";receipt.innerHTML=receiptHTML(x)+`<button class="yellow" onclick="printReceiptHalf()">🖨️ Print Receipt (Half A4)</button>`;showSection("paymentSec")}
 function printReceiptHalf(){printWindow("Receipt",document.getElementById("printReceipt").innerHTML,true)}
-function addTransaction(){if(viewOnly)return alert("View-only mode: you cannot edit");if(!trAmount.value)return alert("Enter amount");upsert("transactions","transaction",{id:Date.now(),type:trType.value,date:trDate.value,term:trTerm.value,year:trYear.value,category:trCategory.value,desc:trDesc.value,amount:Number(trAmount.value),method:trMethod.value});save();render();showSection("expenseSec");alert(trType.value=="Expense"?"Expense saved and deducted from total collections. Balance is now "+money(financeTotals().balance):"Income saved. Balance is now "+money(financeTotals().balance))}
+function addTransaction(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");if(!trAmount.value)return alert("Enter amount");upsert("transactions","transaction",{id:Date.now(),type:trType.value,date:trDate.value,term:trTerm.value,year:trYear.value,category:trCategory.value,desc:trDesc.value,amount:Number(trAmount.value),method:trMethod.value});save();render();showSection("expenseSec");alert(trType.value=="Expense"?"Expense saved and deducted from total collections. Balance is now "+money(financeTotals().balance):"Income saved. Balance is now "+money(financeTotals().balance))}
 function cleanPhone(p){let n=String(p||"").replace(/\D/g,"");if(n.startsWith("0"))n="256"+n.slice(1);else if(n.startsWith("7")||n.startsWith("3"))n="256"+n;return n}
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(e||"").trim())}
 function renderRecipients(){msgPerson.style.display=msgAudience.value=="one"?"inline-block":"none";
-msgPerson.innerHTML=db.parents.map(x=>`<option value="parent:${x.id}">Parent: ${x.name} - ${x.contact}</option>`).join("")+db.staff.map(x=>`<option value="staff:${x.id}">Staff: ${x.name} - ${x.phone}</option>`).join("")}
+msgPerson.innerHTML=db.parents.map(x=>`<option value="parent:${x.id}">Parent: ${x.name} - ${x.contact}${x.email?" - "+x.email:""}</option>`).join("")+db.staff.map(x=>`<option value="staff:${x.id}">Staff: ${x.name} - ${x.phone}</option>`).join("")}
 function getRecipients(){let a=msgAudience.value,list=[];
-if(a=="parents"||a=="all")list=list.concat(db.parents.map(x=>({name:x.name,phone:x.contact,type:"Parent"})));
-if(a=="staff"||a=="all")list=list.concat(db.staff.map(x=>({name:x.name,phone:x.phone,type:"Staff"})));
-if(a=="one"){let t=msgPerson.value.split(":");let x=t[0]=="parent"?db.parents.find(v=>v.id==t[1]):db.staff.find(v=>v.id==t[1]);if(x)list=[{name:x.name,phone:x.contact||x.phone,type:t[0]}]}
-return list.filter(x=>cleanPhone(x.phone).length>=10)}
-function sendSMS(){if(viewOnly)return alert("View-only mode: you cannot edit");let list=getRecipients();if(!list.length)return alert("No phone numbers found.");if(!msgText.value.trim())return alert("Write message first");location.href="sms:"+list.map(x=>cleanPhone(x.phone)).join(",")+"?body="+encodeURIComponent(msgText.value)}
-function prepareWhatsApp(){if(viewOnly)return alert("View-only mode: you cannot edit");let list=getRecipients();if(!list.length)return alert("No phone numbers found.");if(!msgText.value.trim())return alert("Write message first");
-msgList.innerHTML=`<h4>Tap each person to send on WhatsApp (${list.length} people)</h4>`+list.map(x=>`<div class="card"><b>${x.name}</b> (${x.type})<br>${x.phone}<br><a href="https://wa.me/${cleanPhone(x.phone)}?text=${encodeURIComponent(msgText.value)}" target="_blank"><button class="whats">💬 Send WhatsApp to ${x.name}</button></a></div>`).join("")}
-function feeReminder(){if(viewOnly)return alert("View-only mode: you cannot edit");msgAudience.value="parents";renderRecipients();msgText.value="Dear Parent, RAJ Nursery and Primary School kindly reminds you to clear the school fees balance for your child for "+settings.academicYear+". Please visit the school office for the exact balance. Thank you.";prepareWhatsApp()}
-function printWindow(t,html,half){let w=open("","_blank");w.document.write(`<html><head><title>${t}</title><style>@page{size:A4 ${half?"landscape":"portrait"};margin:10mm}body{font-family:Arial;padding:${half?"0":"20px"};margin:0}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #333;padding:6px}th{background:#063b8f;color:#fff}.attPresent td{background:green!important;color:#fff!important}.attAbsent td{background:red!important;color:#fff!important}.attLate td{background:#e6b800!important;color:#fff!important}${half?"#printReceipt{width:190mm!important;height:135mm!important}":""}</style></head><body>${html}</body></html>`);w.document.close();w.focus();w.print()}
-function printReport(){printWindow("RAJ Report",heading()+reportView.innerHTML+reportCardView.innerHTML)}
+if(a=="parents"||a=="all")list=list.concat(db.parents.map(x=>({id:x.id,name:x.name,phone:x.contact,email:x.email||"",type:"Parent"})));
+if(a=="staff"||a=="all")list=list.concat(db.staff.map(x=>({id:x.id,name:x.name,phone:x.phone,email:"",type:"Staff"})));
+if(a=="one"){let t=msgPerson.value.split(":");let x=t[0]=="parent"?db.parents.find(v=>v.id==t[1]):db.staff.find(v=>v.id==t[1]);if(x)list=[{id:x.id,name:x.name,phone:x.contact||x.phone,email:x.email||"",type:t[0]=="parent"?"Parent":"Staff"}]}
+return list.filter(x=>cleanPhone(x.phone).length>=10||validEmail(x.email))}
+function childBalanceText(s){let bills=db.billing.filter(b=>String(b.studentId)==String(s.id));
+let totalBilled=bills.reduce((a,b)=>a+Number(b.amount||0),0);
+let totalPaid=db.payments.filter(p=>String(p.studentId)==String(s.id)).reduce((a,b)=>a+Number(b.amount||0),0);
+let balance=totalBilled-totalPaid;
+let billLines=bills.map(b=>{let paid=paidFor(s.id,b.term,b.year);return `${b.term} ${b.year}: Billed ${money(b.amount)}, Paid ${money(paid)}, Balance ${money(Number(b.amount)-paid)}`}).join("\n");
+let uncleared=requirementsForClass(s.cls).filter(r=>!(s.requirements||[]).includes(r));
+return `${s.name} (${s.cls})\nFees Balance: ${money(balance)} (Total Billed ${money(totalBilled)}, Total Paid ${money(totalPaid)})${billLines?"\n"+billLines:"\nNo billing recorded yet"}\nRequirements Balance: ${uncleared.length?uncleared.length+" item(s) not yet brought: "+uncleared.join("; "):"All requirements cleared"}`}
+function feeReminderMessageForParent(par){let kids=childrenOf(par);
+let intro=msgText.value.trim()||("Dear Parent, "+school().name+" kindly reminds you to clear the school fees balance and requirements for your child/children for "+settings.academicYear+".");
+if(!kids.length)return intro+"\n\nParent: "+par.name+"\nNo child is linked to this parent yet. Please contact the school office.\n\nThank you.\n"+school().name+"\n"+school().po+"\nTEL: "+school().tel+"\nEmail: "+school().email;
+return intro+"\n\nParent: "+par.name+"\n\n"+kids.map(childBalanceText).join("\n\n")+"\n\nPlease clear the above balances. Thank you.\n"+school().name+"\n"+school().po+"\nTEL: "+school().tel+"\nEmail: "+school().email}
+function messageForRecipient(x){if(feeReminderMode&&x.type=="Parent"){let par=db.parents.find(p=>String(p.id)==String(x.id));if(par)return feeReminderMessageForParent(par)}return msgText.value}
+function reminderSubject(){return school().name+" - Fee and Requirements Reminder "+settings.academicYear}
+function parentReminderButtons(x,m){let btns="";
+if(cleanPhone(x.phone).length>=10)btns+=`<a href="https://wa.me/${cleanPhone(x.phone)}?text=${encodeURIComponent(m)}" target="_blank"><button class="whats">💬 WhatsApp ${x.name}</button></a> <a href="sms:${cleanPhone(x.phone)}?body=${encodeURIComponent(m)}"><button>📩 SMS ${x.name}</button></a> `;
+if(validEmail(x.email))btns+=`<a href="mailto:${x.email}?subject=${encodeURIComponent(reminderSubject())}&body=${encodeURIComponent(m)}"><button class="emailBtn">📧 Email ${x.name}</button></a>`;
+return btns||"<b>No phone or email saved</b>"}
+function sendSMS(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");let list=getRecipients().filter(x=>cleanPhone(x.phone).length>=10);if(!list.length)return alert("No phone numbers found.");if(!msgText.value.trim()&&!feeReminderMode)return alert("Write message first or tap Fee + Requirements Reminder");
+if(feeReminderMode){let parents=list.filter(x=>x.type=="Parent");
+msgList.innerHTML=`<h4>Fee + Requirements Reminder SMS: all parents prepared at once (${parents.length} parents). Tap each parent SMS button because each child balance is different.</h4>`+parents.map(x=>{let m=messageForRecipient(x);return `<div class="card"><b>${x.name}</b> (${x.type})<br>${x.phone}${x.email?"<br>"+x.email:""}<pre style="white-space:pre-wrap;font-family:Arial">${m}</pre>${parentReminderButtons(x,m)}</div>`}).join("");
+msgList.scrollIntoView({behavior:"smooth"});return alert("All parents prepared at once. Tap each parent SMS, WhatsApp, or Email button below.")}
+location.href="sms:"+list.map(x=>cleanPhone(x.phone)).join(",")+"?body="+encodeURIComponent(msgText.value)}
+function prepareWhatsApp(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");let list=getRecipients();if(!list.length)return alert("No phone numbers or emails found.");if(!msgText.value.trim()&&!feeReminderMode)return alert("Write message first or tap Fee + Requirements Reminder");
+msgList.innerHTML=`<h4>${feeReminderMode?"Fee + Requirements Reminder: all parents prepared at once, each parent gets their own child balances":"Tap each person to send"} (${list.length} people)</h4>`+list.map(x=>{let m=messageForRecipient(x);return `<div class="card"><b>${x.name}</b> (${x.type})<br>${x.phone||""}${x.email?"<br>"+x.email:""}${feeReminderMode&&x.type=="Parent"?`<pre style="white-space:pre-wrap;font-family:Arial">${m}</pre>`:""}${feeReminderMode&&x.type=="Parent"?parentReminderButtons(x,m):(cleanPhone(x.phone).length>=10?`<a href="https://wa.me/${cleanPhone(x.phone)}?text=${encodeURIComponent(m)}" target="_blank"><button class="whats">💬 Send WhatsApp to ${x.name}</button></a>`:"")}</div>`}).join("");
+msgList.scrollIntoView({behavior:"smooth"})}
+function prepareEmailList(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");
+let list=db.parents.filter(x=>validEmail(x.email));
+if(!list.length)return alert("No parent email found. Add parent emails in Parent Entry first.");
+if(!msgText.value.trim()&&!feeReminderMode)return alert("Write message first or tap Fee + Requirements Reminder");
+msgList.innerHTML=`<h4>Email Reminder List: parents with email (${list.length})</h4>`+list.map(par=>{let m=feeReminderMode?feeReminderMessageForParent(par):msgText.value;return `<div class="card"><b>${par.name}</b><br>${par.email}<br>${par.contact||""}<pre style="white-space:pre-wrap;font-family:Arial">${m}</pre><a href="mailto:${par.email}?subject=${encodeURIComponent(reminderSubject())}&body=${encodeURIComponent(m)}"><button class="emailBtn">📧 Send Email Reminder to ${par.name}</button></a></div>`}).join("");
+msgList.scrollIntoView({behavior:"smooth"})}
+function emailAllParentsReminder(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");
+feeReminderMode=true;msgAudience.value="parents";renderRecipients();
+if(!msgText.value.trim())msgText.value="Dear Parent, "+school().name+" kindly reminds you to clear the school fees balance and requirements for your child/children for "+settings.academicYear+".";
+let list=db.parents.filter(x=>validEmail(x.email));
+if(!list.length)return alert("No parent email found. Add parent emails in Parent Entry first.");
+prepareEmailList();
+let emails=list.map(x=>x.email).join(",");
+let body="Dear Parents,\n\n"+msgText.value+"\n\nFor your exact child fees balance and requirements balance, please check the individual email reminder prepared for you in the school system, or contact the school office.\n\nThank you.\n"+school().name+"\n"+school().po+"\nTEL: "+school().tel+"\nEmail: "+school().email;
+if(confirm(list.length+" parent(s) have email. Open one email to all of them now? For exact child balances, use each parent Email button below.")){
+location.href="mailto:?bcc="+encodeURIComponent(emails)+"&subject="+encodeURIComponent(reminderSubject())+"&body="+encodeURIComponent(body)}}
+function feeReminder(){if(currentRole=="staff")return alert("Admin only");if(viewOnly)return alert("View-only mode: you cannot edit");feeReminderMode=true;msgAudience.value="parents";renderRecipients();
+if(!msgText.value.trim())msgText.value="Dear Parent, "+school().name+" kindly reminds you to clear the school fees balance and requirements for your child/children for "+settings.academicYear+".";
+prepareWhatsApp();
+let withEmail=db.parents.filter(x=>validEmail(x.email)).length;
+alert("Fee + Requirements Reminder prepared for all parents at once. Each parent message includes each child fees balance and requirements balance. "+withEmail+" parent(s) also have Email buttons. Tap WhatsApp, SMS, or Email for each parent.")}
+function printWindow(t,html,half){let w=open("","_blank");w.document.write(`<html><head><title>${t}</title><style>@page{size:A4 ${half?"landscape":"portrait"};margin:10mm}body{font-family:Arial;padding:${half?"0":"20px"};margin:0}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #333;padding:6px}th{background:#063b8f;color:#fff}.planText{white-space:pre-wrap;font-family:Arial;line-height:1.6}.attPresent td{background:green!important;color:#fff!important}.attAbsent td{background:red!important;color:#fff!important}.attLate td{background:#e6b800!important;color:#fff!important}${half?"#printReceipt{width:190mm!important;height:135mm!important}":""}</style></head><body>${html}</body></html>`);w.document.close();w.focus();w.print()}
+function printReport(){printWindow("School Report",heading()+reportView.innerHTML+reportCardView.innerHTML)}
 function feeExpected(filter){return db.billing.filter(filter).reduce((a,b)=>a+Number(b.amount||0),0)}
 function pct(part,total){return total?((part/total)*100).toFixed(1):"0.0"}
 function drawFeePie(){let expected=feeExpected(()=>true),collected=db.payments.reduce((a,b)=>a+b.amount,0),notCollected=Math.max(expected-collected,0);
@@ -668,7 +1026,7 @@ expenseTotals.innerHTML=`<h3>Money Summary</h3>
 <b>Termly (${trTerm.value} ${trYear.value}):</b> ${money(sum(ex.filter(t=>t.term==trTerm.value&&t.year==trYear.value)))}<br>
 <b>Annual (${trYear.value}):</b> ${money(sum(ex.filter(t=>t.year==trYear.value)))}`}
 function generateReport(){let type=repType.value;reportCardView.innerHTML="";let students=db.students.filter(s=>repClass.value=="All Classes"||s.cls==repClass.value);
-if(type=="Student Report"){reportView.innerHTML=`<h3>STUDENT REPORT - ${repClass.value} - ${repYear.value}</h3><table><tr><th>No</th><th>Photo</th><th>Student</th><th>LIN No.</th><th>EMIS No.</th><th>Class</th><th>Gender</th><th>Status</th><th>Age</th><th>Parent</th><th>Contact</th></tr>${students.map((s,i)=>`<tr><td>${i+1}</td><td>${s.photo?`<img src="${s.photo}" style="width:45px;height:45px;object-fit:cover;border-radius:50%">`:""}</td><td>${s.name}</td><td>${s.lin||""}</td><td>${s.emis||""}</td><td>${s.cls}</td><td>${s.sex}</td><td>${s.status||"ACTIVE"}</td><td>${calcAge(s.dob)}</td><td>${parentOf(s).name||""}</td><td>${parentOf(s).contact||""}</td></tr>`).join("")}</table>`;return}
+if(type=="Student Report"){reportView.innerHTML=`<h3>STUDENT REPORT - ${repClass.value} - ${repYear.value}</h3><table><tr><th>No</th><th>Photo</th><th>Student</th><th>LIN No.</th><th>EMIS No.</th><th>Class</th><th>Gender</th><th>Status</th><th>Age</th><th>Parent</th><th>Contact</th><th>Email</th></tr>${students.map((s,i)=>`<tr><td>${i+1}</td><td>${s.photo?`<img src="${s.photo}" style="width:45px;height:45px;object-fit:cover;border-radius:50%">`:""}</td><td>${s.name}</td><td>${s.lin||""}</td><td>${s.emis||""}</td><td>${s.cls}</td><td>${s.sex}</td><td>${s.status||"ACTIVE"}</td><td>${calcAge(s.dob)}</td><td>${parentOf(s).name||""}</td><td>${parentOf(s).contact||""}</td><td>${parentOf(s).email||""}</td></tr>`).join("")}</table>`;return}
 if(type=="Receipts Report"){let list=db.payments.filter(x=>x.term==repTerm.value&&x.year==repYear.value);reportView.innerHTML=`<h3>RECEIPTS REPORT - ${repTerm.value} ${repYear.value}</h3><table><tr><th>Receipt</th><th>Date</th><th>Student</th><th>Amount</th></tr>${list.map(x=>{let s=db.students.find(st=>st.id==x.studentId)||{};return `<tr><td>${x.receipt}</td><td>${x.date}</td><td>${s.name||""}</td><td>${money(x.amount)}</td></tr>`}).join("")}</table><p><b>Total: ${money(list.reduce((a,b)=>a+b.amount,0))}</b></p>`;return}
 if(type=="Report Cards Report"){reportView.innerHTML=`<h3>REPORT CARDS - ${repClass.value} - ${repTerm.value} ${repYear.value} - ${repExam.value}</h3>`;
 reportCardView.innerHTML=students.map(s=>{let r=db.exams[s.id+"_"+repTerm.value+"_"+repYear.value+"_"+repExam.value]||{},subs=subjects(s.cls),tot=totalFor(s,repTerm.value,repYear.value,repExam.value);
@@ -680,38 +1038,38 @@ let isFee=type.includes("Fee"),list=[];
 if(type.startsWith("Monthly"))list=isFee?db.payments.filter(x=>(x.date||"").startsWith(repMonth.value)):db.transactions.filter(x=>x.type=="Expense"&&(x.date||"").startsWith(repMonth.value));
 else if(type.startsWith("Termly"))list=isFee?db.payments.filter(x=>x.term==repTerm.value&&x.year==repYear.value):db.transactions.filter(x=>x.type=="Expense"&&x.term==repTerm.value&&x.year==repYear.value);
 else list=isFee?db.payments.filter(x=>x.year==repYear.value):db.transactions.filter(x=>x.type=="Expense"&&x.year==repYear.value);
-reportView.innerHTML=`<h3>${type.toUpperCase()} - ${repYear.value}</h3><table><tr><th>Date</th><th>Term/Year</th><th>Description</th><th>Method</th><th>Amount</th></tr>${list.map(x=>{let s=db.students.find(st=>st.id==x.studentId);return `<tr><td>${x.date||""}</td><td>${x.term} ${x.year}</td><td>${s?("Fees - "+s.name+" - "+s.cls):((x.category||"")+" "+(x.desc||""))}</td><td>${x.method||""}</td><td>${money(x.amount)}</td></tr>`}).join("")||"<tr><td>No records</td></tr>"}</table><p><b>Total: ${money(list.reduce((a,b)=>a+b.amount,0))}</b></p>`}
+reportView.innerHTML=`<h3>${type.toUpperCase()} - ${repYear.value}</h3><table><tr><th>Date</th><th>Term/Year</th><th>Description</th><th>Person Who Spent</th><th>Designation</th><th>Method</th><th>Amount</th></tr>${list.map(x=>{let s=db.students.find(st=>st.id==x.studentId);return `<tr><td>${x.date||""}</td><td>${x.term} ${x.year}</td><td>${s?("Fees - "+s.name+" - "+s.cls):((x.category||"")+" "+(x.desc||""))}</td><td>${x.spentBy||""}</td><td>${x.designation||""}</td><td>${x.method||""}</td><td>${money(x.amount)}</td></tr>`}).join("")||"<tr><td>No records</td></tr>"}</table><p><b>Total: ${money(list.reduce((a,b)=>a+b.amount,0))}</b></p>`}
 function actionBtns(type,id,sec){return `<button type="button" class="yellow" onclick="updateRow('${type}','${id}','${sec}')">✏️ Edit</button> <button type="button" class="red" onclick="del('${type}','${id}','${sec}')">Delete</button>`}
 function studentRowClass(s){let bill=db.billing.find(b=>b.studentId==s.id&&b.term==db.terms[0]&&b.year==settings.academicYear);
 let completed=bill&&paidFor(s.id,bill.term,bill.year)>=Number(bill.amount);
 return {cls:(s.status=="INACTIVE")?"rowInactive":s.category=="Full Bursary"?"rowBursary":s.category=="Other Bursary"?"rowOtherBursary":s.category=="Staff Child"?"rowStaffChild":completed?"rowPaid":"",completed}}
-function render(){db.attendance=db.attendance||[];db.salaryPayments=db.salaryPayments||[];if(currentRole=="staff"&&currentStaff){let fresh=db.staff.find(x=>String(x.id)==String(currentStaff.id));if(fresh)currentStaff=fresh}fillSelects();renderRequirements(true);renderRecipients();stTotal.innerText=db.students.length;paTotal.innerText=db.parents.length;staffTotal.innerText=db.staff.length;classTotal.innerText=db.classes.length;
+function render(){db.attendance=db.attendance||[];db.salaryPayments=db.salaryPayments||[];db.activityPlans=db.activityPlans||[];settings.school={...defaultSettings.school,...(settings.school||{})};applySchoolDetails();if(currentRole=="staff"&&currentStaff){let fresh=db.staff.find(x=>String(x.id)==String(currentStaff.id));if(fresh)currentStaff=fresh}if(currentRole=="parent"&&currentParent){let fresh=db.parents.find(x=>String(x.id)==String(currentParent.id));if(fresh)currentParent=fresh}fillSelects();renderRequirements(true);renderRecipients();stTotal.innerText=db.students.length;paTotal.innerText=db.parents.length;staffTotal.innerText=db.staff.length;classTotal.innerText=db.classes.length;
 let f=financeTotals();
 feeTotal.innerText=money(f.fees);otherIncomeTotal.innerText=money(f.otherIncome);collectionTotal.innerText=money(f.collections);
 expTotal.innerText=money(f.expenses);salaryPaidTotal.innerText=money(f.salariesPaid);spentTotal.innerText=money(f.spent);balTotal.innerText=money(f.balance);
 let students=db.students.filter(s=>(sViewClass.value=="All Classes"||s.cls==sViewClass.value)&&searchMatch(sSearch.value,studentSearchText(s),s.name));
 sSearchCount.innerText=" Found: "+students.length;
-studentRows.innerHTML=students.map((s,i)=>{let h=studentRowClass(s);return `<tr class="${h.cls}"><td>${i+1}</td><td>${s.photo?`<img class="photo" src="${s.photo}">`:"👨‍🎓"}</td><td><b>${s.name}</b><br>${s.status||"ACTIVE"}${s.category&&s.category!="Normal"?"<br>"+s.category:""}${h.completed?"<br>Fees Completed":""}</td><td>${s.lin||""}</td><td>${s.emis||""}</td><td>${s.cls}</td><td>${s.sex}<br>Age: ${calcAge(s.dob)}<br>${s.dob||""}</td><td>${parentOf(s).name||""}<br>${parentOf(s).contact||""}</td><td>${s.residence||""}</td><td>${s.term} ${s.year}</td><td>${actionBtns("students",s.id,"studentSec")} <button type="button" onclick="printStudentFinance('${s.id}')">💰 Finance</button> <button type="button" class="greenBtn" onclick="previewStudentFinance('${s.id}')">👁 Preview</button></td></tr>`}).join("")||"<tr><td>No students found</td></tr>";
-let parents=db.parents.filter(x=>searchMatch(paSearch.value,allFields(x,childrenOf(x).map(c=>c.name+" "+c.cls+" "+(c.lin||"")+" "+(c.emis||"")).join(" ")),x.name+" "+childrenOf(x).map(c=>c.name).join(" ")));
+studentRows.innerHTML=students.map((s,i)=>{let h=studentRowClass(s);return `<tr class="${h.cls}"><td>${i+1}</td><td>${s.photo?`<img class="photo" src="${s.photo}">`:"👨‍🎓"}</td><td><b>${s.name}</b><br>${s.status||"ACTIVE"}${s.category&&s.category!="Normal"?"<br>"+s.category:""}${h.completed?"<br>Fees Completed":""}</td><td>${s.lin||""}</td><td>${s.emis||""}</td><td>${s.cls}</td><td>${s.sex}<br>Age: ${calcAge(s.dob)}<br>${s.dob||""}</td><td>${parentOf(s).name||""}<br>${parentOf(s).contact||""}${parentOf(s).email?"<br>"+parentOf(s).email:""}</td><td>${s.residence||""}</td><td>${s.term} ${s.year}</td><td>${actionBtns("students",s.id,"studentSec")} <button type="button" onclick="printStudentFinance('${s.id}')">💰 Finance</button> <button type="button" class="greenBtn" onclick="previewStudentFinance('${s.id}')">👁 Preview</button></td></tr>`}).join("")||"<tr><td>No students found</td></tr>";
+let parents=db.parents.filter(x=>searchMatch(paSearch.value,parentSearchText(x),x.name+" "+childrenOf(x).map(c=>c.name).join(" ")));
 paSearchCount.innerText=" Found: "+parents.length;
 parentRows.innerHTML=parents.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.name}</b></td><td>${x.contact}</td><td>${x.email||""}</td><td>${x.residence||""}</td><td>${x.occupation||""}</td><td>${childrenOf(x).map(c=>c.name+" ("+c.cls+")").join("<br>")||"No child"}</td><td>${actionBtns("parents",x.id,"parentSec")}</td></tr>`).join("")||"<tr><td>No parents found</td></tr>";
-let staffList=db.staff.filter(x=>(stViewClass.value=="All Classes"||(x.classes||[]).includes(stViewClass.value)||String(x.cls||"").includes(stViewClass.value))&&searchMatch(stSearch.value,allFields(x),x.name));
+let staffList=db.staff.filter(x=>(stViewClass.value=="All Classes"||x.classTeacherClass==stViewClass.value||(x.classes||[]).includes(stViewClass.value)||String(x.cls||"").includes(stViewClass.value))&&searchMatch(stSearch.value,allFields(x),x.name));
 stSearchCount.innerText=" Found: "+staffList.length;
-staffRows.innerHTML=staffList.map((x,i)=>`<tr class="${x.status=="INACTIVE"?"rowInactive":""}"><td>${i+1}</td><td>${x.photo?`<img class="photo" src="${x.photo}">`:"👩‍🏫"}</td><td><b>${x.name}</b><br>${x.status||"ACTIVE"}</td><td>${x.emis||""}</td><td>${x.phone||""}</td><td>${x.designation}</td><td>${(x.classes&&x.classes.length?x.classes.join(", "):x.cls)}</td><td>${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}</td><td>${money(x.salary)}</td><td>${money(x.advance)}</td><td><b>${money(Number(x.salary||0)-Number(x.advance||0))}</b></td><td>${actionBtns("staff",x.id,"staffSec")} <button type="button" class="greenBtn" onclick="previewStaffFinance('${x.id}')">👁 Preview</button></td></tr>`).join("")||"<tr><td>No staff found</td></tr>";
+staffRows.innerHTML=staffList.map((x,i)=>`<tr class="${x.status=="INACTIVE"?"rowInactive":""}"><td>${i+1}</td><td>${x.photo?`<img class="photo" src="${x.photo}">`:"👩‍🏫"}</td><td><b>${x.name}</b><br>${x.status||"ACTIVE"}</td><td>${x.emis||""}</td><td>${x.phone||""}</td><td>${x.designation}</td><td>${classTeacherText(x)}</td><td>${(x.classes&&x.classes.length?x.classes.join(", "):x.cls)}</td><td>${(x.subjects&&x.subjects.length?x.subjects.join(", "):x.subject||"")}</td><td>${money(x.salary)}</td><td>${money(x.advance)}</td><td><b>${money(Number(x.salary||0)-Number(x.advance||0))}</b></td><td>${actionBtns("staff",x.id,"staffSec")} <button type="button" class="greenBtn" onclick="previewStaffFinance('${x.id}')">👁 Preview</button></td></tr>`).join("")||"<tr><td>No staff found</td></tr>";
 desRows.innerHTML=db.designations.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}</td><td>${x.desc||""}</td><td>${actionBtns("designations",x.id,"designationSec")}</td></tr>`).join("");
 classRows.innerHTML=db.classes.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.name}</b></td><td>${x.section}</td><td>${x.teacher||""}</td><td>${subjects(x.name).join(", ")}</td><td>${actionBtns("classes",x.id,"classSec")}</td></tr>`).join("");
 examRows.innerHTML=db.students.map(s=>{let tot=totalFor(s,exTerm.value,exYear.value,exType.value),subs=subjects(s.cls);return `<tr><td>${s.name}</td><td>${s.cls}</td><td>${exTerm.value} ${exYear.value}</td><td>${exType.value}</td><td>${tot}/${subs.length*100}</td><td>${(tot/subs.length).toFixed(1)}%</td><td><button type="button" class="yellow" onclick="exStudent.value='${s.id}';renderExamInputs();showSection('examSec')">✏️ Edit</button> <button type="button" class="red" onclick="deleteExam('${s.id}')">Delete</button></td></tr>`}).join("")||"<tr><td>No students</td></tr>";
 billRows.innerHTML=db.billing.map(x=>{let s=db.students.find(st=>st.id==x.studentId)||{name:x.studentName||"Old class billing",cls:x.cls};let paid=x.studentId?paidFor(x.studentId,x.term,x.year):0;return `<tr><td><b>${s.name}</b></td><td>${s.cls||x.cls}</td><td>${x.term} ${x.year}</td><td>${money(x.amount)}</td><td>${money(paid)}</td><td><b>${money(x.amount-paid)}</b></td><td>${x.note||""}</td><td>${actionBtns("billing",x.id,"paymentSec")}</td></tr>`}).join("")||"<tr><td>No individual billing</td></tr>";
 payRows.innerHTML=db.payments.map(x=>{let s=db.students.find(st=>st.id==x.studentId)||{};return `<tr><td>${x.receipt}</td><td>${x.date}</td><td>${s.name||""}</td><td>${s.cls||""}</td><td>${x.term} ${x.year}</td><td>${x.method}</td><td>${money(x.amount)}</td><td><button type="button" onclick='showReceipt(${JSON.stringify(x)})'>Receipt</button> ${actionBtns("payments",x.id,"paymentSec")}</td></tr>`}).join("")||"<tr><td>No payments</td></tr>";
-trRows.innerHTML=db.transactions.map(x=>`<tr><td>${x.date||""}</td><td>${x.type}</td><td>${x.term} ${x.year}</td><td>${x.category||""}</td><td>${x.desc||""}</td><td>${x.method}</td><td>${money(x.amount)}</td><td>${actionBtns("transactions",x.id,"expenseSec")}</td></tr>`).join("")||"<tr><td>No transactions</td></tr>";
-renderExamInputs();renderAttendance();renderSalaryPayment();showQuickStudentInfo();applyLogo();drawFeePie();drawExtraGraphs();expenseSummary();applyViewOnly();
+trRows.innerHTML=db.transactions.map(x=>`<tr><td>${x.date||""}</td><td>${x.type}</td><td>${x.term} ${x.year}</td><td>${x.category||""}</td><td>${x.desc||""}</td><td>${x.spentBy||""}</td><td>${x.designation||""}</td><td>${x.method}</td><td>${money(x.amount)}</td><td>${actionBtns("transactions",x.id,"expenseSec")}</td></tr>`).join("")||"<tr><td>No transactions</td></tr>";
+renderExamInputs();renderAttendance();renderSalaryPayment();renderExpenseEntry();renderStaffFinance();renderActivityPlans();showQuickStudentInfo();applyLogo();drawFeePie();drawExtraGraphs();expenseSummary();applyViewOnly();applyRolePermissions();
 if(currentRole=="staff"||currentRole=="viewer"){let canMark=canMarkAttendance(attClass.value);saveAttBtn.disabled=!canMark;markAllBtn.disabled=!canMark;saveAttBtn.style.opacity=canMark?"":"0.4";markAllBtn.style.opacity=canMark?"":"0.4"}}
 let cloudReady=false,applyingCloud=false,cloudTimer=null,lastCloudUpdate=0;
-const firebaseConfig={apiKey:"AIzaSyACyhnjjP_sn9MPqyoS72fmtFTu080MGLk",authDomain:"raj-school-a38d.firebaseapp.com",projectId:"raj-school-ae38d",storageBucket:"raj-school-ae38d.firebasestorage.app",messagingSenderId:"406888690607",appId:"1:406888690607:web:59f4ec441a720a150d755a"};
+const firebaseConfig={apiKey:"AIzaSyACyhnjjP_sn9MPqyoS72fmtFTu080MGLk",authDomain:"raj-school-ae38d.firebaseapp.com",projectId:"raj-school-ae38d",storageBucket:"raj-school-ae38d.firebasestorage.app",messagingSenderId:"406888690607",appId:"1:406888690607:web:59f4ec441a720a150d755a"};
 firebase.initializeApp(firebaseConfig);
 const cloudDoc=firebase.firestore().collection("rajSchool").doc("mainData");
 const chunkCol=firebase.firestore().collection("rajSchoolChunks");
 function saveCloud(){if(!cloudReady||applyingCloud||viewOnly)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(async()=>{try{cloudStatus.innerText="⏳ Saving online...";let text=JSON.stringify(db),size=700000,parts=[];for(let i=0;i<text.length;i+=size)parts.push(text.slice(i,i+size));for(let i=0;i<parts.length;i++){let part=parts[i];await chunkCol.doc("chunk"+i).set({data: part})}lastCloudUpdate=Date.now();await cloudDoc.set({chunks:parts.length,settings:settings,logoData:logoData,updatedAt:lastCloudUpdate});cloudStatus.innerText="✅ Online database connected"}catch(e){cloudStatus.innerText="❌ Online save failed";alert("Online save failed: "+e.message)}},800)}
-cloudDoc.onSnapshot(async doc=>{cloudReady=true;cloudStatus.innerText="✅ Online database connected";if(!doc.exists){saveCloud();return}let d=doc.data();if(d.updatedAt&&d.updatedAt==lastCloudUpdate)return;applyingCloud=true;try{if(d.chunks){let parts=[];for(let i=0;i<d.chunks;i++){let c=await chunkCol.doc("chunk"+i).get();parts.push(c.exists?c.data().data:"")}db=JSON.parse(parts.join(""))}else if(d.dbJson)db=JSON.parse(d.dbJson);else if(d.db)db=d.db;db.attendance=db.attendance||[];db.salaryPayments=db.salaryPayments||[];if(d.settings)settings={...defaultSettings,...d.settings};for(let y=2024;y<=2035;y++)if(!db.years.includes(y))db.years.push(y);db.years.sort();if(d.logoData!==undefined){logoData=d.logoData;localStorage.setItem("rajLogo",logoData)}try{localStorage.setItem("rajOnline1",JSON.stringify(db))}catch(e){}localStorage.setItem("rajSettings",JSON.stringify(settings));render()}catch(e){alert("Online loading failed: "+e.message)}applyingCloud=false},e=>{cloudStatus.innerText="❌ Firebase not connected";alert("Firebase connection failed: "+e.message)});
+cloudDoc.onSnapshot(async doc=>{cloudReady=true;cloudStatus.innerText="✅ Online database connected";if(!doc.exists){saveCloud();return}let d=doc.data();if(d.updatedAt&&d.updatedAt==lastCloudUpdate)return;applyingCloud=true;try{if(d.chunks){let parts=[];for(let i=0;i<d.chunks;i++){let c=await chunkCol.doc("chunk"+i).get();parts.push(c.exists?c.data().data:"")}db=JSON.parse(parts.join(""))}else if(d.dbJson)db=JSON.parse(d.dbJson);else if(d.db)db=d.db;db.attendance=db.attendance||[];db.salaryPayments=db.salaryPayments||[];db.activityPlans=db.activityPlans||[];if(d.settings)settings={...defaultSettings,...d.settings};settings.school={...defaultSettings.school,...(settings.school||{})};for(let y=2024;y<=2035;y++)if(!db.years.includes(y))db.years.push(y);db.years.sort();if(d.logoData!==undefined){logoData=d.logoData;localStorage.setItem("rajLogo",logoData)}try{localStorage.setItem("rajOnline1",JSON.stringify(db))}catch(e){}localStorage.setItem("rajSettings",JSON.stringify(settings));render();if(currentRole=="parent"&&currentParent)loginAsParent(currentParent);if(currentRole=="staff"&&currentStaff){applyRolePermissions();if(attendanceSec.style.display!="block"&&settingsSec.style.display!="block"&&staffFinanceSec.style.display!="block"&&activitySec.style.display!="block")showSection("attendanceSec")}}catch(e){alert("Online loading failed: "+e.message)}applyingCloud=false},e=>{cloudStatus.innerText="❌ Firebase not connected";alert("Firebase connection failed: "+e.message)});
 render();
 </script></body></html>

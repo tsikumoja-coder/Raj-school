@@ -62,22 +62,24 @@ tr[class*="row"] td button{color:#fff}
 .lessonCard{border:4px solid #063b8f;outline:3px solid #ffd400;border-radius:16px;padding:16px;background:#fff;margin:12px 0;page-break-after:always;line-height:1.6}
 .lessonTitle{text-align:center;color:#fff;background:linear-gradient(90deg,#c00,#063b8f,#c00);border-bottom:5px solid #ffd400;padding:10px;border-radius:12px}
 .bookBtn{background:#fff;color:#063b8f;border:2px solid #063b8f;font-weight:bold}
+.creatorBox{background:#fff3cd;border:4px solid #c00;border-radius:14px;padding:14px;margin:12px 0}
 @media(max-width:700px){.loginWrap,.dashboardWrap{flex-direction:column}.sidebar button{display:inline-block;width:48%}.section input,.section select,.section textarea{width:90%!important;max-width:90%!important}.section .markInput{width:70px!important;max-width:70px!important}.reportCard{height:auto;max-height:none}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head><body autocomplete="off">
-<header><img class="logo" id="mainLogo"><h2>RAJ NURSERY AND PRIMARY SCHOOL</h2><div style="font-size:22px;font-weight:bold">Rise And Justify</div><div style="font-size:18px;font-weight:bold">P.O. BOX 1958, ARUA CITY<br>TEL: 0774 731750, 0786 157433, 0774 133910, 0774 802930<br>Email: rajnurandprischool@gmail.com</div></header>
+<header><img class="logo" id="mainLogo"><h2 id="schoolNameHead">RAJ NURSERY AND PRIMARY SCHOOL</h2><div id="schoolMottoHead" style="font-size:22px;font-weight:bold">Rise And Justify</div><div id="schoolContactHead" style="font-size:18px;font-weight:bold">P.O. BOX 1958, ARUA CITY<br>TEL: 0774 731750, 0786 157433, 0774 133910, 0774 802930<br>Email: rajnurandprischool@gmail.com</div></header>
 <main>
-<div id="loginBox" class="loginWrap"><div class="loginLeft"><img class="logo" id="loginLogo"><h2>RAJ NURSERY AND PRIMARY SCHOOL</h2><p><b style="color:#ffd400;font-size:22px">Rise And Justify</b></p><p id="cloudStatus">Connecting online...</p></div>
+<div id="loginBox" class="loginWrap"><div class="loginLeft"><img class="logo" id="loginLogo"><h2 id="schoolNameLogin">RAJ NURSERY AND PRIMARY SCHOOL</h2><p><b id="schoolMottoLogin" style="color:#ffd400;font-size:22px">Rise And Justify</b></p><p id="cloudStatus">Connecting online...</p></div>
 <div class="loginRight"><h3>Welcome Back 👋</h3><input id="u" autocomplete="off"><input id="p" type="password" autocomplete="off"><button class="loginBtn" onclick="loginFix()">Login →</button><div id="loginMsg" style="color:red;font-weight:bold;margin:10px 0"></div>
 <div id="loginChoiceBox" class="extraBox" style="display:none"><b>Both Staff and Parent.</b><button class="greenBtn" onclick="chooseDualLogin('staff')" style="width:100%">👩‍🏫 Staff</button><button class="yellow" onclick="chooseDualLogin('parent')" style="width:100%">👨‍👩‍👧 Parent</button></div>
 <button class="resetBtn" onclick="resetLoginDetails()">Forgot / Reset</button></div></div>
 <div id="parentApp" style="display:none"></div>
 <div id="app" style="display:none"><div class="dashboardWrap">
-<div class="sidebar"><img class="logo" id="sideLogo" style="display:block;margin:auto"><div id="sidePhoto"></div><h3>RAJ SCHOOL</h3>
+<div class="sidebar"><img class="logo" id="sideLogo" style="display:block;margin:auto"><div id="sidePhoto"></div><h3 id="schoolNameSide">RAJ SCHOOL</h3>
 <button class="adminOnly" onclick="hideSections()">🏠 Dashboard</button>
 <button class="adminOnly" onclick="showSection('salaryPaySec')">💵 Salary Payment</button>
+<button class="adminOnly" onclick="showSection('staffStatementSec');previewStaffFinancialStatement()">👩‍🏫 Staff Financial Statement</button>
 <button class="adminOnly" onclick="showSection('feesPaySec')">🧾 Enter Fee</button>
 <button class="adminOnly" onclick="showSection('expenseEntrySec')">🧾 Expenses Entry</button>
 <button class="adminOnly" onclick="showSection('studentSec')">👨‍🎓 Student Entry</button>
@@ -136,8 +138,40 @@ tr[class*="row"] td button{color:#fff}
 <div id="classTeacherBox" style="display:none"><select id="stClassTeacherClass"></select></div>
 <input id="stNextOfKin"><input id="stNextOfKinPhone"><input id="stNextOfKinRelation">
 <select id="stClassesTaught" class="multi" multiple onchange="refreshStaffSubjects()"></select><select id="stSubjectsTaught" class="multi" multiple></select><input id="stSalary" type="number"><input id="stAdvance" type="number">
+<select id="stStatus"><option value="Active">Active in School</option><option value="Left">Left School</option></select>
 <div class="btnRow"><button class="greenBtn" onclick="addNewForm('staffSec')">➕ Add New</button><button class="greenBtn" onclick="saveStaff()">💾 Save</button><button class="red" onclick="deleteStaff()">🗑️ Delete</button><button class="yellow" onclick="fillStaff()">✏️ Edit</button><button class="purpleBtn" onclick="updateStaff()">🔄 Update</button><button onclick="previewStaff()">👁️ Preview</button><button class="yellow" onclick="printStaff()">🖨️ Print</button></div>
-<div class="scroll"><table><thead><tr><th>Photo</th><th>Name</th><th>Phone</th><th>Qualification</th><th>Designation</th><th>Class Teacher</th><th>Next of Kin</th><th>Classes</th><th>Subjects</th><th>Full Salary</th><th>Advance Taken</th><th>Balance</th><th>Actions</th></tr></thead><tbody id="staffRows"></tbody></table></div></div>
+<div class="btnRow"><b>All Staff Details At Once:</b><br>
+<button onclick="viewAllStaffDetails()">👁️ View All Staff Details</button>
+<button onclick="previewAllStaffDetails()">👁️ Preview All Staff Details</button>
+<button class="yellow" onclick="printAllStaffDetails()">🖨️ Print All Staff Details</button>
+</div>
+<div id="allStaffView"></div>
+<div class="scroll"><table><thead><tr><th>Photo</th><th>Name</th><th>Status</th><th>Phone</th><th>Qualification</th><th>Designation</th><th>Class Teacher</th><th>Next of Kin</th><th>Classes</th><th>Subjects</th><th>Full Salary</th><th>Advance Taken</th><th>Balance</th><th>Actions</th></tr></thead><tbody id="staffRows"></tbody></table></div></div>
+
+<div class="card section" id="staffStatementSec">
+<button class="returnBtn" onclick="hideSections()">⬅ Return</button>
+<h3>Staff Financial Statement</h3>
+<select id="ssPeriod" onchange="previewStaffFinancialStatement()">
+<option value="Monthly">Monthly</option>
+<option value="Termly">Term</option>
+<option value="Annual">Year</option>
+<option value="All Years">Entire Years School Existed</option>
+</select>
+<input id="ssMonth" type="month" onchange="previewStaffFinancialStatement()">
+<select id="ssTerm" onchange="previewStaffFinancialStatement()"></select>
+<select id="ssYear" onchange="previewStaffFinancialStatement()"></select>
+<div class="btnRow">
+<button onclick="viewStaffFinancialStatement()">👁️ View Staff Financial Statement</button>
+<button onclick="previewStaffFinancialStatement(true)">👁️ Preview Staff Financial Statement</button>
+<button class="yellow" onclick="printStaffFinancialStatement()">🖨️ Print Staff Financial Statement</button>
+</div>
+<div class="btnRow"><b>All Staff Details At Once:</b><br>
+<button onclick="viewAllStaffDetails('ssView')">👁️ View All Staff Details</button>
+<button onclick="previewAllStaffDetails()">👁️ Preview All Staff Details</button>
+<button class="yellow" onclick="printAllStaffDetails()">🖨️ Print All Staff Details</button>
+</div>
+<div id="ssView"></div>
+</div>
 
 <div class="card section" id="lessonSec">
 <button class="returnBtn" onclick="hideSections()">⬅ Return</button>
@@ -193,7 +227,22 @@ tr[class*="row"] td button{color:#fff}
 </div>
 <div id="marksForm"></div><div id="progressView"></div></div>
 
-<div class="card section" id="paymentSec"><button class="returnBtn" onclick="hideSections()">⬅ Return</button><h3>Billing</h3><div class="searchRow"><input id="billSearch"><button onclick="searchBilling()">🔍 Search Pupil</button></div><select id="billFound" onchange="fillBilling()"></select><div id="billPupilInfo" class="extraBox"></div><select id="billStudent" onchange="showBillingPupilInfo()"></select><select id="billTerm"></select><select id="billYear"></select><input id="billAmount" type="number"><div class="btnRow"><button class="greenBtn" onclick="addNewForm('paymentSec')">➕ Add New</button><button class="greenBtn" onclick="saveBilling()">💾 Save</button><button class="red" onclick="deleteBilling()">🗑️ Delete</button><button class="yellow" onclick="fillBilling()">✏️ Edit</button><button class="purpleBtn" onclick="updateBilling()">🔄 Update</button><button onclick="previewHTML(money(billAmount.value))">👁️ Preview</button><button class="yellow" onclick="printHTML(money(billAmount.value))">🖨️ Print</button></div><div class="scroll"><table><tbody id="billRows"></tbody></table></div></div>
+<div class="card section" id="paymentSec"><button class="returnBtn" onclick="hideSections()">⬅ Return</button><h3>Billing</h3>
+<div class="searchRow"><input id="billSearch"><button onclick="searchBilling()">🔍 Search Pupil</button></div>
+<select id="billFound" onchange="fillBilling()"></select>
+<div id="billPupilInfo" class="extraBox"></div>
+<select id="billStudent" onchange="showBillingPupilInfo()"></select>
+<select id="billTerm"></select><select id="billYear"></select>
+<div class="extraBox">
+<b>Previous Fee Balance + New Billing = School Fees To Be Paid</b><br>
+<input id="billPrevBalance" type="number" oninput="calcBillingTotal()">
+<input id="billAmount" type="number" oninput="calcBillingTotal()">
+<input id="billTotalToPay" type="number" readonly style="background:#ffd400;font-weight:bold;color:#063b8f">
+<div id="billCalcInfo" style="font-weight:bold;color:#c00;margin:8px 0"></div>
+</div>
+<div class="btnRow"><button class="greenBtn" onclick="addNewForm('paymentSec')">➕ Add New</button><button class="greenBtn" onclick="saveBilling()">💾 Save</button><button class="red" onclick="deleteBilling()">🗑️ Delete</button><button class="yellow" onclick="fillBilling()">✏️ Edit</button><button class="purpleBtn" onclick="updateBilling()">🔄 Update</button><button onclick="previewBilling()">👁️ Preview</button><button class="yellow" onclick="printBilling()">🖨️ Print</button></div>
+<div class="scroll"><table><thead><tr><th>Photo</th><th>Pupil</th><th>Class</th><th>Phone</th><th>Term / Year</th><th>Previous Balance</th><th>New Billing</th><th>School Fees To Be Paid</th><th>Actions</th></tr></thead><tbody id="billRows"></tbody></table></div></div>
+
 <div class="card section" id="expenseSec"><button class="returnBtn" onclick="hideSections()">⬅ Return</button><div class="searchRow"><input id="trSearch"><button onclick="searchTransaction()">🔍 Search</button></div><select id="trFound" onchange="fillTransaction()"></select><select id="trType"><option>Income</option><option>Expense</option></select><input id="trCategory"><input id="trAmount" type="number"><select id="trTerm"></select><select id="trYear"></select><input id="trDate" type="date"><div class="btnRow"><button class="greenBtn" onclick="addNewForm('expenseSec')">➕ Add New</button><button class="greenBtn" onclick="saveTransaction()">💾 Save</button><button class="red" onclick="deleteTransaction()">🗑️ Delete</button><button class="yellow" onclick="fillTransaction()">✏️ Edit</button><button class="purpleBtn" onclick="updateTransaction()">🔄 Update</button><button onclick="previewHTML(trCategory.value)">👁️ Preview</button><button class="yellow" onclick="printHTML(trCategory.value)">🖨️ Print</button></div><div class="scroll"><table><tbody id="trRows"></tbody></table></div></div>
 <div class="card section" id="messageSec"><button class="returnBtn" onclick="hideSections()">⬅ Return</button><div class="searchRow"><input id="msgSearch"><button onclick="searchMessage()">🔍 Search</button></div><select id="msgFound" onchange="fillMessage()"></select><textarea id="msgText"></textarea><div class="btnRow"><button class="greenBtn" onclick="addNewForm('messageSec')">➕ Add New</button><button class="greenBtn" onclick="saveMessage()">💾 Save</button><button class="red" onclick="deleteMessage()">🗑️ Delete</button><button class="yellow" onclick="fillMessage()">✏️ Edit</button><button class="purpleBtn" onclick="updateMessage()">🔄 Update</button><button onclick="previewHTML(msgText.value)">👁️ Preview</button><button class="yellow" onclick="printHTML(msgText.value)">🖨️ Print</button></div><div id="msgList"></div></div>
 
@@ -247,6 +296,24 @@ tr[class*="row"] td button{color:#fff}
 <div class="searchRow"><input id="setSearch"><button onclick="searchSettings()">🔍 Search</button></div>
 <input id="setAdminUser"><input id="setAdminPass"><input id="setTeacherPass"><input id="setParentPass">
 <input type="file" id="logoFile" onchange="loadLogo(this)">
+
+<div class="creatorBox" id="creatorBox">
+<h3 style="color:#c00">🔒 School Details - Software Creator Only</h3>
+<p><b>Not even Admin can change school details.</b><br>Only the person who created this software can unlock and change school name, motto, address, telephone and email.</p>
+<input id="creatorPassInput" type="password">
+<button type="button" class="red" onclick="unlockCreator()">🔓 Unlock Creator Settings</button>
+<button type="button" onclick="lockCreator()">🔒 Lock</button>
+<div id="creatorMsg" style="color:#c00;font-weight:bold;margin:8px 0"></div>
+<div id="creatorSchoolBox" style="display:none">
+<input id="creatorSchoolName">
+<input id="creatorSchoolMotto">
+<input id="creatorSchoolAddress">
+<input id="creatorSchoolTel">
+<input id="creatorSchoolEmail" type="email">
+<input id="creatorNewPass" type="password">
+<button type="button" class="greenBtn" onclick="saveSchoolDetails()">💾 Save School Details (Creator Only)</button>
+</div>
+</div>
 
 <div class="extraBox" id="aggBox"><b>PLE Aggregate Score Ranges (Upper Primary)</b><br>
 D1 <input id="aggD1" type="number"> D2 <input id="aggD2" type="number">
@@ -307,7 +374,7 @@ Lower Primary promoted from total <input id="promoteLower" type="number">
 <div id="confirmBox"><div id="confirmCard"><h3>⚠️ CONFIRM</h3><p id="confirmMsg"></p><button id="confirmOk">OK</button><button id="confirmNo">No</button></div></div>
 <div id="previewBox"><div class="card" style="max-width:900px;margin:auto"><button class="red" onclick="previewBox.style.display='none'">Close</button><button class="yellow" onclick="printHTML(previewContent.innerHTML,true)">🖨️ Print</button><div id="previewContent"></div></div></div>
 <script>
-let logoData=localStorage.getItem("rajLogo")||"",currentRole="",currentStaff=null,currentParent=null,pendingDual=null,editId={},photoData={student:"",parent:"",staff:""},confirmBypass=false,pendingBtn=null,clearedForms=new Set(),cloudLoaded=false;
+let logoData=localStorage.getItem("rajLogo")||"",currentRole="",currentStaff=null,currentParent=null,pendingDual=null,editId={},photoData={student:"",parent:"",staff:""},confirmBypass=false,pendingBtn=null,clearedForms=new Set(),cloudLoaded=false,creatorUnlocked=false;
 const SUBJECTS_BY_SECTION={
  "Nursery":["Mathematical Concept","Health Habit","English","Language Development I","Language Development II"],
  "Lower Primary":["English","Mathematics","Literacy 1A","Literacy 1B","Reading","Religious Education"],
@@ -317,6 +384,7 @@ const SUBJECTS=[...new Set(Object.values(SUBJECTS_BY_SECTION).flat())];
 const NURSERY_ACTIVITIES=["Dancing","Singing","Playing","Spoken English","Association","Drawing","Colouring","Handwriting","Listening","Neatness"];
 const ACTIVITY_GRADES={A:"Excellent",B:"V. Good",C:"Good",D:"F. Good",E:"Fair"};
 const DEFAULT_FEE_REMINDER="Dear {parent}, greetings from RAJ NURSERY AND PRIMARY SCHOOL. This is a kind reminder that {pupil} of {class} has a school fees balance of {balance}. Please clear the balance to enable smooth learning. Thank you.";
+function defaultSchool(){return{name:"RAJ NURSERY AND PRIMARY SCHOOL",motto:"Rise And Justify",address:"P.O. BOX 1958, ARUA CITY",tel:"0774 731750, 0786 157433, 0774 133910, 0774 802930",email:"rajnurandprischool@gmail.com",creatorPass:"rajcreator2026"}}
 const $=id=>document.getElementById(id),money=n=>"UGX "+Number(n||0).toLocaleString(),pct=(a,b)=>b?Math.round(a/b*100)+"%":"0%",today=()=>new Date().toISOString().slice(0,10),esc=t=>String(t||"").replace(/</g,"&lt;");
 document.addEventListener("click",function(e){let btn=e.target.closest("button");if(!btn||confirmBypass)return;let t=btn.innerText.trim();if(!/(Save|Edit|Delete|Update|Print|Preview)/i.test(t))return;if(btn.id=="confirmOk"||btn.id=="confirmNo")return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();pendingBtn=btn;let action=t.replace(/[^A-Za-z ]/g,"").trim();confirmMsg.innerHTML=/Save/i.test(t)?"You are about to save the data in the database.<br><br>Do you want to continue?":"You are about to <b style='color:red'>"+action+"</b>.<br><br>Do you want to continue?";confirmBox.style.display="flex"},true);
 confirmOk.onclick=function(){confirmBox.style.display="none";if(pendingBtn){confirmBypass=true;pendingBtn.click();confirmBypass=false;pendingBtn=null}};
@@ -324,13 +392,13 @@ confirmNo.onclick=function(){confirmBox.style.display="none";pendingBtn=null};
 document.addEventListener("input",function(e){
  let el=e.target;
  if(!el||!(el.tagName=="INPUT"||el.tagName=="TEXTAREA"))return;
- if(["password","email","file","date","number"].includes(el.type))return;
+ if(["password","email","file","date","number","month"].includes(el.type))return;
  let pos=el.selectionStart;
  el.value=el.value.toUpperCase();
  try{el.setSelectionRange(pos,pos)}catch(err){}
 },true);
-function clearSection(sectionId){if(sectionId=="examSec"||sectionId=="lessonSec")return;clearedForms.add(sectionId);doClearSection(sectionId);setTimeout(()=>doClearSection(sectionId),100);setTimeout(()=>doClearSection(sectionId),600);setTimeout(()=>doClearSection(sectionId),1500)}
-function doClearSection(sectionId){let sec=document.getElementById(sectionId);if(!sec)return;sec.querySelectorAll("input,textarea").forEach(e=>{e.value="";e.defaultValue="";e.setAttribute("autocomplete","off")});sec.querySelectorAll("select").forEach(e=>{if(e.multiple)[...e.options].forEach(o=>o.selected=false);else e.selectedIndex=-1});sec.querySelectorAll("img.photoBig").forEach(img=>{img.src="";img.style.display="none"});if(sectionId=="studentSec"){photoData.student="";sParentInfo.innerHTML="";sFound.innerHTML="";sParentFound.innerHTML=""}if(sectionId=="parentSec")photoData.parent="";if(sectionId=="staffSec"){photoData.staff="";classTeacherBox.style.display="none"}if(sectionId=="paymentSec"){billPupilInfo.innerHTML="";billFound.innerHTML=""}}
+function clearSection(sectionId){if(sectionId=="examSec"||sectionId=="lessonSec"||sectionId=="staffStatementSec")return;clearedForms.add(sectionId);doClearSection(sectionId);setTimeout(()=>doClearSection(sectionId),100);setTimeout(()=>doClearSection(sectionId),600);setTimeout(()=>doClearSection(sectionId),1500)}
+function doClearSection(sectionId){let sec=document.getElementById(sectionId);if(!sec)return;sec.querySelectorAll("input,textarea").forEach(e=>{if(e.id=="creatorPassInput"||e.id=="creatorNewPass")return;e.value="";e.defaultValue="";e.setAttribute("autocomplete","off")});sec.querySelectorAll("select").forEach(e=>{if(e.multiple)[...e.options].forEach(o=>o.selected=false);else e.selectedIndex=-1});sec.querySelectorAll("img.photoBig").forEach(img=>{img.src="";img.style.display="none"});if(sectionId=="studentSec"){photoData.student="";sParentInfo.innerHTML="";sFound.innerHTML="";sParentFound.innerHTML=""}if(sectionId=="parentSec")photoData.parent="";if(sectionId=="staffSec"){photoData.staff="";classTeacherBox.style.display="none"}if(sectionId=="paymentSec"){billPupilInfo.innerHTML="";billFound.innerHTML="";billCalcInfo.innerHTML=""}if(sectionId=="settingsSec"&&creatorUnlocked)loadCreatorSchool()}
 function addNewForm(sectionId){
  editId={};
  photoData={student:"",parent:"",staff:""};
@@ -351,6 +419,8 @@ document.addEventListener("input",e=>{if(!e.isTrusted||!e.target.value)return;le
 document.addEventListener("change",e=>{if(!e.isTrusted)return;let sec=e.target.closest(".section");if(sec&&e.target.type!="file"&&e.target.value)clearedForms.delete(sec.id)});
 setInterval(()=>{if(clearedForms.size)reClearForms()},500);
 function isBursarStaff(x){return /BURSAR|BURSER/i.test(String(x?.designation||""))}
+function isLeftStaff(x){return String(x?.status||"").toLowerCase()=="left"}
+function staffStatusText(x){return isLeftStaff(x)?"LEFT":"Active"}
 function applyRoleMenu(){
  document.querySelectorAll(".sidebar button").forEach(btn=>{
   if(btn.classList.contains("lessonBtn")){
@@ -371,8 +441,10 @@ function applyRoleMenu(){
  let hideIds=["setAdminUser","setAdminPass","setTeacherPass","setParentPass","logoFile","setSearch","aggBox","extraSettingsBox"];
  if(currentRole=="staff"||currentRole=="bursar"){
   hideIds.forEach(id=>{let e=$(id);if(e)e.style.display="none"});
+  creatorBox.style.display="none";
  }else{
   hideIds.forEach(id=>{let e=$(id);if(e)e.style.display=""});
+  creatorBox.style.display="";
  }
  if(currentRole=="staff"){
   dashHome.style.display="none";globalYear.style.display="none";
@@ -391,7 +463,15 @@ function selectedValues(id){return [...$(id).selectedOptions].map(o=>o.value)}
 function setSelectedValues(id,arr){arr=arr||[];[...$(id).options].forEach(o=>o.selected=arr.includes(o.value))}
 function photoHTML(p,big){return p?`<img src="${p}" class="${big?"photoBig":"photo"}">`:`<div class="noPhoto">👤</div>`}
 function loadPhoto(input,previewId,key){let sec=input.closest(".section");if(sec)clearedForms.delete(sec.id);let f=input.files[0];if(!f)return;let img=new Image(),r=new FileReader();r.onload=e=>{img.onload=()=>{let c=document.createElement("canvas"),s=Math.min(1,300/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);photoData[key]=c.toDataURL("image/jpeg",.8);$(previewId).src=photoData[key];$(previewId).style.display="block"};img.src=e.target.result};r.readAsDataURL(f)}
-function heading(){return `<div style="text-align:center">${logoData?`<img src="${logoData}" style="width:90px">`:""}<h2 style="color:#063b8f;margin:5px">RAJ NURSERY AND PRIMARY SCHOOL</h2><b>Rise And Justify<br>P.O. BOX 1958, ARUA CITY<br>TEL: 0774 731750, 0786 157433</b><hr style="border:3px solid #ffd400;border-top:3px solid #c00"></div>`}
+function school(){return{...defaultSchool(),...(settings.school||{})}}
+function applySchoolDetails(){
+ let s=school();document.title=s.name;
+ schoolNameHead.innerText=s.name;schoolMottoHead.innerText=s.motto;
+ schoolContactHead.innerHTML=`${esc(s.address)}<br>TEL: ${esc(s.tel)}<br>Email: ${esc(s.email)}`;
+ schoolNameLogin.innerText=s.name;schoolMottoLogin.innerText=s.motto;
+ schoolNameSide.innerText=s.name;
+}
+function heading(){let s=school();return `<div style="text-align:center">${logoData?`<img src="${logoData}" style="width:90px">`:""}<h2 style="color:#063b8f;margin:5px">${esc(s.name)}</h2><b>${esc(s.motto)}<br>${esc(s.address)}<br>TEL: ${esc(s.tel)}</b><hr style="border:3px solid #ffd400;border-top:3px solid #c00"></div>`}
 function previewHTML(h,noHeading){previewContent.innerHTML=(noHeading?"":heading())+h;previewBox.style.display="block"}
 function printHTML(h,noHeading){let w=open("","_blank");w.document.write(`<html><head><style>@page{size:A4 portrait;margin:10mm}body{font-family:Arial;width:190mm;margin:auto}table{width:100%;border-collapse:collapse}td,th{border:1px solid #333;padding:6px}th{background:#063b8f;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}button{display:none}.photo{width:55px;height:55px;object-fit:cover;border-radius:50%}.photoBig{width:130px;height:130px;object-fit:cover;border-radius:50%;display:block;margin:6px auto}.reportCard{position:relative;overflow:hidden;width:190mm;height:277mm;max-height:277mm;box-sizing:border-box;page-break-after:always;break-after:page;border:6px solid #063b8f;outline:4px solid #ffd400;border-radius:18px;padding:14px;margin:0;background:linear-gradient(#ffffff,#fff8cc);-webkit-print-color-adjust:exact;print-color-adjust:exact}.reportCard .watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:65%;opacity:.08;z-index:0}.reportCard>*{position:relative;z-index:1}.reportCard .photoBig{width:170px;height:170px}.reportCard td{text-align:center}.reportCard td:nth-child(2){text-align:left}.reportTitle,.statementTitle,.lessonTitle{text-align:center;color:#fff;background:linear-gradient(90deg,#c00,#063b8f,#c00);border-bottom:6px solid #ffd400;padding:10px;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.statementCard,.lessonCard{border:5px solid #063b8f;outline:3px solid #ffd400;border-radius:18px;padding:16px;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lessonCard{page-break-after:always;line-height:1.6}.receiptCard{position:relative;overflow:hidden;border:5px solid #063b8f;outline:3px solid #ffd400;border-radius:18px;padding:16px;background:linear-gradient(#ffffff,#fff8cc);-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptCard .watermark{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:48%;opacity:.07;z-index:0}.receiptCard>*{position:relative;z-index:1}.receiptHead{text-align:center;border-bottom:5px solid #c00;padding-bottom:10px}.receiptHead img{width:82px;height:82px;object-fit:contain;background:#fff;border:3px solid #ffd400;border-radius:50%;padding:3px}.receiptHead h2{color:#063b8f;margin:6px 0 2px;font-size:27px}.receiptMotto{color:#c00;font-weight:bold;font-size:18px}.receiptTitle{text-align:center;color:#fff;background:linear-gradient(90deg,#c00,#063b8f,#c00);border-bottom:5px solid #ffd400;padding:10px;border-radius:12px;font-size:23px;font-weight:bold;margin:12px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptCard table{margin:10px 0;background:#fff}.receiptCard th{background:#063b8f;color:#fff;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptAmount{background:#ffd400!important;color:#063b8f!important;font-size:19px;text-align:center!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptBalance{background:#ffe5e5!important;color:#c00!important;font-size:18px;text-align:center!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptFoot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:22px;font-weight:bold}.receiptThanks{text-align:center;background:#063b8f;color:#ffd400;padding:9px;border-radius:10px;font-weight:bold;margin-top:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rowPresent td{background:green!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rowAbsent td{background:red!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rowLate td{background:#e6b800!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rowFeeComplete td{background:green!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rowLeft td{background:red!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rowFullBursary td{background:#e6b800!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rowStaffPupil td{background:purple!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rowOtherBursary td{background:blue!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>${noHeading?"":heading()}${h}</body></html>`);w.document.close();w.focus();w.print()}
 function printReceiptHTML(h){let w=open("","_blank");w.document.write(`<html><head><style>@page{size:A4 portrait;margin:10mm}body{font-family:Arial;margin:0}.half{width:190mm;height:138mm;padding:3mm;box-sizing:border-box;overflow:hidden}table{width:100%;border-collapse:collapse}td,th{border:1px solid #333;padding:5px}button{display:none}.photo{width:70px;height:70px;object-fit:cover;border-radius:50%;border:3px solid #ffd400}.noPhoto{width:70px;height:70px;border-radius:50%;background:#dbe7ff;color:#063b8f;display:flex;align-items:center;justify-content:center;font-size:30px;margin:auto}.receiptCard{position:relative;overflow:hidden;border:5px solid #063b8f;outline:3px solid #ffd400;border-radius:18px;padding:14px;background:linear-gradient(#ffffff,#fff8cc);height:100%;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptCard .watermark{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:42%;opacity:.07;z-index:0}.receiptCard>*{position:relative;z-index:1}.receiptHead{text-align:center;border-bottom:5px solid #c00;padding-bottom:8px}.receiptHead img{width:70px;height:70px;object-fit:contain;background:#fff;border:3px solid #ffd400;border-radius:50%;padding:3px}.receiptHead h2{color:#063b8f;margin:4px 0 1px;font-size:25px}.receiptMotto{color:#c00;font-weight:bold;font-size:17px}.receiptTitle{text-align:center;color:#fff;background:linear-gradient(90deg,#c00,#063b8f,#c00);border-bottom:5px solid #ffd400;padding:8px;border-radius:12px;font-size:21px;font-weight:bold;margin:10px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptCard table{margin:8px 0;background:#fff}.receiptCard th{background:#063b8f;color:#fff;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptAmount{background:#ffd400!important;color:#063b8f!important;font-size:19px;text-align:center!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptBalance{background:#ffe5e5!important;color:#c00!important;font-size:18px;text-align:center!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.receiptFoot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:16px;font-weight:bold}.receiptThanks{text-align:center;background:#063b8f;color:#ffd400;padding:8px;border-radius:10px;font-weight:bold;margin-top:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body><div class="half">${h}</div></body></html>`);w.document.close();w.focus();w.print()}
@@ -399,15 +479,16 @@ const defaultClasses=[["Baby Class","Nursery"],["Middle Class","Nursery"],["Top 
 let db=JSON.parse(localStorage.getItem("rajOnline1")||"null")||{students:[],parents:[],staff:[],designations:[{id:1,name:"Head Teacher"},{id:2,name:"Deputy Head Teacher"},{id:3,name:"Class Teacher"},{id:4,name:"Subject Teacher"},{id:5,name:"Bursar"}],classes:defaultClasses.map((c,i)=>({id:i+1,name:c[0],section:c[1]})),terms:["Term 1","Term 2","Term 3"],years:[2024,2025,2026,2027],payments:[],billing:[],transactions:[],attendance:[],salaryPayments:[],activityPlans:[],exams:[],marks:[],messages:[]};
 ["attendance","salaryPayments","activityPlans","exams","marks","messages","payments","billing","transactions","students","parents","staff"].forEach(k=>db[k]=db[k]||[]);
 function defaultExtra(){return{reportType:"End of Term",nextTermBegin:"",nextTermEnd:"",headSignature:"",classTeacherSignature:"",nurseryWatermark:"",feeReminder:DEFAULT_FEE_REMINDER,initials:{fair:25,qgood:35,fgood:50,good:75},headUpper:{below:100,fgood:200,good:300},headLower:{below:150,fgood:300,good:450},promoteUpper:101,promoteLower:151}}
-let settings={adminUser:"admin",adminPass:"raj123",teacherPass:"1234",parentPass:"1234",academicYear:2026,aggregateRanges:{D1:90,D2:80,C3:70,C4:60,C5:55,C6:50,P7:45,P8:40},extra:defaultExtra()};
+let settings={adminUser:"admin",adminPass:"raj123",teacherPass:"1234",parentPass:"1234",academicYear:2026,aggregateRanges:{D1:90,D2:80,C3:70,C4:60,C5:55,C6:50,P7:45,P8:40},extra:defaultExtra(),school:defaultSchool()};
 try{settings={...settings,...JSON.parse(localStorage.getItem("rajSettings")||"{}")}}catch(e){}
 if(!settings.aggregateRanges)settings.aggregateRanges={D1:90,D2:80,C3:70,C4:60,C5:55,C6:50,P7:45,P8:40};
 settings.extra={...defaultExtra(),...(settings.extra||{})};
+settings.school={...defaultSchool(),...(settings.school||{})};
 function save(){localStorage.setItem("rajOnline1",JSON.stringify(db));saveCloud()}
 function sum(a){return a.reduce((x,y)=>x+ +(y.amount||0),0)}
 function finance(){let fees=sum(db.payments),billed=sum(db.billing),other=sum(db.transactions.filter(x=>x.type=="Income")),exp=sum(db.transactions.filter(x=>x.type=="Expense")),sal=db.staff.reduce((a,b)=>a+ +(b.advance||0),0);return{fees,billed,other,collections:fees+other,exp,sal,spent:exp+sal,balance:fees+other-exp-sal}}
 function vBar(v,t,c){let p=t?Math.round(v/t*100):0;return `<div class="vBar ${c}" style="height:${Math.max(p*2,4)}px">${p}%</div>`}
-function drawDashboard(){if(currentRole=="staff"){dashHome.style.display="none";return}let f=finance(),expected=f.billed,collected=f.fees,not=Math.max(0,expected-collected);stTotal.innerText=db.students.length;paTotal.innerText=db.parents.length;staffTotal.innerText=db.staff.length;classTotal.innerText=db.classes.length;feeTotal.innerText=money(f.fees);otherIncomeTotal.innerText=money(f.other);collectionTotal.innerText=money(f.collections);expTotal.innerText=money(f.exp);salaryPaidTotal.innerText=money(f.sal);spentTotal.innerText=money(f.spent);balTotal.innerText=money(f.balance);let cp=expected?Math.round(collected/expected*100):0,np=expected?100-cp:0;feeStats.innerHTML=`Expected <b>${money(expected)} (100%)</b><br>Collected <b>${money(collected)} (${cp}%)</b><br>Not <b>${money(not)} (${np}%)</b>`;let c=pieChart.getContext("2d");c.clearRect(0,0,380,380);let a1=collected/(expected||1)*Math.PI*2;c.beginPath();c.moveTo(190,190);c.arc(190,190,150,-Math.PI/2,-Math.PI/2+a1);c.closePath();c.fillStyle="#063b8f";c.fill();c.beginPath();c.moveTo(190,190);c.arc(190,190,150,-Math.PI/2+a1,Math.PI*1.5);c.closePath();c.fillStyle="#ffd400";c.fill();c.lineWidth=6;c.strokeStyle="#fff";c.beginPath();c.moveTo(190,190);c.arc(190,190,150,-Math.PI/2,-Math.PI/2+a1);c.closePath();c.stroke();c.beginPath();c.moveTo(190,190);c.arc(190,190,150,-Math.PI/2+a1,Math.PI*1.5);c.closePath();c.stroke();c.beginPath();c.arc(190,190,150,0,Math.PI*2);c.stroke();function lab(a,p,amt,col){let x=190+Math.cos(a)*88,y=190+Math.sin(a)*88;c.fillStyle=col;c.textAlign="center";c.font="bold 20px Arial";c.fillText(p+"%",x,y-6);c.font="bold 13px Arial";c.fillText(money(amt),x,y+16)}if(collected>0)lab(-Math.PI/2+a1/2,cp,collected,"#fff");if(not>0)lab(-Math.PI/2+a1+(Math.PI*2-a1)/2,np,not,"#000");pieLegend.innerHTML=`🟦 Collected ${money(collected)} (${cp}%)<br>🟨 Not ${money(not)} (${np}%)`;let cd=db.classes.map(cl=>{let ids=db.students.filter(s=>s.cls==cl.name).map(s=>String(s.id));let exp=db.billing.filter(b=>ids.includes(String(b.studentId))).reduce((a,b)=>a+ +b.amount,0);let col=db.payments.filter(p=>ids.includes(String(p.studentId))).reduce((a,b)=>a+ +b.amount,0);return{name:cl.name,exp,col,not:Math.max(0,exp-col)}});classFeeBars.innerHTML=`<div class="vBars">`+cd.map(d=>`<div class="vGroup"><div class="vPair">${vBar(d.col,d.exp,"vGreen")}${vBar(d.not,d.exp,"vRed")}</div><div class="vLabel">${d.name}</div></div>`).join("")+`</div>`;classFeeRows.innerHTML=cd.map(d=>`<tr><td>${d.name}</td><td>${money(d.exp)}</td><td>${money(d.col)}</td><td>${pct(d.col,d.exp)}</td><td>${money(d.not)}</td><td>${pct(d.not,d.exp)}</td></tr>`).join("");staffSalaryBars.innerHTML=`<div class="vBars">`+db.staff.map(s=>`<div class="vGroup"><div class="vPair">${vBar(s.advance,s.salary,"vGreen")}${vBar(Math.max(0,s.salary-s.advance),s.salary,"vRed")}</div><div class="vLabel">${s.name}</div></div>`).join("")+`</div>`}
+function drawDashboard(){if(currentRole=="staff"){dashHome.style.display="none";return}let f=finance(),expected=f.billed,collected=f.fees,not=Math.max(0,expected-collected);stTotal.innerText=db.students.length;paTotal.innerText=db.parents.length;staffTotal.innerText=db.staff.length;classTotal.innerText=db.classes.length;feeTotal.innerText=money(f.fees);otherIncomeTotal.innerText=money(f.other);collectionTotal.innerText=money(f.collections);expTotal.innerText=money(f.exp);salaryPaidTotal.innerText=money(f.sal);spentTotal.innerText=money(f.spent);balTotal.innerText=money(f.balance);let cp=expected?Math.round(collected/expected*100):0,np=expected?100-cp:0;feeStats.innerHTML=`Expected <b>${money(expected)} (100%)</b><br>Collected <b>${money(collected)} (${cp}%)</b><br>Not <b>${money(not)} (${np}%)</b>`;let c=pieChart.getContext("2d");c.clearRect(0,0,380,380);let a1=collected/(expected||1)*Math.PI*2;c.beginPath();c.moveTo(190,190);c.arc(190,190,150,-Math.PI/2,-Math.PI/2+a1);c.closePath();c.fillStyle="#063b8f";c.fill();c.beginPath();c.moveTo(190,190);c.arc(190,190,150,-Math.PI/2+a1,Math.PI*1.5);c.closePath();c.fillStyle="#ffd400";c.fill();c.lineWidth=6;c.strokeStyle="#fff";c.beginPath();c.moveTo(190,190);c.arc(190,190,150,-Math.PI/2,-Math.PI/2+a1);c.closePath();c.stroke();c.beginPath();c.moveTo(190,190);c.arc(190,190,150,-Math.PI/2+a1,Math.PI*1.5);c.closePath();c.stroke();c.beginPath();c.arc(190,190,150,0,Math.PI*2);c.stroke();function lab(a,p,amt,col){let x=190+Math.cos(a)*88,y=190+Math.sin(a)*88;c.fillStyle=col;c.textAlign="center";c.font="bold 20px Arial";c.fillText(p+"%",x,y-6);c.font="bold 13px Arial";c.fillText(money(amt),x,y+16)}if(collected>0)lab(-Math.PI/2+a1/2,cp,collected,"#fff");if(not>0)lab(-Math.PI/2+a1+(Math.PI*2-a1)/2,np,not,"#000");pieLegend.innerHTML=`🟦 Collected ${money(collected)} (${cp}%)<br>🟨 Not ${money(not)} (${np}%)`;let cd=db.classes.map(cl=>{let ids=db.students.filter(s=>s.cls==cl.name).map(s=>String(s.id));let exp=db.billing.filter(b=>ids.includes(String(b.studentId))).reduce((a,b)=>a+ +b.amount,0);let col=db.payments.filter(p=>ids.includes(String(p.studentId))).reduce((a,b)=>a+ +b.amount,0);return{name:cl.name,exp,col,not:Math.max(0,exp-col)}});classFeeBars.innerHTML=`<div class="vBars">`+cd.map(d=>`<div class="vGroup"><div class="vPair">${vBar(d.col,d.exp,"vGreen")}${vBar(d.not,d.exp,"vRed")}</div><div class="vLabel">${d.name}</div></div>`).join("")+`</div>`;classFeeRows.innerHTML=cd.map(d=>`<tr><td>${d.name}</td><td>${money(d.exp)}</td><td>${money(d.col)}</td><td>${pct(d.col,d.exp)}</td><td>${money(d.not)}</td><td>${pct(d.not,d.exp)}</td></tr>`).join("");staffSalaryBars.innerHTML=`<div class="vBars">`+db.staff.map(s=>`<div class="vGroup"><div class="vPair">${vBar(s.advance,s.salary,"vGreen")}${vBar(Math.max(0,s.salary-s.advance),s.salary,"vRed")}</div><div class="vLabel">${s.name}${isLeftStaff(s)?" (LEFT)":""}</div></div>`).join("")+`</div>`}
 function opts(a){return a.map(x=>`<option>${x}</option>`).join("")}
 function sectionOfClass(cls){let c=db.classes.find(x=>x.name==cls);if(c)return c.section;if(/Baby|Middle|Top/i.test(cls||""))return "Nursery";if(/P\.[123]\b|Primary (One|Two|Three)/i.test(cls||""))return "Lower Primary";return "Upper Primary"}
 function subjectsForClass(cls){return SUBJECTS_BY_SECTION[sectionOfClass(cls)]||SUBJECTS}
@@ -420,14 +501,17 @@ function fillSelects(){
   if(sec&&clearedForms.has(sec.id))return;
   keep[e.id]=e.multiple?selectedValues(e.id):e.value;
  });
- let cls=db.classes.map(c=>c.name);sClass.innerHTML=opts(cls);stClassTeacherClass.innerHTML=opts(cls);stClassesTaught.innerHTML=opts(cls);stSubjectsTaught.innerHTML=opts(SUBJECTS);attClass.innerHTML=opts(cls);markClass.innerHTML=opts(cls);crClass.innerHTML=opts(cls);["actTerm","qTerm","expTerm","sTerm","attTerm","markTerm","billTerm","trTerm","lessonTerm"].forEach(id=>$(id).innerHTML=opts(db.terms));["globalYear","actYear","qYear","expYear","sYear","attYear","markYear","billYear","trYear"].forEach(id=>$(id).innerHTML=opts(db.years));actViewTerm.innerHTML="<option>All Terms</option>"+opts(db.terms);actViewYear.innerHTML="<option>All Years</option>"+opts(db.years);sParent.innerHTML=`<option value="">Select Parent</option>`+db.parents.map(x=>`<option value="${x.id}">${x.name} - ${x.contact||""}</option>`).join("");stDesignation.innerHTML=`<option value="">Select Designation</option>`+opts(db.designations.map(x=>x.name));salStaff.innerHTML=expPerson.innerHTML=db.staff.map(x=>`<option value="${x.id}">${x.name} - ${x.phone||""}</option>`).join("");qStudent.innerHTML=billStudent.innerHTML=db.students.map(s=>`<option value="${s.id}">${s.name} - ${s.cls}</option>`).join("");
+ let cls=db.classes.map(c=>c.name);sClass.innerHTML=opts(cls);stClassTeacherClass.innerHTML=opts(cls);stClassesTaught.innerHTML=opts(cls);stSubjectsTaught.innerHTML=opts(SUBJECTS);attClass.innerHTML=opts(cls);markClass.innerHTML=opts(cls);crClass.innerHTML=opts(cls);["actTerm","qTerm","expTerm","sTerm","attTerm","markTerm","billTerm","trTerm","lessonTerm","ssTerm"].forEach(id=>$(id).innerHTML=opts(db.terms));["globalYear","actYear","qYear","expYear","sYear","attYear","markYear","billYear","trYear","ssYear"].forEach(id=>$(id).innerHTML=opts(db.years));actViewTerm.innerHTML="<option>All Terms</option>"+opts(db.terms);actViewYear.innerHTML="<option>All Years</option>"+opts(db.years);sParent.innerHTML=`<option value="">Select Parent</option>`+db.parents.map(x=>`<option value="${x.id}">${x.name} - ${x.contact||""}</option>`).join("");stDesignation.innerHTML=`<option value="">Select Designation</option>`+opts(db.designations.map(x=>x.name));salStaff.innerHTML=expPerson.innerHTML=db.staff.map(x=>`<option value="${x.id}">${x.name}${isLeftStaff(x)?" (LEFT)":""} - ${x.phone||""}</option>`).join("");qStudent.innerHTML=billStudent.innerHTML=db.students.map(s=>`<option value="${s.id}">${s.name} - ${s.cls}</option>`).join("");
  Object.keys(keep).forEach(id=>{let e=$(id);if(!e)return;if(e.multiple)setSelectedValues(id,keep[id]);else if(keep[id]===""||keep[id]==null)e.selectedIndex=-1;else e.value=keep[id]});
  if(!globalYear.value)globalYear.value=settings.academicYear;
  if(!markClass.value&&cls[0])markClass.value=cls[0];
  if(!crClass.value&&cls[0])crClass.value=cls[0];
  if(!markTerm.value)markTerm.value=db.terms[0];
  if(!lessonTerm.value)lessonTerm.value=db.terms[0];
+ if(!ssTerm.value)ssTerm.value=db.terms[0];
  if(!markYear.value)markYear.value=settings.academicYear;
+ if(!ssYear.value)ssYear.value=settings.academicYear;
+ if(!ssMonth.value)ssMonth.value=today().slice(0,7);
  if(!clearedForms.has("staffSec"))refreshStaffSubjects();
 }
 function parentOf(s){return db.parents.find(x=>String(x.id)==String(s.parentId))||{}}
@@ -454,46 +538,80 @@ function parentDetail(p){return `<h2 style="text-align:center;color:#063b8f">PAR
 function staffDetail(x){
  let pays=db.salaryPayments.filter(p=>String(p.staffId)==String(x.id));
  let totalPaid=pays.reduce((a,b)=>a+ +b.amount,0);
- return `<h2 style="text-align:center;color:#063b8f">STAFF DETAILS</h2>${photoHTML(x.photo,true)}
+ let left=isLeftStaff(x);
+ return `<div style="${left?"background:red;color:#fff;border-radius:14px;padding:12px":""}">
+ <h2 style="text-align:center;color:${left?"#fff":"#063b8f"}">STAFF DETAILS ${left?"- LEFT":""}</h2>${photoHTML(x.photo,true)}
  <table>
- <tr><th>Name</th><td>${x.name}</td></tr>
- <tr><th>Phone</th><td>${x.phone||""}</td></tr>
- <tr><th>Qualification</th><td>${x.qualification||""}</td></tr>
- <tr><th>Designation</th><td>${x.designation||""}</td></tr>
- <tr><th>Class Teacher</th><td>${x.isClassTeacher||"No"} ${x.classTeacherClass||""}</td></tr>
- <tr><th>Next of Kin</th><td>${x.nextOfKin||""} ${x.nextOfKinPhone||""} ${x.nextOfKinRelation||""}</td></tr>
- <tr><th>Classes Taught</th><td>${(x.classesTaught||[]).join(", ")}</td></tr>
- <tr><th>Subjects Taught</th><td>${(x.subjectsTaught||[]).join(", ")}</td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Name</th><td><b>${x.name||""} ${left?"(LEFT)":""}</b></td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Status</th><td><b>${left?"LEFT - Left School":"Active in School"}</b></td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Phone</th><td>${x.phone||""}</td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Qualification</th><td>${x.qualification||""}</td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Designation</th><td>${x.designation||""}</td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Class Teacher</th><td>${x.isClassTeacher||"No"} ${x.classTeacherClass||""}</td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Next of Kin</th><td>${x.nextOfKin||""} ${x.nextOfKinPhone||""} ${x.nextOfKinRelation||""}</td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Classes Taught</th><td>${(x.classesTaught||[]).join(", ")}</td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Subjects Taught</th><td>${(x.subjectsTaught||[]).join(", ")}</td></tr>
  </table>
- <h3 style="color:#063b8f">My Financial Details</h3>
+ <h3 style="color:${left?"#fff":"#063b8f"}">Financial Details</h3>
  <table>
- <tr><th>Full Salary</th><td><b>${money(x.salary)}</b></td></tr>
- <tr><th>Advance Taken</th><td><b>${money(x.advance)}</b></td></tr>
- <tr><th>Salary Payments Received</th><td><b>${money(totalPaid)}</b></td></tr>
- <tr><th>Balance</th><td><b style="color:#c00">${money((x.salary||0)-(x.advance||0))}</b></td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Full Salary</th><td><b>${money(x.salary)}</b></td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Advance Taken</th><td><b>${money(x.advance)}</b></td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Salary Payments Received</th><td><b>${money(totalPaid)}</b></td></tr>
+ <tr class="${left?"rowLeft":""}"><th>Balance</th><td><b>${money((x.salary||0)-(x.advance||0))}</b></td></tr>
  </table>
  <h4>Salary Payment History</h4>
  <table><thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Paid By</th></tr></thead>
- <tbody>${pays.length?pays.map(p=>`<tr><td>${p.date||""}</td><td>${money(p.amount)}</td><td>${p.method||""}</td><td>${p.paidBy||""}</td></tr>`).join(""):`<tr><td colspan="4">No salary payment yet</td></tr>`}</tbody></table>`;
+ <tbody>${pays.length?pays.map(p=>`<tr class="${left?"rowLeft":""}"><td>${p.date||""}</td><td>${money(p.amount)}</td><td>${p.method||""}</td><td>${p.paidBy||""}</td></tr>`).join(""):`<tr class="${left?"rowLeft":""}"><td colspan="4">No salary payment yet</td></tr>`}</tbody></table>
+ </div>`;
 }
-function detailOf(type,id){let x=(db[type]||[]).find(v=>String(v.id)==String(id))||{};if(type=="students")return studentDetail(x);if(type=="parents")return parentDetail(x);if(type=="staff")return staffDetail(x);if(type=="payments")return receiptHTML(x);return `<h3>${type}</h3><table>${Object.keys(x).map(k=>`<tr><th>${k}</th><td>${Array.isArray(x[k])?x[k].join(", "):x[k]}</td></tr>`).join("")}</table>`}
+function allStaffDetailsHTML(){
+ return `<h2 style="text-align:center;color:#063b8f">ALL STAFF DETAILS</h2>
+ <p style="text-align:center"><b>Total Staff: ${db.staff.length} | Active: ${db.staff.filter(x=>!isLeftStaff(x)).length} | Left: ${db.staff.filter(isLeftStaff).length}</b></p>
+ <div class="scroll"><table>
+ <thead><tr><th>S/No</th><th>Photo</th><th>Name</th><th>Status</th><th>Phone</th><th>Qualification</th><th>Designation</th><th>Class Teacher</th><th>Next of Kin</th><th>Classes</th><th>Subjects</th><th>Full Salary</th><th>Advance</th><th>Balance</th></tr></thead>
+ <tbody>${db.staff.map((x,i)=>`<tr class="${isLeftStaff(x)?"rowLeft":""}"><td>${i+1}</td><td>${photoHTML(x.photo)}</td><td><b>${x.name} ${isLeftStaff(x)?"(LEFT)":""}</b></td><td><b>${staffStatusText(x)}</b></td><td>${x.phone||""}</td><td>${x.qualification||""}</td><td>${x.designation||""}</td><td>${x.classTeacherClass||"No"}</td><td>${x.nextOfKin||""}<br>${x.nextOfKinPhone||""}</td><td>${(x.classesTaught||[]).join(", ")}</td><td>${(x.subjectsTaught||[]).join(", ")}</td><td>${money(x.salary)}</td><td>${money(x.advance)}</td><td>${money((x.salary||0)-(x.advance||0))}</td></tr>`).join("")}</tbody></table></div>
+ <hr>
+ ${db.staff.map(x=>`<div style="page-break-after:always">${staffDetail(x)}</div>`).join("")}`;
+}
+function viewAllStaffDetails(targetId){
+ let html=allStaffDetailsHTML();
+ if(targetId&&$(targetId))$(targetId).innerHTML=html;
+ else if(allStaffView)allStaffView.innerHTML=html;
+}
+function previewAllStaffDetails(){previewHTML(allStaffDetailsHTML())}
+function printAllStaffDetails(){printHTML(allStaffDetailsHTML())}
+function billingDetail(b){
+ let s=studentById(b.studentId);
+ let prev=+(b.prevBalance||0),newBill=+(b.newBilling??b.amount??0),total=+(b.totalToPay??(prev+newBill));
+ return `<div class="statementCard"><h2 class="statementTitle">SCHOOL FEES BILLING</h2>${photoHTML(s.photo,true)}
+ <table><tr><th>Pupil</th><td><b>${b.studentName||s.name||""}</b></td><th>Class</th><td>${s.cls||""}</td></tr>
+ <tr><th>Parent</th><td>${parentName(s.parentId)}</td><th>Phone</th><td>${parentPhoneOfStudent(s)}</td></tr>
+ <tr><th>Term / Year</th><td colspan="3">${b.term||""} ${b.year||""}</td></tr></table>
+ <table><tr><th>Previous Fee Balance</th><td><b>${money(prev)}</b></td></tr>
+ <tr><th>New Billing</th><td><b>${money(newBill)}</b></td></tr>
+ <tr><th>School Fees To Be Paid</th><td><b style="color:#c00;font-size:20px">${money(total)}</b></td></tr></table>
+ <p><b>Previous Fee Balance + New Billing = School Fees To Be Paid</b><br>${money(prev)} + ${money(newBill)} = <b>${money(total)}</b></p>
+ <p><b>Signature:</b> __________________ &nbsp;&nbsp; <b>Stamp:</b> __________________</p></div>`;
+}
+function detailOf(type,id){let x=(db[type]||[]).find(v=>String(v.id)==String(id))||{};if(type=="students")return studentDetail(x);if(type=="parents")return parentDetail(x);if(type=="staff")return staffDetail(x);if(type=="payments")return receiptHTML(x);if(type=="billing")return billingDetail(x);return `<h3>${type}</h3><table>${Object.keys(x).map(k=>`<tr><th>${k}</th><td>${Array.isArray(x[k])?x[k].join(", "):x[k]}</td></tr>`).join("")}</table>`}
 function previewRow(type,id){previewHTML(detailOf(type,id),type=="payments")}
 function printRow(type,id){if(type=="payments")printReceiptHTML(receiptHTML(db.payments.find(x=>String(x.id)==String(id))));else printHTML(detailOf(type,id))}
 function editRow(type,id){let map={students:["studentSec","sFound",fillStudent],parents:["parentSec","paFound",fillParent],staff:["staffSec","stFound",fillStaff],payments:["feesPaySec","qFound",fillFee],billing:["paymentSec","billFound",fillBilling],salaryPayments:["salaryPaySec","salFound",fillSalary],transactions:["expenseSec","trFound",fillTransaction],classes:["classSec","clFound",fillClass],designations:["designationSec","desFound",fillDesignation]};let m=map[type];if(!m)return;clearedForms.delete(m[0]);showSection(m[0]);$(m[1]).innerHTML=`<option value="${id}"></option>`;$(m[1]).value=id;m[2]();window.scrollTo(0,0)}
 function render(){
  let keepU=$("u")?$("u").value:"";
  let keepP=$("p")?$("p").value:"";
+ applySchoolDetails();
  fillSelects();drawDashboard();
 if(currentRole!="staff"){
 studentRows.innerHTML=db.students.map(s=>{let f=pupilFeeInfo(s);return `<tr class="${pupilRowClass(s)}"><td>${photoHTML(s.photo)}</td><td>${s.name}</td><td>${s.cls}</td><td>${parentName(s.parentId)}</td><td>${parentPhoneOfStudent(s)}</td><td>${siblingsOf(s)}</td><td><b>${pupilStatusText(s)}</b></td><td>${money(f.billed)}</td><td>${money(f.paid)}</td><td>${money(f.balance)}</td><td>${rowBtns("students",s.id)}<button class="red rowBtn" onclick="deleteStudentRow('${s.id}')">🗑️ Delete</button></td></tr>`}).join("");
 parentRows.innerHTML=db.parents.map(x=>`<tr><td>${photoHTML(x.photo)}</td><td>${x.name}</td><td>${x.contact||""}</td><td>${x.email||""}</td><td>${childrenOf(x).map(c=>c.name).join(", ")}</td><td>${rowBtns("parents",x.id)}<button class="red rowBtn" onclick="deleteParentRow('${x.id}')">🗑️ Delete</button></td></tr>`).join("");
-staffRows.innerHTML=db.staff.map(x=>`<tr><td>${photoHTML(x.photo)}</td><td>${x.name}</td><td>${x.phone||""}</td><td>${x.qualification||""}</td><td>${x.designation||""}</td><td>${x.classTeacherClass||"No"}</td><td>${x.nextOfKin||""}<br>${x.nextOfKinPhone||""}</td><td>${(x.classesTaught||[]).join(", ")}</td><td>${(x.subjectsTaught||[]).join(", ")}</td><td>${money(x.salary)}</td><td>${money(x.advance)}</td><td>${money((x.salary||0)-(x.advance||0))}</td><td>${rowBtns("staff",x.id)}<button class="red rowBtn" onclick="deleteStaffRow('${x.id}')">🗑️ Delete</button></td></tr>`).join("");
+staffRows.innerHTML=db.staff.map(x=>`<tr class="${isLeftStaff(x)?"rowLeft":""}"><td>${photoHTML(x.photo)}</td><td><b>${x.name} ${isLeftStaff(x)?"(LEFT)":""}</b></td><td><b>${staffStatusText(x)}</b></td><td>${x.phone||""}</td><td>${x.qualification||""}</td><td>${x.designation||""}</td><td>${x.classTeacherClass||"No"}</td><td>${x.nextOfKin||""}<br>${x.nextOfKinPhone||""}</td><td>${(x.classesTaught||[]).join(", ")}</td><td>${(x.subjectsTaught||[]).join(", ")}</td><td>${money(x.salary)}</td><td>${money(x.advance)}</td><td>${money((x.salary||0)-(x.advance||0))}</td><td>${rowBtns("staff",x.id)}<button class="red rowBtn" onclick="deleteStaffRow('${x.id}')">🗑️ Delete</button></td></tr>`).join("");
 desRows.innerHTML=db.designations.map(x=>`<tr><td>${x.name}</td><td>${rowBtns("designations",x.id)}</td></tr>`).join("");
 classRows.innerHTML=db.classes.map(x=>`<tr><td>${x.name}</td><td>${x.section}</td><td>${rowBtns("classes",x.id)}</td></tr>`).join("");
-salPayRows.innerHTML=db.salaryPayments.map(x=>`<tr><td>${x.staffName}</td><td>${money(x.amount)}</td><td>${rowBtns("salaryPayments",x.id)}</td></tr>`).join("");
+salPayRows.innerHTML=db.salaryPayments.map(x=>{let st=staffById(x.staffId);return `<tr class="${isLeftStaff(st)?"rowLeft":""}"><td>${x.staffName} ${isLeftStaff(st)?"(LEFT)":""}</td><td>${money(x.amount)}</td><td>${rowBtns("salaryPayments",x.id)}</td></tr>`}).join("");
 feeRows.innerHTML=db.payments.map(x=>{let s=studentById(x.studentId);return `<tr><td>${photoHTML(s.photo)}</td><td>${x.studentName}</td><td>${parentPhoneOfStudent(s)}</td><td>${money(x.amount)}</td><td>${rowBtns("payments",x.id)}</td></tr>`}).join("");
 expEntryRows.innerHTML=db.transactions.filter(x=>x.type=="Expense").map(x=>`<tr><td>${x.category}</td><td>${money(x.amount)}</td><td>${rowBtns("transactions",x.id)}</td></tr>`).join("");
-billRows.innerHTML=db.billing.map(x=>{let s=studentById(x.studentId);return `<tr><td>${photoHTML(s.photo)}</td><td>${x.studentName}</td><td>${s.cls||""}</td><td>${parentPhoneOfStudent(s)}</td><td>${x.term||""} ${x.year||""}</td><td>${money(x.amount)}</td><td>${rowBtns("billing",x.id)}</td></tr>`}).join("");
+billRows.innerHTML=db.billing.map(x=>{let s=studentById(x.studentId);let prev=+(x.prevBalance||0),newBill=+(x.newBilling??x.amount??0),total=+(x.totalToPay??(prev+newBill));return `<tr><td>${photoHTML(s.photo)}</td><td>${x.studentName}</td><td>${s.cls||""}</td><td>${parentPhoneOfStudent(s)}</td><td>${x.term||""} ${x.year||""}</td><td>${money(prev)}</td><td>${money(newBill)}</td><td><b>${money(total)}</b></td><td>${rowBtns("billing",x.id)}</td></tr>`}).join("");
 trRows.innerHTML=db.transactions.map(x=>`<tr><td>${x.type}</td><td>${x.category}</td><td>${money(x.amount)}</td><td>${rowBtns("transactions",x.id)}</td></tr>`).join("");
 msgList.innerHTML=db.messages.map(m=>`<div class="card">${esc(m.text)}<br>${rowBtns("messages",m.id)}</div>`).join("");
 expEntryTotals.innerHTML="Balance "+money(finance().balance);
@@ -509,6 +627,7 @@ if(currentRole=="parent"&&currentParent){
 renderActivityPlans();renderAttendance();applyRoleMenu();reClearForms();
  if(feeReminderSec.style.display=="block")fillFeeReminderPupils();
  if(financialStatementSec.style.display=="block")previewSchoolFinancialStatement();
+ if(staffStatementSec.style.display=="block")previewStaffFinancialStatement();
  if(lessonSec.style.display=="block")initLessonSection();
  if(loginBox.style.display!="none"){$("u").value=keepU;$("p").value=keepP}
 }
@@ -538,10 +657,10 @@ function loginFix(){
 }
 function chooseDualLogin(t){loginChoiceBox.style.display="none";t=="staff"?loginAsStaff(pendingDual.staff):loginAsParent(pendingDual.parent)}
 function resetLoginDetails(){$("u").value="admin";$("p").value="raj123";loginMsg.innerText=""}
-function loginAsAdmin(){currentRole="admin";currentStaff=null;currentParent=null;loginBox.style.display="none";app.style.display="block";welcome.innerText="Admin Dashboard";render();hideSections()}
+function loginAsAdmin(){currentRole="admin";currentStaff=null;currentParent=null;creatorUnlocked=false;loginBox.style.display="none";app.style.display="block";welcome.innerText="Admin Dashboard";render();hideSections()}
 function loginAsStaff(t){
  if(isBursarStaff(t))return loginAsBursar(t);
- currentRole="staff";currentStaff=t;currentParent=null;
+ currentRole="staff";currentStaff=t;currentParent=null;creatorUnlocked=false;
  loginBox.style.display="none";app.style.display="block";
  sidePhoto.innerHTML=photoHTML(t.photo,true)+`<div style="text-align:center"><b>${t.name}</b><br>${t.phone||""}</div>`;
  welcome.innerText="Teacher: "+t.name;
@@ -549,7 +668,7 @@ function loginAsStaff(t){
  render();applyRoleMenu();showSection("staffFinanceSec");
 }
 function loginAsBursar(t){
- currentRole="bursar";currentStaff=t;currentParent=null;
+ currentRole="bursar";currentStaff=t;currentParent=null;creatorUnlocked=false;
  loginBox.style.display="none";app.style.display="block";
  sidePhoto.innerHTML=photoHTML(t.photo,true)+`<div style="text-align:center"><b>${t.name}</b><br>Bursar<br>${t.phone||""}</div>`;
  welcome.innerText="Bursar: "+t.name;
@@ -557,7 +676,7 @@ function loginAsBursar(t){
  render();applyRoleMenu();hideSections();
 }
 function loginAsParent(p){
- currentRole="parent";currentParent=p;currentStaff=null;
+ currentRole="parent";currentParent=p;currentStaff=null;creatorUnlocked=false;
  loginBox.style.display="none";app.style.display="none";parentApp.style.display="block";
  renderParentApp(p);
 }
@@ -598,15 +717,15 @@ function childFinancialStatementHTML(s){
  <tr><th>Status</th><td>${pupilStatusText(s)}</td><th>Date</th><td>${today()}</td></tr>
  </table>
  <h3>Billing</h3>
- <table><thead><tr><th>Term</th><th>Year</th><th>Amount</th></tr></thead>
- <tbody>${bills.length?bills.map(b=>`<tr><td>${b.term||""}</td><td>${b.year||""}</td><td>${money(b.amount)}</td></tr>`).join(""):`<tr><td colspan="3">No billing</td></tr>`}</tbody></table>
+ <table><thead><tr><th>Term</th><th>Year</th><th>Previous Balance</th><th>New Billing</th><th>School Fees To Be Paid</th></tr></thead>
+ <tbody>${bills.length?bills.map(b=>{let prev=+(b.prevBalance||0),newBill=+(b.newBilling??b.amount??0),total=+(b.totalToPay??(prev+newBill));return `<tr><td>${b.term||""}</td><td>${b.year||""}</td><td>${money(prev)}</td><td>${money(newBill)}</td><td><b>${money(total)}</b></td></tr>`}).join(""):`<tr><td colspan="5">No billing</td></tr>`}</tbody></table>
  <h3>Payments</h3>
  <table><thead><tr><th>Date</th><th>Term / Year</th><th>Method</th><th>Received By</th><th>Amount</th></tr></thead>
  <tbody>${pays.length?pays.map(x=>`<tr><td>${x.date||""}</td><td>${x.term||""} ${x.year||""}</td><td>${x.method||""}</td><td>${x.receivedBy||""}</td><td>${money(x.amount)}</td></tr>`).join(""):`<tr><td colspan="5">No payment yet</td></tr>`}</tbody></table>
  <table>
- <tr><th>Total Billing</th><td><b>${money(f.billed)}</b></td></tr>
+ <tr><th>Total New Billing</th><td><b>${money(f.billed)}</b></td></tr>
  <tr><th>Total Paid</th><td><b>${money(f.paid)}</b></td></tr>
- <tr><th>Balance</th><td><b style="color:#c00">${money(f.balance)}</b></td></tr>
+ <tr><th>Balance To Be Paid</th><td><b style="color:#c00">${money(f.balance)}</b></td></tr>
  </table>
  <p><b>Signature:</b> __________________ &nbsp;&nbsp; <b>Stamp:</b> __________________</p>
  </div>`;
@@ -626,6 +745,82 @@ function childReportCardsHTML(s){
 }
 function previewChildReportCard(id){previewHTML(childReportCardsHTML(studentById(id)),true)}
 function printChildReportCard(id){printHTML(childReportCardsHTML(studentById(id)),true)}
+/* STAFF FINANCIAL STATEMENT: MONTH / TERM / YEAR / ALL YEARS */
+function termFromDate(date){
+ let m=+String(date||"").slice(5,7);
+ if(m>=1&&m<=4)return "Term 1";
+ if(m>=5&&m<=8)return "Term 2";
+ return "Term 3";
+}
+function salaryPaymentTermYear(p){
+ return{term:p.term||termFromDate(p.date),year:p.year||String(p.date||"").slice(0,4)};
+}
+function staffStatementPayments(){
+ let period=ssPeriod.value||"Monthly";
+ return db.salaryPayments.filter(p=>{
+  let date=String(p.date||""),ty=salaryPaymentTermYear(p);
+  if(period=="Monthly")return date.slice(0,7)==(ssMonth.value||today().slice(0,7));
+  if(period=="Termly")return ty.term==ssTerm.value&&String(ty.year)==String(ssYear.value);
+  if(period=="Annual")return String(ty.year)==String(ssYear.value)||date.slice(0,4)==String(ssYear.value);
+  return true;
+ });
+}
+function staffStatementTitle(){
+ let period=ssPeriod.value||"Monthly";
+ if(period=="Monthly")return "Month: "+(ssMonth.value||today().slice(0,7));
+ if(period=="Termly")return ssTerm.value+" "+ssYear.value;
+ if(period=="Annual")return "Year: "+ssYear.value;
+ let years=db.salaryPayments.map(p=>salaryPaymentTermYear(p).year).filter(Boolean).sort();
+ return "Entire Years School Existed"+(years.length?` (${years[0]} - ${years[years.length-1]})`:"");
+}
+function staffFinancialStatementHTML(){
+ let pays=staffStatementPayments();
+ let totalPaid=sum(pays);
+ let totalFullSalary=db.staff.reduce((a,x)=>a+(+x.salary||0),0);
+ let totalAdvance=db.staff.reduce((a,x)=>a+(+x.advance||0),0);
+ let rows=db.staff.map((x,i)=>{
+  let staffPays=pays.filter(p=>String(p.staffId)==String(x.id));
+  let paidPeriod=sum(staffPays);
+  let paidAll=db.salaryPayments.filter(p=>String(p.staffId)==String(x.id)).reduce((a,p)=>a+(+p.amount||0),0);
+  return `<tr class="${isLeftStaff(x)?"rowLeft":""}">
+   <td>${i+1}</td><td>${photoHTML(x.photo)}</td>
+   <td><b>${x.name} ${isLeftStaff(x)?"(LEFT)":""}</b></td>
+   <td><b>${staffStatusText(x)}</b></td>
+   <td>${x.designation||""}</td><td>${x.phone||""}</td>
+   <td>${money(x.salary)}</td><td>${money(x.advance)}</td>
+   <td><b>${money(paidPeriod)}</b></td><td>${money(paidAll)}</td>
+   <td><b>${money((x.salary||0)-(x.advance||0))}</b></td>
+  </tr>`;
+ }).join("");
+ return `<div class="statementCard">
+ <h2 class="statementTitle">STAFF FINANCIAL STATEMENT</h2>
+ <h3 style="text-align:center">${staffStatementTitle()}</h3>
+ <p style="text-align:center"><b>Total Staff: ${db.staff.length} | Active: ${db.staff.filter(x=>!isLeftStaff(x)).length} | Left: ${db.staff.filter(isLeftStaff).length}</b></p>
+ <table>
+ <tr><th>Total Full Salary (All Staff)</th><td><b>${money(totalFullSalary)}</b></td></tr>
+ <tr><th>Total Advance Taken (All Staff)</th><td><b>${money(totalAdvance)}</b></td></tr>
+ <tr><th>Total Salary Paid In Selected Period</th><td><b style="color:#c00">${money(totalPaid)}</b></td></tr>
+ <tr><th>Total Balance (Full Salary - Advance)</th><td><b>${money(totalFullSalary-totalAdvance)}</b></td></tr>
+ </table>
+ <h3>Staff Summary</h3>
+ <div class="scroll"><table>
+ <thead><tr><th>S/No</th><th>Photo</th><th>Staff Name</th><th>Status</th><th>Designation</th><th>Phone</th><th>Full Salary</th><th>Advance Taken</th><th>Paid In Period</th><th>Total Paid All Time</th><th>Balance</th></tr></thead>
+ <tbody>${rows}</tbody></table></div>
+ <h3>Salary Payment Details In Selected Period</h3>
+ <div class="scroll"><table>
+ <thead><tr><th>S/No</th><th>Date</th><th>Staff Name</th><th>Status</th><th>Term / Year</th><th>Method</th><th>Paid By</th><th>Amount</th></tr></thead>
+ <tbody>${pays.length?pays.map((p,i)=>{let st=staffById(p.staffId),ty=salaryPaymentTermYear(p);
+  return `<tr class="${isLeftStaff(st)?"rowLeft":""}"><td>${i+1}</td><td>${p.date||""}</td><td><b>${p.staffName||st.name||""} ${isLeftStaff(st)?"(LEFT)":""}</b></td><td><b>${staffStatusText(st)}</b></td><td>${ty.term} ${ty.year}</td><td>${p.method||""}</td><td>${p.paidBy||""}</td><td><b>${money(p.amount)}</b></td></tr>`}).join(""):`<tr><td colspan="8">No salary payment in this period</td></tr>`}</tbody></table></div>
+ <p><b>Prepared By:</b> __________________ &nbsp;&nbsp; <b>Signature:</b> __________________ &nbsp;&nbsp; <b>Stamp:</b> __________________</p>
+ </div>`;
+}
+function viewStaffFinancialStatement(){ssView.innerHTML=staffFinancialStatementHTML()}
+function previewStaffFinancialStatement(openPreview){
+ let html=staffFinancialStatementHTML();
+ ssView.innerHTML=html;
+ if(openPreview)previewHTML(html);
+}
+function printStaffFinancialStatement(){printHTML(staffFinancialStatementHTML())}
 /* REAL LESSON NOTES / PLAN / SCHEME P.1-P.7 MK STANDARD */
 const LESSON_CLASSES=["Primary One (P.1)","Primary Two (P.2)","Primary Three (P.3)","Primary Four (P.4)","Primary Five (P.5)","Primary Six (P.6)","Primary Seven (P.7)"];
 const CURRICULUM_TOPICS={
@@ -640,10 +835,7 @@ const CURRICULUM_TOPICS={
 };
 function classLevel(cls){let m=String(cls||"").match(/P\.([1-7])/);return m?+m[1]:1}
 function mkBookName(cls,subject){return `MK Standard ${subject} Book ${classLevel(cls)}`}
-function lessonTopics(cls,subject){
- let level=classLevel(cls);
- return (CURRICULUM_TOPICS[subject]||CURRICULUM_TOPICS.English).map(t=>({topic:t,focus:`${t} for P.${level}`}));
-}
+function lessonTopics(cls,subject){return (CURRICULUM_TOPICS[subject]||CURRICULUM_TOPICS.English).map(t=>({topic:t}))}
 function teacherLessonAccess(){
  if(currentRole=="admin")return{classes:LESSON_CLASSES,subjects:null,all:true};
  if(currentRole!="staff"||!currentStaff)return{classes:[],subjects:[],all:false};
@@ -651,17 +843,10 @@ function teacherLessonAccess(){
  if(currentStaff.classTeacherClass&&LESSON_CLASSES.includes(currentStaff.classTeacherClass)&&!classes.includes(currentStaff.classTeacherClass))classes.push(currentStaff.classTeacherClass);
  return{classes,subjects:currentStaff.subjectsTaught||[],all:false};
 }
-function canAccessLesson(cls,subject){
- let a=teacherLessonAccess();
- return a.all||(a.classes.includes(cls)&&(a.subjects||[]).includes(subject));
-}
-function openLessonBook(cls,subject){
- if(!canAccessLesson(cls,subject))return alert("You do not handle this book");
- lessonClass.value=cls;fillLessonSubjects();lessonSubject.value=subject;previewLesson();
-}
+function canAccessLesson(cls,subject){let a=teacherLessonAccess();return a.all||(a.classes.includes(cls)&&(a.subjects||[]).includes(subject))}
+function openLessonBook(cls,subject){if(!canAccessLesson(cls,subject))return alert("You do not handle this book");lessonClass.value=cls;fillLessonSubjects();lessonSubject.value=subject;previewLesson()}
 function renderLessonBooks(){
- let a=teacherLessonAccess();
- let html=`<b>📚 MK Standard Books ${currentRole=="admin"?"(Admin: All Books)":"(Only books you handle)"}</b><br>`;
+ let a=teacherLessonAccess(),html=`<b>📚 MK Standard Books ${currentRole=="admin"?"(Admin: All Books)":"(Only books you handle)"}</b><br>`;
  a.classes.forEach(cls=>{
   let subjects=subjectsForClass(cls).filter(s=>a.all||(a.subjects||[]).includes(s));
   if(subjects.length)html+=`<div style="margin:8px 0"><b>${cls}</b><br>`+subjects.map(s=>`<button class="bookBtn" onclick="openLessonBook('${cls}','${s}')">📖 ${mkBookName(cls,s)}</button>`).join("")+`</div>`;
@@ -673,22 +858,18 @@ function initLessonSection(){
  lessonAccessInfo.innerHTML=currentRole=="admin"
   ?"<b>Admin:</b> All MK Standard books P.1 to P.7.<br>Upper Primary: English, Mathematics, Science, Social Studies.<br>Lower Primary: English, Mathematics, Literacy 1A, Literacy 1B, Reading, Religious Education."
   :`<b>Teacher:</b> ${currentStaff?.name||""}<br>Classes: ${(a.classes||[]).join(", ")||"None"}<br>Subjects: ${(a.subjects||[]).join(", ")||"None"}<br>You only preview/print subjects you handle.`;
- let keep=lessonClass.value;
- lessonClass.innerHTML=opts(a.classes);
+ let keep=lessonClass.value;lessonClass.innerHTML=opts(a.classes);
  if(a.classes.includes(keep))lessonClass.value=keep;
  lessonWeek.innerHTML=opts(Array.from({length:12},(_,i)=>"Week "+(i+1)));
  fillLessonSubjects();renderLessonBooks();previewLesson();
 }
 function fillLessonSubjects(){
- let a=teacherLessonAccess(),cls=lessonClass.value;
- let subjects=subjectsForClass(cls).filter(s=>a.all||(a.subjects||[]).includes(s));
- let keep=lessonSubject.value;
+ let a=teacherLessonAccess(),subjects=subjectsForClass(lessonClass.value).filter(s=>a.all||(a.subjects||[]).includes(s)),keep=lessonSubject.value;
  lessonSubject.innerHTML=opts(subjects);
  if(subjects.includes(keep))lessonSubject.value=keep;
 }
 function lessonWeekData(cls,subject,term,week){
- let topics=lessonTopics(cls,subject);
- let termNo=+String(term||"Term 1").replace(/\D/g,"")||1;
+ let topics=lessonTopics(cls,subject),termNo=+String(term||"Term 1").replace(/\D/g,"")||1;
  let t=topics[((termNo-1)*4+(week-1))%topics.length];
  let subs=[`Introduction to ${t.topic}`,`Main content of ${t.topic}`,`Practice and application of ${t.topic}`,`Revision and assessment of ${t.topic}`];
  return{...t,subtopic:subs[(week-1)%4],level:classLevel(cls),termNo};
@@ -701,14 +882,13 @@ function lessonMaterials(subject){
  if(subject=="Religious Education")return "Bible/Qur'an, story chart, chalkboard, exercise books";
  return "Flash cards, word cards, sentence strips, story book, chalkboard, exercise books, MK textbook";
 }
-/* REAL CONTENT */
 function realLessonContent(cls,subject,topic,week){
  let L=classLevel(cls),n=L*10;
  if(subject=="Mathematics"){
   const C={
   "Set Concepts":{def:"A set is a collection of well-defined objects. Members/elements are objects in a set. We use curly brackets { }.",points:["Empty set has no member: { } or ∅.","Equal sets have exactly the same members.","Equivalent sets have same number of members.","Subset: every member of A is also in B.","Union A ∪ B: members in A or B or both.","Intersection A ∩ B: members common to both."],ex:["A={2,4,6,8}, B={4,8,10}. A∩B={4,8}. A∪B={2,4,6,8,10}.","Set of vowels = {a,e,i,o,u}, n(vowels)=5."],q:["List set of prime numbers less than 10.","If P={1,3,5}, Q={3,5,7}, find P∩Q and P∪Q.","How many subsets has {a,b,c}?"],a:["{2,3,5,7}","P∩Q={3,5}; P∪Q={1,3,5,7}","2³=8 subsets"]},
   "Whole Numbers":{def:"Whole numbers are 0,1,2,3,... Place value helps us read, write and compare numbers.",points:["Place values: ones, tens, hundreds, thousands, ten thousands...","Expanded form: 4,372 = 4000+300+70+2.","Roman numerals: I=1,V=5,X=10,L=50,C=100,D=500,M=1000.","Round off by looking at digit on the right."],ex:[`Write ${n*137} in words and expanded form.`,`Round ${n*456+78} to nearest hundred.`],q:["Write 7,408 in expanded form.","Write 49 in Roman numerals.","Round 6,784 to nearest thousand."],a:["7000+400+8","XLIX","7,000"]},
-  "Operations on Whole Numbers":{def:"The four operations are addition (+), subtraction (-), multiplication (×) and division (÷). Use BODMAS: Brackets, Of, Division, Multiplication, Addition, Subtraction.",points:["Align place values when adding/subtracting.","Multiplication is repeated addition.","Division is sharing equally.","Check division: quotient × divisor + remainder = dividend."],ex:[`${n*23}+${n*17}=${n*40}`,`Work out: 24+6×3 = 24+18=42 (multiply first).`],q:["Work out 18+4×5.","Divide 936 ÷ 8.","Subtract 5,407-2,689."],a:["38","117","2,718"]},
+  "Operations on Whole Numbers":{def:"The four operations are addition (+), subtraction (-), multiplication (×) and division (÷). Use BODMAS: Brackets, Of, Division, Multiplication, Addition, Subtraction.",points:["Align place values when adding/subtracting.","Multiplication is repeated addition.","Division is sharing equally.","Check division: quotient × divisor + remainder = dividend."],ex:[`${n*23}+${n*17}=${n*40}`,"Work out: 24+6×3 = 24+18=42 (multiply first)."],q:["Work out 18+4×5.","Divide 936 ÷ 8.","Subtract 5,407-2,689."],a:["38","117","2,718"]},
   "Fractions":{def:"A fraction is part of a whole. Numerator is on top, denominator is below. Denominator shows equal parts.",points:["Proper fraction: numerator < denominator e.g. 3/4.","Improper fraction: numerator ≥ denominator e.g. 7/4.","Mixed number: 1¾.","To add fractions, first make denominators equal (LCM).","To multiply fractions, multiply numerators and denominators.","To divide, turn second fraction upside down and multiply."],ex:["2/3+1/4 = 8/12+3/12=11/12.","3/5 × 10 = 30/5=6.","1/2 ÷ 1/4 = 1/2×4/1=2."],q:["Add 3/4+2/3.","Change 17/5 to mixed number.","Work out 2/3 of 24."],a:["17/12 = 1 5/12","3 2/5","16"]},
   "Decimals":{def:"Decimals are numbers with a decimal point. Places after point: tenths, hundredths, thousandths.",points:["0.5 = 5/10 = 1/2.","Align decimal points when adding/subtracting.","Multiplying by 10,100,1000 moves point right.","Dividing by 10,100,1000 moves point left."],ex:["2.45+1.3=3.75","0.6×100=60","Change 3/4 to decimal: 0.75"],q:["Add 4.6+2.75.","Write 0.125 as fraction.","Work out 5.4÷10."],a:["7.35","1/8","0.54"]},
   "Integers":{def:"Integers are positive numbers, negative numbers and zero: ...-3,-2,-1,0,1,2,3...",points:["On number line, numbers increase to the right.","Adding a negative is subtracting: 5+(-3)=2.","Subtracting a negative is adding: 5-(-3)=8.","(-)×(-)=(+), (+)×(-)=(-)."],ex:["-4+7=3","Temperature rises from -2°C by 9°C to 7°C."],q:["Work out -6+10.","Work out 3-(-5).","Arrange -2,5,0,-7 in ascending order."],a:["4","8","-7,-2,0,5"]},
@@ -721,133 +901,66 @@ function realLessonContent(cls,subject,topic,week){
   };
   return C[topic]||C["Whole Numbers"];
  }
- if(subject=="English"){
-  return{def:`${topic}: learners listen, speak, read and write correct English about this topic. New words are learnt, pronounced, spelt and used in sentences.`,
-  points:["Vocabulary: learn meaning, spelling and pronunciation of new words.","Listening: listen to teacher/story and answer questions.","Speaking: use words in oral sentences and dialogue.","Reading: read passage aloud with correct pronunciation.","Grammar: notice sentence structure, tense, pronouns, prepositions.","Writing: write sentences/short composition using new vocabulary."],
-  ex:["Dialogue: A: Good morning, how are you? B: Good morning, I am fine, thank you.","Sentence: The pupils are reading in the classroom.","Grammar: She goes to school every day. (present simple, she + verb-s)"],
-  q:["Make 5 sentences using new words learnt.","Answer comprehension questions from the passage.","Fill blanks with correct word: She ___ to school daily. (go/goes)"],
-  a:["Sentences must be correct and meaningful.","Answers from passage.","goes"]};
- }
- if(subject=="Science"){
-  return{def:`${topic}: learners observe, name, explain causes/effects and state importance and care in daily life.`,
-  points:["Definition and examples found at home/school/environment.","Parts/types and their functions.","Importance/uses to people, animals and plants.","Dangers/problems and how to prevent/control them.","Care and good practices to keep healthy and safe."],
-  ex:["Plants need sunlight, water and air to grow well.","Washing hands with soap prevents diarrhoea and cholera.","Soil erosion is removal of top soil by water/wind; control by planting grass/trees."],
-  q:[`Define ${topic}.`,"Give 4 examples.","State 3 importance and 3 ways of caring/preventing problems."],
-  a:["Correct definition from notes.","Examples from environment.","Importance and care as taught."]};
- }
- if(subject=="Social Studies"){
-  return{def:`${topic}: learners locate places, describe people/activities, explain importance, problems and solutions in Uganda/East Africa/Africa.`,
-  points:["Location and neighbouring areas/countries.","Physical features: lakes, rivers, mountains, climate, vegetation.","People, language, culture and economic activities.","Importance to Uganda and problems faced.","Solutions and responsibilities of citizens."],
-  ex:["Uganda is landlocked, neighbours Kenya (east), Tanzania (south), Rwanda (south-west), DR Congo (west), South Sudan (north).","Lake Victoria is largest lake in Uganda/Africa.","Arua is in West Nile region, north-western Uganda."],
-  q:[`Explain ${topic}.`,"Name 4 examples/features.","State 3 importance, 3 problems and 3 solutions."],
-  a:["Explanation from notes.","Correct examples.","Importance/problems/solutions as taught."]};
- }
- if(subject=="Literacy 1A"||subject=="Reading"){
-  return{def:`${topic}: learners listen to sounds, read words/sentences, understand meaning and write correctly.`,
-  points:["Sound of the day: listen, say, identify in words.","Blend sounds: c-a-t = cat, sh-o-p = shop.","Read words, then sentences, then short story.","Answer questions: Who? What? Where? When?","Write letters/words/sentences neatly."],
-  ex:["cat, cup, cow begin with sound /c/.","Sentence: The cat is on the mat.","Story question: Where is the cat? Answer: On the mat."],
-  q:["Read the words aloud.","Fill missing letter: c_t, d_g, b_ok.","Copy and read 3 sentences."],
-  a:["Correct pronunciation.","a, o, o","Neat correct copying."]};
- }
- if(subject=="Literacy 1B"){
-  return{def:`${topic}: learners name things/people around them, state uses, care and good behaviour in community.`,
-  points:["Naming people/things at home, school and community.","Uses/importance of each.","Good habits, health, safety and care.","Songs, rhymes and oral sentences."],
-  ex:["At school we see teacher, pupils, desks, books, blackboard.","We wash hands before eating and after toilet.","We cross road carefully looking left, right, left again."],
-  q:["Name 5 things in this topic.","State 3 uses/importance.","How do we care/keep safe?"],
-  a:["Correct names.","Correct uses.","Good care/safety practices."]};
- }
- return{def:`${topic}: learners learn God's teaching, good behaviour, prayer, love, obedience and helping others.`,
- points:["Story/teaching and its meaning.","Lesson learnt for daily life.","Good actions to practice at home/school.","Prayer/thanksgiving and respect for others."],
- ex:["God created heaven, earth, plants, animals and human beings.","We obey parents and teachers.","We forgive others and help the needy."],
- q:["Retell the story/teaching.","What lesson do we learn?","Give 3 good actions you will practice."],
- a:["Correct retelling.","Lesson from teaching.","Good actions."]};
+ if(subject=="English")return{def:`${topic}: learners listen, speak, read and write correct English about this topic. New words are learnt, pronounced, spelt and used in sentences.`,points:["Vocabulary: learn meaning, spelling and pronunciation of new words.","Listening: listen to teacher/story and answer questions.","Speaking: use words in oral sentences and dialogue.","Reading: read passage aloud with correct pronunciation.","Grammar: notice sentence structure, tense, pronouns, prepositions.","Writing: write sentences/short composition using new vocabulary."],ex:["Dialogue: A: Good morning, how are you? B: Good morning, I am fine, thank you.","Sentence: The pupils are reading in the classroom.","Grammar: She goes to school every day. (present simple, she + verb-s)"],q:["Make 5 sentences using new words learnt.","Answer comprehension questions from the passage.","Fill blanks with correct word: She ___ to school daily. (go/goes)"],a:["Sentences must be correct and meaningful.","Answers from passage.","goes"]};
+ if(subject=="Science")return{def:`${topic}: learners observe, name, explain causes/effects and state importance and care in daily life.`,points:["Definition and examples found at home/school/environment.","Parts/types and their functions.","Importance/uses to people, animals and plants.","Dangers/problems and how to prevent/control them.","Care and good practices to keep healthy and safe."],ex:["Plants need sunlight, water and air to grow well.","Washing hands with soap prevents diarrhoea and cholera.","Soil erosion is removal of top soil by water/wind; control by planting grass/trees."],q:[`Define ${topic}.`,"Give 4 examples.","State 3 importance and 3 ways of caring/preventing problems."],a:["Correct definition from notes.","Examples from environment.","Importance and care as taught."]};
+ if(subject=="Social Studies")return{def:`${topic}: learners locate places, describe people/activities, explain importance, problems and solutions in Uganda/East Africa/Africa.`,points:["Location and neighbouring areas/countries.","Physical features: lakes, rivers, mountains, climate, vegetation.","People, language, culture and economic activities.","Importance to Uganda and problems faced.","Solutions and responsibilities of citizens."],ex:["Uganda is landlocked, neighbours Kenya (east), Tanzania (south), Rwanda (south-west), DR Congo (west), South Sudan (north).","Lake Victoria is largest lake in Uganda/Africa.","Arua is in West Nile region, north-western Uganda."],q:[`Explain ${topic}.`,"Name 4 examples/features.","State 3 importance, 3 problems and 3 solutions."],a:["Explanation from notes.","Correct examples.","Importance/problems/solutions as taught."]};
+ if(subject=="Literacy 1A"||subject=="Reading")return{def:`${topic}: learners listen to sounds, read words/sentences, understand meaning and write correctly.`,points:["Sound of the day: listen, say, identify in words.","Blend sounds: c-a-t = cat, sh-o-p = shop.","Read words, then sentences, then short story.","Answer questions: Who? What? Where? When?","Write letters/words/sentences neatly."],ex:["cat, cup, cow begin with sound /c/.","Sentence: The cat is on the mat.","Story question: Where is the cat? Answer: On the mat."],q:["Read the words aloud.","Fill missing letter: c_t, d_g, b_ok.","Copy and read 3 sentences."],a:["Correct pronunciation.","a, o, o","Neat correct copying."]};
+ if(subject=="Literacy 1B")return{def:`${topic}: learners name things/people around them, state uses, care and good behaviour in community.`,points:["Naming people/things at home, school and community.","Uses/importance of each.","Good habits, health, safety and care.","Songs, rhymes and oral sentences."],ex:["At school we see teacher, pupils, desks, books, blackboard.","We wash hands before eating and after toilet.","We cross road carefully looking left, right, left again."],q:["Name 5 things in this topic.","State 3 uses/importance.","How do we care/keep safe?"],a:["Correct names.","Correct uses.","Good care/safety practices."]};
+ return{def:`${topic}: learners learn God's teaching, good behaviour, prayer, love, obedience and helping others.`,points:["Story/teaching and its meaning.","Lesson learnt for daily life.","Good actions to practice at home/school.","Prayer/thanksgiving and respect for others."],ex:["God created heaven, earth, plants, animals and human beings.","We obey parents and teachers.","We forgive others and help the needy."],q:["Retell the story/teaching.","What lesson do we learn?","Give 3 good actions you will practice."],a:["Correct retelling.","Lesson from teaching.","Good actions."]};
 }
 function lessonNotesHTML(cls,subject,term,week){
  let d=lessonWeekData(cls,subject,term,week),c=realLessonContent(cls,subject,d.topic,week);
- return `<div class="lessonCard">
- <h2 class="lessonTitle">LESSON NOTES</h2>
- <table>
- <tr><th>Class</th><td>${cls}</td><th>Subject</th><td>${subject}</td></tr>
+ return `<div class="lessonCard"><h2 class="lessonTitle">LESSON NOTES</h2>
+ <table><tr><th>Class</th><td>${cls}</td><th>Subject</th><td>${subject}</td></tr>
  <tr><th>Book</th><td colspan="3"><b>${mkBookName(cls,subject)}</b></td></tr>
  <tr><th>Term</th><td>${term}</td><th>Week</th><td>Week ${week}</td></tr>
  <tr><th>Topic</th><td colspan="3"><b>${d.topic}</b></td></tr>
  <tr><th>Sub-topic</th><td colspan="3">${d.subtopic}</td></tr>
- <tr><th>Reference</th><td colspan="3">${lessonReference(cls,subject)}</td></tr>
- </table>
- <h3>1. Learning Outcomes</h3>
- <p>By the end of the lesson, learners should be able to:</p>
+ <tr><th>Reference</th><td colspan="3">${lessonReference(cls,subject)}</td></tr></table>
+ <h3>1. Learning Outcomes</h3><p>By the end of the lesson, learners should be able to:</p>
  <ol><li>Define/explain <b>${d.topic}</b>.</li><li>Give correct examples.</li><li>Work out/answer questions on ${d.topic} correctly.</li><li>Apply the knowledge in daily life${d.level>=6?" and PLE examination questions":""}.</li></ol>
- <h3>2. Introduction</h3>
- <p>Teacher asks questions on previous lesson, then introduces <b>${d.topic}</b> using real examples from learners' environment. Learners say what they know about the topic.</p>
- <h3>3. Content / Notes</h3>
- <p><b>Definition:</b> ${c.def}</p>
- <ul>${c.points.map(p=>`<li>${p}</li>`).join("")}</ul>
- <h3>4. Worked Examples</h3>
- <ol>${c.ex.map(e=>`<li>${e}</li>`).join("")}</ol>
- <h3>5. Class Exercise</h3>
- <ol>${c.q.map(q=>`<li>${q}</li>`).join("")}</ol>
- <h3>6. Answers / Marking Guide</h3>
- <ol>${c.a.map(a=>`<li>${a}</li>`).join("")}</ol>
- <h3>7. Conclusion</h3>
- <p>Teacher summarises key points of ${d.topic}, learners repeat definition and main points, teacher corrects common mistakes.</p>
- <h3>8. Homework</h3>
- <p>Do the exercise on ${d.topic} in ${mkBookName(cls,subject)} and revise today's notes.</p>
- </div>`;
+ <h3>2. Introduction</h3><p>Teacher asks questions on previous lesson, then introduces <b>${d.topic}</b> using real examples from learners' environment. Learners say what they know about the topic.</p>
+ <h3>3. Content / Notes</h3><p><b>Definition:</b> ${c.def}</p><ul>${c.points.map(p=>`<li>${p}</li>`).join("")}</ul>
+ <h3>4. Worked Examples</h3><ol>${c.ex.map(e=>`<li>${e}</li>`).join("")}</ol>
+ <h3>5. Class Exercise</h3><ol>${c.q.map(q=>`<li>${q}</li>`).join("")}</ol>
+ <h3>6. Answers / Marking Guide</h3><ol>${c.a.map(a=>`<li>${a}</li>`).join("")}</ol>
+ <h3>7. Conclusion</h3><p>Teacher summarises key points of ${d.topic}, learners repeat definition and main points, teacher corrects common mistakes.</p>
+ <h3>8. Homework</h3><p>Do the exercise on ${d.topic} in ${mkBookName(cls,subject)} and revise today's notes.</p></div>`;
 }
 function lessonPlanHTML(cls,subject,term,week){
  let d=lessonWeekData(cls,subject,term,week),c=realLessonContent(cls,subject,d.topic,week);
  let teacher=currentRole=="staff"?currentStaff.name:"________________________";
- return `<div class="lessonCard">
- <h2 class="lessonTitle">LESSON PLAN</h2>
- <table>
- <tr><th>Teacher</th><td>${teacher}</td><th>Class</th><td>${cls}</td></tr>
+ return `<div class="lessonCard"><h2 class="lessonTitle">LESSON PLAN</h2>
+ <table><tr><th>Teacher</th><td>${teacher}</td><th>Class</th><td>${cls}</td></tr>
  <tr><th>Subject</th><td>${subject}</td><th>Book</th><td><b>${mkBookName(cls,subject)}</b></td></tr>
  <tr><th>Term / Week</th><td>${term} / Week ${week}</td><th>Duration</th><td>40 Minutes</td></tr>
  <tr><th>Topic</th><td colspan="3"><b>${d.topic}</b></td></tr>
  <tr><th>Sub-topic</th><td colspan="3">${d.subtopic}</td></tr>
  <tr><th>Reference</th><td colspan="3">${lessonReference(cls,subject)}</td></tr>
- <tr><th>Materials</th><td colspan="3">${lessonMaterials(subject)}</td></tr>
- </table>
+ <tr><th>Materials</th><td colspan="3">${lessonMaterials(subject)}</td></tr></table>
  <h3>Competences</h3>
  <p><b>Subject competences:</b> Learner defines/explains ${d.topic}, gives examples and answers questions correctly.</p>
  <p><b>Language competences:</b> Learner listens, speaks, reads and writes key words of ${d.topic} correctly.</p>
  <p><b>Life skills / Values:</b> Cooperation, critical thinking, communication, responsibility, respect.</p>
  <h3>Lesson Development</h3>
- <table>
- <thead><tr><th>Step / Time</th><th>Teacher's Activity</th><th>Learners' Activity</th><th>Methods / Skills</th></tr></thead>
- <tbody>
+ <table><thead><tr><th>Step / Time</th><th>Teacher's Activity</th><th>Learners' Activity</th><th>Methods / Skills</th></tr></thead><tbody>
  <tr><td><b>Introduction</b><br>5 mins</td><td>Greets learners, reviews previous lesson with 3 oral questions, introduces ${d.topic} using real examples.</td><td>Answer review questions, listen, say what they know about ${d.topic}.</td><td>Question and answer, brainstorming</td></tr>
  <tr><td><b>Development</b><br>20 mins</td><td>Explains: ${c.def}<br>Writes key points: ${c.points.slice(0,3).join(" ")}<br>Works examples: ${c.ex.join(" ")}</td><td>Listen, copy notes, answer questions, work examples with teacher, ask questions.</td><td>Explanation, demonstration, discussion</td></tr>
  <tr><td><b>Practice</b><br>10 mins</td><td>Gives class exercise: ${c.q.join(" ")} Supervises, helps slow learners, marks with class.</td><td>Work individually/in pairs, present answers, correct work.</td><td>Guided practice, pair work, problem solving</td></tr>
  <tr><td><b>Conclusion</b><br>5 mins</td><td>Summarises ${d.topic}, asks 3 evaluation questions, gives homework from ${mkBookName(cls,subject)}.</td><td>Answer evaluation questions, copy homework.</td><td>Assessment, reflection</td></tr>
  </tbody></table>
- <h3>Evaluation Questions</h3>
- <ol>${c.q.map(q=>`<li>${q}</li>`).join("")}</ol>
+ <h3>Evaluation Questions</h3><ol>${c.q.map(q=>`<li>${q}</li>`).join("")}</ol>
  <h3>Homework</h3><p>Exercise on ${d.topic} in ${mkBookName(cls,subject)}.</p>
- <h3>Teacher's Self Evaluation</h3>
- <p>Lesson was successful / not successful because: ________________________________________<br>
- Number of learners who achieved competences: ______ / ______ &nbsp; Way forward: __________________</p>
- </div>`;
+ <h3>Teacher's Self Evaluation</h3><p>Lesson was successful / not successful because: ________________________________________<br>Number of learners who achieved competences: ______ / ______ &nbsp; Way forward: __________________</p></div>`;
 }
 function schemeOfWorkHTML(cls,subject,term){
  let rows=Array.from({length:12},(_,i)=>{
   let week=i+1,d=lessonWeekData(cls,subject,term,week),c=realLessonContent(cls,subject,d.topic,week);
-  return `<tr><td>${week}</td><td><b>${d.topic}</b></td><td>${d.subtopic}</td>
-  <td>Define/explain ${d.topic}, give examples, answer questions correctly</td>
-  <td>${c.def} ${c.points.join(" ")}</td>
-  <td>Explanation, demonstration, discussion, question and answer, pair/group work</td>
-  <td>${lessonMaterials(subject)}</td>
-  <td>Oral questions, class exercise, homework, end of topic test</td>
-  <td>${lessonReference(cls,subject)}</td><td></td></tr>`;
+  return `<tr><td>${week}</td><td><b>${d.topic}</b></td><td>${d.subtopic}</td><td>Define/explain ${d.topic}, give examples, answer questions correctly</td><td>${c.def} ${c.points.join(" ")}</td><td>Explanation, demonstration, discussion, question and answer, pair/group work</td><td>${lessonMaterials(subject)}</td><td>Oral questions, class exercise, homework, end of topic test</td><td>${lessonReference(cls,subject)}</td><td></td></tr>`;
  }).join("");
- return `<div class="lessonCard">
- <h2 class="lessonTitle">SCHEME OF WORK</h2>
- <h3 style="text-align:center">${cls} - ${subject} - ${term}</h3>
+ return `<div class="lessonCard"><h2 class="lessonTitle">SCHEME OF WORK</h2><h3 style="text-align:center">${cls} - ${subject} - ${term}</h3>
  <p><b>Book:</b> ${mkBookName(cls,subject)} &nbsp; <b>Teacher:</b> ${currentRole=="staff"?currentStaff.name:"________________________"} &nbsp; <b>Year:</b> ${settings.academicYear}</p>
- <div class="scroll"><table>
- <thead><tr><th>Week</th><th>Topic</th><th>Sub-topic</th><th>Competences</th><th>Content</th><th>Methods</th><th>Materials</th><th>Assessment</th><th>Reference</th><th>Remarks</th></tr></thead>
- <tbody>${rows}</tbody></table></div>
- </div>`;
+ <div class="scroll"><table><thead><tr><th>Week</th><th>Topic</th><th>Sub-topic</th><th>Competences</th><th>Content</th><th>Methods</th><th>Materials</th><th>Assessment</th><th>Reference</th><th>Remarks</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
 }
 function currentLessonHTML(){
  let cls=lessonClass.value,subject=lessonSubject.value,term=lessonTerm.value||"Term 1";
@@ -893,10 +1006,10 @@ function deleteParent(){if(editId.parent)deleteById("parents",editId.parent);cle
 function previewParent(){previewHTML(parentDetail({...parentObj(),id:editId.parent||0}))}
 function printParent(){printHTML(parentDetail({...parentObj(),id:editId.parent||0}))}
 function toggleClassTeacher(){classTeacherBox.style.display=stIsClassTeacher.value=="Yes"?"block":"none"}
-function staffObj(){return{name:(stFirst.value+" "+stSecond.value).trim(),phone:stPhone.value,qualification:stQualification.value=="Other"?stQualificationOther.value:stQualification.value,designation:stDesignation.value,isClassTeacher:stIsClassTeacher.value,classTeacherClass:stIsClassTeacher.value=="Yes"?stClassTeacherClass.value:"",nextOfKin:stNextOfKin.value,nextOfKinPhone:stNextOfKinPhone.value,nextOfKinRelation:stNextOfKinRelation.value,classesTaught:selectedValues("stClassesTaught"),subjectsTaught:selectedValues("stSubjectsTaught"),salary:+stSalary.value||0,advance:+stAdvance.value||0,photo:photoData.staff}}
+function staffObj(){return{name:(stFirst.value+" "+stSecond.value).trim(),phone:stPhone.value,qualification:stQualification.value=="Other"?stQualificationOther.value:stQualification.value,designation:stDesignation.value,isClassTeacher:stIsClassTeacher.value,classTeacherClass:stIsClassTeacher.value=="Yes"?stClassTeacherClass.value:"",nextOfKin:stNextOfKin.value,nextOfKinPhone:stNextOfKinPhone.value,nextOfKinRelation:stNextOfKinRelation.value,classesTaught:selectedValues("stClassesTaught"),subjectsTaught:selectedValues("stSubjectsTaught"),salary:+stSalary.value||0,advance:+stAdvance.value||0,status:stStatus.value||"Active",photo:photoData.staff}}
 function saveStaff(){if(!stFirst.value)return alert("Enter name");let o=staffObj();o.id=Date.now();db.staff.push(o);save();render();clearSection("staffSec");editId.staff=null}
-function searchStaff(){clearedForms.delete("staffSec");let l=searchList(db.staff,stSearch.value);fillFound("stFound",l,x=>x.name+" "+x.phone);if(l[0])fillStaff()}
-function fillStaff(){clearedForms.delete("staffSec");let x=db.staff.find(v=>String(v.id)==String(stFound.value));if(!x)return;editId.staff=x.id;photoData.staff=x.photo||"";stPhotoPreview.src=x.photo||"";stPhotoPreview.style.display=x.photo?"block":"none";stFirst.value=x.name.split(" ")[0];stSecond.value=x.name.split(" ").slice(1).join(" ");stPhone.value=x.phone||"";stQualification.value=x.qualification||"";stDesignation.value=x.designation||"";stIsClassTeacher.value=x.isClassTeacher||"No";toggleClassTeacher();stClassTeacherClass.value=x.classTeacherClass||"";stNextOfKin.value=x.nextOfKin||"";stNextOfKinPhone.value=x.nextOfKinPhone||"";stNextOfKinRelation.value=x.nextOfKinRelation||"";setSelectedValues("stClassesTaught",x.classesTaught);refreshStaffSubjects();setSelectedValues("stSubjectsTaught",x.subjectsTaught);stSalary.value=x.salary||"";stAdvance.value=x.advance||""}
+function searchStaff(){clearedForms.delete("staffSec");let l=searchList(db.staff,stSearch.value);fillFound("stFound",l,x=>x.name+(isLeftStaff(x)?" (LEFT)":"")+" "+x.phone);if(l[0])fillStaff()}
+function fillStaff(){clearedForms.delete("staffSec");let x=db.staff.find(v=>String(v.id)==String(stFound.value));if(!x)return;editId.staff=x.id;photoData.staff=x.photo||"";stPhotoPreview.src=x.photo||"";stPhotoPreview.style.display=x.photo?"block":"none";stFirst.value=x.name.split(" ")[0];stSecond.value=x.name.split(" ").slice(1).join(" ");stPhone.value=x.phone||"";stQualification.value=x.qualification||"";stDesignation.value=x.designation||"";stIsClassTeacher.value=x.isClassTeacher||"No";toggleClassTeacher();stClassTeacherClass.value=x.classTeacherClass||"";stNextOfKin.value=x.nextOfKin||"";stNextOfKinPhone.value=x.nextOfKinPhone||"";stNextOfKinRelation.value=x.nextOfKinRelation||"";setSelectedValues("stClassesTaught",x.classesTaught);refreshStaffSubjects();setSelectedValues("stSubjectsTaught",x.subjectsTaught);stSalary.value=x.salary||"";stAdvance.value=x.advance||"";stStatus.value=x.status||"Active"}
 function updateStaff(){let i=db.staff.findIndex(x=>String(x.id)==String(editId.staff));if(i<0)return alert("Search/Edit first");db.staff[i]={...db.staff[i],...staffObj()};save();render();clearSection("staffSec");editId.staff=null}
 function deleteStaff(){if(editId.staff)deleteById("staff",editId.staff);clearSection("staffSec")}
 function previewStaff(){previewHTML(staffDetail(staffObj()))}
@@ -907,19 +1020,19 @@ function searchActivity(){let l=searchList(db.activityPlans,actSearch.value);fil
 function fillActivity(){clearedForms.delete("activitySec");let x=db.activityPlans.find(v=>String(v.id)==String(actFound.value));if(x){editId.activity=x.id;actTitle.value=x.title;actPlan.value=x.plan}}
 function updateActivity(){let i=db.activityPlans.findIndex(x=>String(x.id)==String(editId.activity));if(i>=0)db.activityPlans[i].plan=actPlan.value;save();render();clearSection("activitySec")}
 function deleteActivity(){if(editId.activity)deleteById("activityPlans",editId.activity);clearSection("activitySec")}
-function saveSalary(){let x=staffById(salStaff.value);x.advance=(+x.advance||0)+ +salAmount.value;db.salaryPayments.push({id:Date.now(),staffId:x.id,staffName:x.name,amount:+salAmount.value,date:salDate.value,method:salMethod.value,paidBy:salPaidBy.value});save();render();clearSection("salaryPaySec")}
+function saveSalary(){let x=staffById(salStaff.value);let date=salDate.value||today();x.advance=(+x.advance||0)+ +salAmount.value;db.salaryPayments.push({id:Date.now(),staffId:x.id,staffName:x.name,amount:+salAmount.value,date,term:termFromDate(date),year:date.slice(0,4),method:salMethod.value,paidBy:salPaidBy.value});save();render();clearSection("salaryPaySec")}
 function searchSalary(){let l=searchList(db.salaryPayments,salSearch.value);fillFound("salFound",l,x=>x.staffName);if(l[0])fillSalary()}
-function fillSalary(){clearedForms.delete("salaryPaySec");let x=db.salaryPayments.find(v=>String(v.id)==String(salFound.value));if(x){editId.salary=x.id;salStaff.value=x.staffId;salAmount.value=x.amount}}
-function updateSalary(){let i=db.salaryPayments.findIndex(x=>String(x.id)==String(editId.salary));if(i>=0)db.salaryPayments[i].amount=+salAmount.value;save();render();clearSection("salaryPaySec")}
+function fillSalary(){clearedForms.delete("salaryPaySec");let x=db.salaryPayments.find(v=>String(v.id)==String(salFound.value));if(x){editId.salary=x.id;salStaff.value=x.staffId;salAmount.value=x.amount;salDate.value=x.date||"";salMethod.value=x.method||"Cash";salPaidBy.value=x.paidBy||""}}
+function updateSalary(){let i=db.salaryPayments.findIndex(x=>String(x.id)==String(editId.salary));if(i>=0){let date=salDate.value||db.salaryPayments[i].date;db.salaryPayments[i]={...db.salaryPayments[i],amount:+salAmount.value,date,term:termFromDate(date),year:String(date).slice(0,4),method:salMethod.value,paidBy:salPaidBy.value}}save();render();clearSection("salaryPaySec")}
 function deleteSalary(){if(editId.salary)deleteById("salaryPayments",editId.salary);clearSection("salaryPaySec")}
 function receiptHTML(x){
  if(!x)return "";
- let s=studentById(x.studentId),p=parentOf(s);
+ let s=studentById(x.studentId),p=parentOf(s),sc=school();
  let billed=db.billing.filter(b=>String(b.studentId)==String(s.id)).reduce((a,b)=>a+ +b.amount,0);
  let paid=db.payments.filter(v=>String(v.studentId)==String(s.id)).reduce((a,b)=>a+ +b.amount,0);
  let balance=s.bursaryType=="Full Bursary"?0:billed-paid;
  return `<div class="receiptCard">${logoData?`<img class="watermark" src="${logoData}">`:""}
- <div class="receiptHead">${logoData?`<img src="${logoData}">`:""}<h2>RAJ NURSERY AND PRIMARY SCHOOL</h2><div class="receiptMotto">Rise And Justify</div><b>P.O. BOX 1958, ARUA CITY<br>TEL: 0774 731750, 0786 157433, 0774 133910, 0774 802930<br>Email: rajnurandprischool@gmail.com</b></div>
+ <div class="receiptHead">${logoData?`<img src="${logoData}">`:""}<h2>${esc(sc.name)}</h2><div class="receiptMotto">${esc(sc.motto)}</div><b>${esc(sc.address)}<br>TEL: ${esc(sc.tel)}<br>Email: ${esc(sc.email)}</b></div>
  <div class="receiptTitle">🧾 SCHOOL FEES RECEIPT</div>
  <table><tr><td rowspan="4" style="width:105px;text-align:center;background:#fff8cc">${photoHTML(s.photo)}</td><th>Pupil</th><td><b>${x.studentName||s.name||""}</b></td><th>Class</th><td><b>${s.cls||x.cls||""}</b></td></tr>
  <tr><th>Parent</th><td>${p.name||""}</td><th>Phone</th><td>${p.contact||""}</td></tr>
@@ -990,7 +1103,7 @@ function schoolFinancialStatementHTML(){
  <h3>Fees Collected Details</h3><table><thead><tr><th>Date</th><th>Pupil</th><th>Class</th><th>Method</th><th>Received By</th><th>Amount</th></tr></thead><tbody>${fees.length?fees.map(x=>`<tr><td>${x.date||""}</td><td>${x.studentName||""}</td><td>${x.cls||studentById(x.studentId).cls||""}</td><td>${x.method||""}</td><td>${x.receivedBy||""}</td><td>${money(x.amount)}</td></tr>`).join(""):`<tr><td colspan="6">No fees in this period</td></tr>`}</tbody></table>
  <h3>Other Income Details</h3><table><thead><tr><th>Date</th><th>Category</th><th>Amount</th></tr></thead><tbody>${incomes.length?incomes.map(x=>`<tr><td>${x.date||""}</td><td>${x.category||""}</td><td>${money(x.amount)}</td></tr>`).join(""):`<tr><td colspan="3">No other income</td></tr>`}</tbody></table>
  <h3>Expenses Details</h3><table><thead><tr><th>Date</th><th>Expense</th><th>Amount</th></tr></thead><tbody>${expenses.length?expenses.map(x=>`<tr><td>${x.date||""}</td><td>${x.category||""}</td><td>${money(x.amount)}</td></tr>`).join(""):`<tr><td colspan="3">No expenses</td></tr>`}</tbody></table>
- <h3>Salary Payments Details</h3><table><thead><tr><th>Date</th><th>Staff</th><th>Method</th><th>Paid By</th><th>Amount</th></tr></thead><tbody>${salaries.length?salaries.map(x=>`<tr><td>${x.date||""}</td><td>${x.staffName||""}</td><td>${x.method||""}</td><td>${x.paidBy||""}</td><td>${money(x.amount)}</td></tr>`).join(""):`<tr><td colspan="5">No salary payments</td></tr>`}</tbody></table>
+ <h3>Salary Payments Details</h3><table><thead><tr><th>Date</th><th>Staff</th><th>Status</th><th>Method</th><th>Paid By</th><th>Amount</th></tr></thead><tbody>${salaries.length?salaries.map(x=>{let st=staffById(x.staffId);return `<tr class="${isLeftStaff(st)?"rowLeft":""}"><td>${x.date||""}</td><td>${x.staffName||""} ${isLeftStaff(st)?"(LEFT)":""}</td><td>${staffStatusText(st)}</td><td>${x.method||""}</td><td>${x.paidBy||""}</td><td>${money(x.amount)}</td></tr>`}).join(""):`<tr><td colspan="6">No salary payments</td></tr>`}</tbody></table>
  <p><b>Prepared By:</b> __________________ &nbsp;&nbsp; <b>Signature:</b> __________________ &nbsp;&nbsp; <b>Stamp:</b> __________________</p></div>`;
 }
 function previewSchoolFinancialStatement(){fsView.innerHTML=schoolFinancialStatementHTML()}
@@ -1049,8 +1162,8 @@ function divisionOf(t){t=+t||0;if(t>=1&&t<=12)return "1";if(t>=13&&t<=24)return 
 function initialOf(score){let r=settings.extra.initials;score=+score||0;if(score<=r.fair)return "Fair";if(score<=r.qgood)return "Q. Good";if(score<=r.fgood)return "F. Good";if(score<=r.good)return "Good";return "V. Good"}
 function headRemark(total,cls){let r=sectionOfClass(cls)=="Upper Primary"?settings.extra.headUpper:settings.extra.headLower;if(total<=r.below)return "Below Average";if(total<=r.fgood)return "F. Good Result, Improve On Your Weak Subjects";if(total<=r.good)return "Good Result, Don't Relax";return "V. Good Result"}
 function classRemark(total,cls){if(settings.extra.reportType=="Mid Term")return "Improve On Your Weak Subjects";let min=sectionOfClass(cls)=="Upper Primary"?settings.extra.promoteUpper:settings.extra.promoteLower;return total>=min?"Promoted To The Next Class":"Advised To Repeat"}
-function classTeacherOf(cls){return db.staff.find(x=>x.classTeacherClass==cls)||{}}
-function headTeacher(){return db.staff.find(x=>String(x.designation||"").toUpperCase()=="HEAD TEACHER")||{}}
+function classTeacherOf(cls){return db.staff.find(x=>x.classTeacherClass==cls&&!isLeftStaff(x))||db.staff.find(x=>x.classTeacherClass==cls)||{}}
+function headTeacher(){return db.staff.find(x=>String(x.designation||"").toUpperCase()=="HEAD TEACHER"&&!isLeftStaff(x))||db.staff.find(x=>String(x.designation||"").toUpperCase()=="HEAD TEACHER")||{}}
 function marksOf(studentId,cls,term,year){return db.marks.find(m=>String(m.studentId)==String(studentId)&&m.cls==cls&&m.term==term&&String(m.year)==String(year))||{scores:{}}}
 function classPupils(cls){return db.students.filter(s=>s.cls==cls&&s.status!="Left")}
 function editMarkRow(studentId){let tr=document.querySelector(`#marksForm tr[data-student="${studentId}"]`);if(!tr)return;tr.scrollIntoView({behavior:"smooth",block:"center"});tr.style.outline="4px solid #ffd400";setTimeout(()=>tr.style.outline="",2000);let f=tr.querySelector(".markInput");if(f){f.focus();f.select()}}
@@ -1147,11 +1260,26 @@ function singleReportCardHTML(p,m){
 function reportCardsHTML(){if(currentRole=="bursar")return "Bursar cannot access Report Cards";return collectMarks().sort((a,b)=>a.position-b.position).map(m=>singleReportCardHTML(studentById(m.studentId),m)).join("")}
 function previewReportCards(){if(currentRole=="bursar")return alert("Bursar cannot access Report Cards");previewHTML(reportCardsHTML(),true)}
 function printReportCards(){if(currentRole=="bursar")return alert("Bursar cannot access Report Cards");printHTML(reportCardsHTML(),true)}
+/* BILLING: PREVIOUS BALANCE + NEW BILLING = SCHOOL FEES TO BE PAID
+   amount saved = newBilling only, so previous balance is NOT double-counted in total billing/balance.
+   totalToPay = prevBalance + newBilling is shown to parent/pupil. */
+function calcBillingTotal(){
+ let prev=+billPrevBalance.value||0,newBill=+billAmount.value||0,total=prev+newBill;
+ billTotalToPay.value=total;
+ billCalcInfo.innerHTML=`Previous Fee Balance ${money(prev)} + New Billing ${money(newBill)} = School Fees To Be Paid <b>${money(total)}</b>`;
+ return{prev,newBill,total};
+}
+function billingObj(){
+ let s=studentById(billStudent.value),c=calcBillingTotal();
+ return{studentId:s.id,studentName:s.name,prevBalance:c.prev,newBilling:c.newBill,totalToPay:c.total,amount:c.newBill,term:billTerm.value,year:billYear.value};
+}
 function showBillingPupilInfo(){
  let s=studentById(billStudent.value);
  if(!s.name){billPupilInfo.innerHTML="";return}
  let f=pupilFeeInfo(s);
- billPupilInfo.innerHTML=`${photoHTML(s.photo)} <b>${s.name}</b> - ${s.cls}<br>Parent: ${parentName(s.parentId)} ${parentPhoneOfStudent(s)}<br>Billing: <b>${money(f.billed)}</b> | Paid: <b>${money(f.paid)}</b> | Balance: <b>${money(f.balance)}</b>`;
+ billPupilInfo.innerHTML=`${photoHTML(s.photo)} <b>${s.name}</b> - ${s.cls}<br>Parent: ${parentName(s.parentId)} ${parentPhoneOfStudent(s)}<br>Previous Billing: <b>${money(f.billed)}</b> | Paid: <b>${money(f.paid)}</b> | Previous Fee Balance: <b style="color:#c00">${money(Math.max(0,f.balance))}</b>`;
+ if(!editId.billing&&billPrevBalance.value==="")billPrevBalance.value=Math.max(0,f.balance);
+ calcBillingTotal();
 }
 function searchBilling(){
  clearedForms.delete("paymentSec");
@@ -1163,28 +1291,39 @@ function searchBilling(){
 function fillBilling(){
  clearedForms.delete("paymentSec");
  let pupil=db.students.find(s=>String(s.id)==String(billFound.value)),bill=db.billing.find(v=>String(v.id)==String(billFound.value));
- if(bill&&!pupil){editId.billing=bill.id;billStudent.value=bill.studentId;billTerm.value=bill.term||db.terms[0];billYear.value=bill.year||settings.academicYear;billAmount.value=bill.amount;showBillingPupilInfo();return}
+ if(bill&&!pupil){
+  editId.billing=bill.id;billStudent.value=bill.studentId;billTerm.value=bill.term||db.terms[0];billYear.value=bill.year||settings.academicYear;
+  billPrevBalance.value=bill.prevBalance||0;billAmount.value=bill.newBilling??bill.amount??"";calcBillingTotal();showBillingPupilInfo();
+  billPrevBalance.value=bill.prevBalance||0;billAmount.value=bill.newBilling??bill.amount??"";calcBillingTotal();return;
+ }
  if(!pupil)return;
  billStudent.value=pupil.id;
  let existing=[...db.billing].reverse().find(b=>String(b.studentId)==String(pupil.id));
- if(existing){editId.billing=existing.id;billTerm.value=existing.term||db.terms[0];billYear.value=existing.year||settings.academicYear;billAmount.value=existing.amount}
- else{editId.billing=null;billAmount.value=""}
+ if(existing){
+  editId.billing=existing.id;billTerm.value=existing.term||db.terms[0];billYear.value=existing.year||settings.academicYear;
+  billPrevBalance.value=existing.prevBalance||0;billAmount.value=existing.newBilling??existing.amount??"";
+ }else{
+  editId.billing=null;billAmount.value="";billPrevBalance.value=Math.max(0,pupilFeeInfo(pupil).balance);
+ }
  showBillingPupilInfo();
+ if(existing){billPrevBalance.value=existing.prevBalance||0;billAmount.value=existing.newBilling??existing.amount??"";calcBillingTotal()}
 }
 function saveBilling(){
  let s=studentById(billStudent.value);
  if(!s.name)return alert("Search and select pupil first");
- if(!billAmount.value)return alert("Enter billing amount");
- db.billing.push({id:Date.now(),studentId:s.id,studentName:s.name,amount:+billAmount.value,term:billTerm.value,year:billYear.value});
+ if(billAmount.value===""&&billPrevBalance.value==="")return alert("Enter Previous Fee Balance and/or New Billing");
+ db.billing.push({id:Date.now(),...billingObj()});
  save();render();clearSection("paymentSec");
 }
 function updateBilling(){
- let s=studentById(billStudent.value),i=db.billing.findIndex(x=>String(x.id)==String(editId.billing));
+ let i=db.billing.findIndex(x=>String(x.id)==String(editId.billing));
  if(i<0)return saveBilling();
- db.billing[i]={...db.billing[i],studentId:s.id,studentName:s.name,amount:+billAmount.value,term:billTerm.value,year:billYear.value};
+ db.billing[i]={...db.billing[i],...billingObj()};
  save();render();clearSection("paymentSec");
 }
 function deleteBilling(){if(editId.billing)deleteById("billing",editId.billing);clearSection("paymentSec")}
+function previewBilling(){previewHTML(billingDetail(billingObj()))}
+function printBilling(){printHTML(billingDetail(billingObj()))}
 function saveTransaction(){db.transactions.push({id:Date.now(),type:trType.value,category:trCategory.value,amount:+trAmount.value,date:trDate.value});save();render();clearSection("expenseSec")}
 function searchTransaction(){let l=searchList(db.transactions,trSearch.value);fillFound("trFound",l,x=>x.category);if(l[0])fillTransaction()}
 function fillTransaction(){clearedForms.delete("expenseSec");let x=db.transactions.find(v=>String(v.id)==String(trFound.value));if(x){editId.transaction=x.id;trType.value=x.type;trCategory.value=x.category;trAmount.value=x.amount}}
@@ -1200,9 +1339,10 @@ function reportHTML(){
  if(currentRole=="bursar"&&t=="Exams")return "Bursar cannot access Exams / Progress Sheet / Report Cards";
  let q=reportSearch.value.toLowerCase(),f=a=>a.filter(x=>JSON.stringify(x).toLowerCase().includes(q));
  if(t=="Students")return `<table>${f(db.students).map(s=>{let fin=pupilFeeInfo(s);return `<tr class="${pupilRowClass(s)}"><td>${photoHTML(s.photo)}</td><td>${s.name}</td><td>${s.cls}</td><td>${parentPhoneOfStudent(s)}</td><td>${siblingsOf(s)}</td><td>${pupilStatusText(s)}</td><td>${money(fin.billed)}</td><td>${money(fin.paid)}</td><td>${money(fin.balance)}</td></tr>`}).join("")}</table>`;
- if(t=="Staff"||t=="Teachers")return `<table>${f(db.staff).map(x=>`<tr><td>${photoHTML(x.photo)}</td><td>${x.name}</td><td>${x.phone||""}</td><td>${x.qualification||""}</td><td>${x.designation||""}</td><td>${money(x.salary)}</td><td>${money(x.advance)}</td><td>${money((x.salary||0)-(x.advance||0))}</td></tr>`).join("")}</table>`;
+ if(t=="Staff"||t=="Teachers")return allStaffDetailsHTML();
  if(t=="Parents")return `<table>${f(db.parents).map(x=>`<tr><td>${photoHTML(x.photo)}</td><td>${x.name}</td><td>${x.contact}</td><td>${x.email||""}</td></tr>`).join("")}</table>`;
  if(t=="Exams")return progressSheetHTML();
+ if(t=="Salary")return staffFinancialStatementHTML();
  return `<h3>${t}</h3><pre>${esc(JSON.stringify(f(db[t.toLowerCase()]||[]),null,2))}</pre>`;
 }
 function previewReport(){reportView.innerHTML=reportHTML();previewHTML(reportHTML())}
@@ -1227,32 +1367,65 @@ function readExtraSettings(){
  headLower:{below:+headLowerBelow.value,fgood:+headLowerFGood.value,good:+headLowerGood.value},
  promoteUpper:+promoteUpper.value,promoteLower:+promoteLower.value,feeReminder:feeReminderText.value};
 }
+/* CREATOR ONLY: SCHOOL DETAILS - NOT EVEN ADMIN */
+function loadCreatorSchool(){
+ let s=school();
+ creatorSchoolName.value=s.name;creatorSchoolMotto.value=s.motto;creatorSchoolAddress.value=s.address;
+ creatorSchoolTel.value=s.tel;creatorSchoolEmail.value=s.email;creatorNewPass.value="";
+ creatorSchoolBox.style.display=creatorUnlocked?"block":"none";
+}
+function unlockCreator(){
+ if(creatorPassInput.value===school().creatorPass){
+  creatorUnlocked=true;clearedForms.delete("settingsSec");loadCreatorSchool();
+  creatorMsg.innerText="✅ Creator unlocked. You can now change school details.";
+ }else{
+  creatorUnlocked=false;creatorSchoolBox.style.display="none";
+  creatorMsg.innerText="❌ Wrong Creator Password. School details are locked, even for Admin.";
+ }
+ creatorPassInput.value="";
+}
+function lockCreator(){creatorUnlocked=false;creatorSchoolBox.style.display="none";creatorMsg.innerText="🔒 School details locked."}
+function saveSchoolDetails(){
+ if(!creatorUnlocked)return alert("Locked. Only Software Creator can change school details, not even Admin.");
+ if(!creatorSchoolName.value.trim())return alert("Enter School Name");
+ settings.school={...school(),name:creatorSchoolName.value.trim(),motto:creatorSchoolMotto.value.trim(),address:creatorSchoolAddress.value.trim(),tel:creatorSchoolTel.value.trim(),email:creatorSchoolEmail.value.trim()};
+ if(creatorNewPass.value)settings.school.creatorPass=creatorNewPass.value;
+ localStorage.setItem("rajSettings",JSON.stringify(settings));
+ applySchoolDetails();saveCloud();loadCreatorSchool();
+ creatorMsg.innerText="✅ School details saved by Creator.";
+}
 function loadAggregateSettings(){let r=settings.aggregateRanges||{};aggD1.value=r.D1??90;aggD2.value=r.D2??80;aggC3.value=r.C3??70;aggC4.value=r.C4??60;aggC5.value=r.C5??55;aggC6.value=r.C6??50;aggP7.value=r.P7??45;aggP8.value=r.P8??40}
 function loadSettings(){
  if(currentRole=="bursar")return alert("Bursar cannot access Settings");
  clearedForms.delete("settingsSec");
- if(currentRole!="staff"){setAdminUser.value=settings.adminUser;loadAggregateSettings();loadExtraSettings()}
+ if(currentRole!="staff"){setAdminUser.value=settings.adminUser;loadAggregateSettings();loadExtraSettings();loadCreatorSchool()}
  applyRoleMenu();
 }
 function searchSettings(){
  if(currentRole=="staff"||currentRole=="bursar")return;
  loadSettings();setAdminPass.value=settings.adminPass;setTeacherPass.value=settings.teacherPass;setParentPass.value=settings.parentPass;
- loadAggregateSettings();loadExtraSettings();
+ loadAggregateSettings();loadExtraSettings();loadCreatorSchool();
 }
 function saveSettings(){
  if(currentRole=="staff"||currentRole=="bursar"){clearSection("settingsSec");return}
+ /* Admin Save does NOT change school details. Only saveSchoolDetails() by Creator does. */
+ let keepSchool=settings.school;
  readExtraSettings();settings.adminUser=setAdminUser.value;
  if(setAdminPass.value)settings.adminPass=setAdminPass.value;
  if(setTeacherPass.value)settings.teacherPass=setTeacherPass.value;
  if(setParentPass.value)settings.parentPass=setParentPass.value;
  settings.aggregateRanges={D1:+aggD1.value,D2:+aggD2.value,C3:+aggC3.value,C4:+aggC4.value,C5:+aggC5.value,C6:+aggC6.value,P7:+aggP7.value,P8:+aggP8.value};
- localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();clearSection("settingsSec");
+ settings.school=keepSchool;
+ localStorage.setItem("rajSettings",JSON.stringify(settings));saveCloud();applySchoolDetails();clearSection("settingsSec");
 }
-function loadLogo(i){let r=new FileReader();r.onload=e=>{logoData=e.target.result;localStorage.setItem("rajLogo",logoData);applyLogo();saveCloud()};r.readAsDataURL(i.files[0])}
+function loadLogo(i){
+ if(!creatorUnlocked)return alert("Logo is school detail. Unlock Creator Settings first. Not even Admin can change it.");
+ let r=new FileReader();r.onload=e=>{logoData=e.target.result;localStorage.setItem("rajLogo",logoData);applyLogo();saveCloud()};r.readAsDataURL(i.files[0]);
+}
 function applyLogo(){["mainLogo","loginLogo","sideLogo"].forEach(id=>{$(id).src=logoData;$(id).style.display=logoData?"inline-block":"none"})}
-const GUIDE={u:"Username/Phone: enter",p:"Password: enter",globalYear:"Academic Year: select",sSearch:"Search Student: type",sFound:"Found Student: select",sPhoto:"Student Photo: insert",sFirst:"First Name: enter",sSecond:"Second Name: enter",sClass:"Class: select",sParentSearch:"Search Parent: type",sParentFound:"Found Parent: select",sParent:"Select Parent: select",sSiblings:"Siblings: auto",sSiblingsManual:"Other Siblings: write",sResidence:"Residence: enter",sBursaryType:"Bursary Type: select",sStatus:"Pupil Status: select",sTerm:"Term: select",sYear:"Year: select",paSearch:"Search Parent: type",paFound:"Found Parent: select",paPhoto:"Parent Photo: insert",paName:"Parent Name: enter",paContact:"Parent Phone: enter",paEmail:"Parent Email: enter",paResidence:"Residence: enter",stSearch:"Search Staff: type",stFound:"Found Staff: select",stPhoto:"Staff Photo: insert",stFirst:"First Name: enter",stSecond:"Second Name: enter",stPhone:"Staff Phone: enter",stQualification:"Qualification: select",stQualificationOther:"Other Qualification: write",stDesignation:"Designation: select",stIsClassTeacher:"Is Class Teacher: Yes/No",stClassTeacherClass:"Class: select",stNextOfKin:"Next of Kin: enter",stNextOfKinPhone:"Next of Kin Phone: enter",stNextOfKinRelation:"Relation: enter",stClassesTaught:"Classes Taught: select many",stSubjectsTaught:"Subjects Taught: select many",stSalary:"Full Salary: enter",stAdvance:"Advance Taken: enter",lessonClass:"Class: select",lessonSubject:"Subject: select",lessonTerm:"Term: select",lessonType:"Type: select",lessonWeek:"Week: select",actSearch:"Search: type",actFound:"Found: select",actTitle:"Title: enter",actTerm:"Term: select",actYear:"Year: select",actPlan:"Plan: write",actViewTerm:"View Term: select",actViewYear:"View Year: select",salSearch:"Search: type",salFound:"Found: select",salStaff:"Staff: select",salAmount:"Amount: enter",salDate:"Date: select",salMethod:"Method: select",salPaidBy:"Paid By: enter",qSearch:"Search: type",qFound:"Found: select",qStudent:"Pupil: select",qTerm:"Term: select",qYear:"Year: select",qAmount:"Amount: enter",qDate:"Date: select",qMethod:"Method: select",qReceivedBy:"Received By: enter",expSearch:"Search: type",expFound:"Found: select",expName:"Expense: enter",expAmount:"Amount: enter",expDesc:"Description: write",expDate:"Date: select",expPerson:"Person: select",expPersonName:"Spent By: enter",expTerm:"Term: select",expYear:"Year: select",attSearch:"Search: type",attFound:"Found: select",attClass:"Class: select",attDate:"Date: select",attTerm:"Term: select",attYear:"Year: select",desSearch:"Search: type",desFound:"Found: select",desName:"Designation: enter",clSearch:"Search: type",clFound:"Found: select",clName:"Class: enter",clSection:"Section: select",markClass:"Search Class: select",markTerm:"Term: select",markYear:"Year: select",billSearch:"Search Pupil: type name/class/phone",billFound:"Found Pupil: select",billStudent:"Pupil: select",billTerm:"Term: select",billYear:"Year: select",billAmount:"Amount: enter",trSearch:"Search: type",trFound:"Found: select",trType:"Type: select",trCategory:"Category: enter",trAmount:"Amount: enter",trTerm:"Term: select",trYear:"Year: select",trDate:"Date: select",msgSearch:"Search: type",msgFound:"Found: select",msgText:"Message: write",frStudent:"Pupil: select",fsPeriod:"Period: select",fsDate:"Date: select",crClass:"Class: select",reportSearch:"Search: type",reportType:"Report: select",setSearch:"Search: press",setAdminUser:"Admin Username: enter",setAdminPass:"Admin Password: enter",setTeacherPass:"Staff Password: enter",setParentPass:"Parent Password: enter",logoFile:"Logo: upload"};
+const GUIDE={u:"Username/Phone: enter",p:"Password: enter",globalYear:"Academic Year: select",sSearch:"Search Student: type",sFound:"Found Student: select",sPhoto:"Student Photo: insert",sFirst:"First Name: enter",sSecond:"Second Name: enter",sClass:"Class: select",sParentSearch:"Search Parent: type",sParentFound:"Found Parent: select",sParent:"Select Parent: select",sSiblings:"Siblings: auto",sSiblingsManual:"Other Siblings: write",sResidence:"Residence: enter",sBursaryType:"Bursary Type: select",sStatus:"Pupil Status: select",sTerm:"Term: select",sYear:"Year: select",paSearch:"Search Parent: type",paFound:"Found Parent: select",paPhoto:"Parent Photo: insert",paName:"Parent Name: enter",paContact:"Parent Phone: enter",paEmail:"Parent Email: enter",paResidence:"Residence: enter",stSearch:"Search Staff: type",stFound:"Found Staff: select",stPhoto:"Staff Photo: insert",stFirst:"First Name: enter",stSecond:"Second Name: enter",stPhone:"Staff Phone: enter",stQualification:"Qualification: select",stQualificationOther:"Other Qualification: write",stDesignation:"Designation: select",stIsClassTeacher:"Is Class Teacher: Yes/No",stClassTeacherClass:"Class: select",stNextOfKin:"Next of Kin: enter",stNextOfKinPhone:"Next of Kin Phone: enter",stNextOfKinRelation:"Relation: enter",stClassesTaught:"Classes Taught: select many",stSubjectsTaught:"Subjects Taught: select many",stSalary:"Full Salary: enter",stAdvance:"Advance Taken: enter",stStatus:"Staff Status: select Active/Left",ssPeriod:"Period: select Month/Term/Year/All Years",ssMonth:"Month: select",ssTerm:"Term: select",ssYear:"Year: select",lessonClass:"Class: select",lessonSubject:"Subject: select",lessonTerm:"Term: select",lessonType:"Type: select",lessonWeek:"Week: select",actSearch:"Search: type",actFound:"Found: select",actTitle:"Title: enter",actTerm:"Term: select",actYear:"Year: select",actPlan:"Plan: write",actViewTerm:"View Term: select",actViewYear:"View Year: select",salSearch:"Search: type",salFound:"Found: select",salStaff:"Staff: select",salAmount:"Amount: enter",salDate:"Date: select",salMethod:"Method: select",salPaidBy:"Paid By: enter",qSearch:"Search: type",qFound:"Found: select",qStudent:"Pupil: select",qTerm:"Term: select",qYear:"Year: select",qAmount:"Amount: enter",qDate:"Date: select",qMethod:"Method: select",qReceivedBy:"Received By: enter",expSearch:"Search: type",expFound:"Found: select",expName:"Expense: enter",expAmount:"Amount: enter",expDesc:"Description: write",expDate:"Date: select",expPerson:"Person: select",expPersonName:"Spent By: enter",expTerm:"Term: select",expYear:"Year: select",attSearch:"Search: type",attFound:"Found: select",attClass:"Class: select",attDate:"Date: select",attTerm:"Term: select",attYear:"Year: select",desSearch:"Search: type",desFound:"Found: select",desName:"Designation: enter",clSearch:"Search: type",clFound:"Found: select",clName:"Class: enter",clSection:"Section: select",markClass:"Search Class: select",markTerm:"Term: select",markYear:"Year: select",billSearch:"Search Pupil: type name/class/phone",billFound:"Found Pupil: select",billStudent:"Pupil: select",billTerm:"Term: select",billYear:"Year: select",billPrevBalance:"Previous Fee Balance: enter",billAmount:"New Billing: enter",billTotalToPay:"School Fees To Be Paid: auto",trSearch:"Search: type",trFound:"Found: select",trType:"Type: select",trCategory:"Category: enter",trAmount:"Amount: enter",trTerm:"Term: select",trYear:"Year: select",trDate:"Date: select",msgSearch:"Search: type",msgFound:"Found: select",msgText:"Message: write",frStudent:"Pupil: select",fsPeriod:"Period: select",fsDate:"Date: select",crClass:"Class: select",reportSearch:"Search: type",reportType:"Report: select",setSearch:"Search: press",setAdminUser:"Admin Username: enter",setAdminPass:"Admin Password: enter",setTeacherPass:"Staff Password: enter",setParentPass:"Parent Password: enter",logoFile:"Logo: Creator only upload",creatorPassInput:"Creator Password: enter",creatorSchoolName:"School Name: Creator only",creatorSchoolMotto:"School Motto: Creator only",creatorSchoolAddress:"School Address: Creator only",creatorSchoolTel:"School Telephone: Creator only",creatorSchoolEmail:"School Email: Creator only",creatorNewPass:"New Creator Password: leave blank to keep"};
 Object.keys(GUIDE).forEach(id=>{let e=$(id);if(!e)return;e.setAttribute("autocomplete","off");let l=document.createElement("div");l.className="guideLabel";l.innerHTML="<b>"+GUIDE[id].split(":")[0]+":</b>";let target=e.parentNode.classList.contains("searchRow")?e.parentNode:e;target.parentNode.insertBefore(l,target);if(e.tagName=="INPUT"||e.tagName=="TEXTAREA")e.placeholder=GUIDE[id]});
-salDate.value=qDate.value=expDate.value=attDate.value=trDate.value=fsDate.value=today();applyLogo();loadExtraSettings();
+salDate.value=qDate.value=expDate.value=attDate.value=trDate.value=fsDate.value=today();ssMonth.value=today().slice(0,7);applyLogo();applySchoolDetails();loadExtraSettings();loadCreatorSchool();
 let cloudReady=false,applying=false,timer=null,lastUpdate=0;
 try{
 firebase.initializeApp({apiKey:"AIzaSyACyhnjjP_sn9MPqyoS72fmtFTu080MGLk",authDomain:"raj-school-ae38d.firebaseapp.com",projectId:"raj-school-ae38d",storageBucket:"raj-school-ae38d.firebasestorage.app",messagingSenderId:"406888690607",appId:"1:406888690607:web:59f4ec441a720a150d755a"});
@@ -1271,10 +1444,12 @@ cloudDoc.onSnapshot(async doc=>{
   if(d.settings)settings={...settings,...d.settings};
   if(!settings.aggregateRanges)settings.aggregateRanges={D1:90,D2:80,C3:70,C4:60,C5:55,C6:50,P7:45,P8:40};
   settings.extra={...defaultExtra(),...(settings.extra||{})};
+  settings.school={...defaultSchool(),...(settings.school||{})};
   if(d.logoData)logoData=d.logoData;
-  applyLogo();loadExtraSettings();render();
+  applyLogo();applySchoolDetails();loadExtraSettings();if(creatorUnlocked)loadCreatorSchool();render();
   if(examSec.style.display=="block"&&currentRole!="bursar")renderMarksForm();
   if(lessonSec.style.display=="block")initLessonSection();
+  if(staffStatementSec.style.display=="block")previewStaffFinancialStatement();
   if((currentRole=="staff"||currentRole=="bursar")&&currentStaff){let me=db.staff.find(x=>String(x.id)==String(currentStaff.id));if(me){currentStaff=me;staffFinanceView.innerHTML=staffDetail(me)}}
   if(currentRole=="parent"&&currentParent){let me=db.parents.find(x=>String(x.id)==String(currentParent.id));if(me){currentParent=me;renderParentApp(me)}}
  }catch(e){}
